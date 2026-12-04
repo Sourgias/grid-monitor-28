@@ -1,0 +1,20 @@
+,MAE (MW),RMSE (MW),MAE % of mean,skill vs seasonal naive (%)
+Ridge | forecast~ weather + ADMIE,238.23,310.17,7.25,77.57
+Ridge | perfect weather + ADMIE,241.22,312.49,7.34,77.28
+Ridge | no weather + ADMIE,245.0,320.16,7.46,76.93
+Ridge | fair weather + ADMIE,247.14,322.54,7.52,76.73
+ADMIE (bias-corrected),247.74,327.32,7.54,76.67
+HGB | forecast~ weather + ADMIE,250.13,333.47,7.61,76.44
+HGB | fair weather + ADMIE,255.1,335.7,7.76,75.98
+HGB | perfect weather + ADMIE,255.95,338.1,7.79,75.9
+HGB | no weather + ADMIE,260.2,344.75,7.92,75.5
+ADMIE (as published),280.76,362.28,8.54,73.56
+HGB | perfect weather,485.13,629.5,14.76,54.31
+HGB | forecast~ weather,536.85,692.03,16.34,49.44
+Ridge | perfect weather,545.3,694.22,16.59,48.65
+Ridge | forecast~ weather,589.16,751.72,17.93,44.52
+HGB | fair weather,708.9,919.19,21.57,33.24
+Ridge | fair weather,722.52,906.31,21.99,31.96
+Ridge | no weather,743.08,939.78,22.61,30.02
+HGB | no weather,767.66,980.03,23.36,27.71
+"seasonal naive (same hour, 7 days ago)",1061.89,1351.98,32.31,0.0

@@ -1,0 +1,7 @@
+timestamp_local,Ridge | fair weather (observed by issue time),ADMIE day-ahead (bias-corrected on train),"seasonal naive (same hour, 7 days ago)"
+2023-04,829.3,243.9,1136.2
+2023-05,669.2,248.7,809.4
+2023-06,559.5,272.6,820.9
+2023-07,651.7,258.1,918.3
+2023-08,815.0,211.8,1245.8
+2023-09,733.6,246.0,1447.9

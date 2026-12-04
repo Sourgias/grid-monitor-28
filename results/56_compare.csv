@@ -1,0 +1,5 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+P1 C2 + yesterday's prices vs C2 (final model of 53),CHOOSE,-1.2913315724745111,-2.481872041110317,-0.12682386476562463,clearly BETTER
+P1 C2 + yesterday's prices vs C2 (final model of 53),CONFIRM,-0.9025726237602392,-2.993680188121184,1.0743047463384143,no clear difference
+P2 CHEAT: + tomorrow's own prices vs C2 (final model of 53),CHOOSE,-1.399544354601323,-4.888162924902475,2.4520176642592553,no clear difference
+P2 CHEAT: + tomorrow's own prices vs C2 (final model of 53),CONFIRM,-11.203916695016131,-15.302710401565461,-7.029463575982037,clearly BETTER

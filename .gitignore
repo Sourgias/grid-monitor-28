@@ -1,0 +1,17 @@
+# secrets: never commit
+codes/entsoe_token.txt
+.env
+
+# Python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# large raw files: re-downloaded by the scripts (see README)
+data/admie/raw/*
+!data/admie/raw/RESMV/
+data/admie_2020/raw/
+data/entsoe/
+
+# figures are re-created by the scripts
+plots/

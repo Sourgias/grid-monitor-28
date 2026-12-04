@@ -1,0 +1,742 @@
+[
+ {
+  "filetype": "15minAverageFRCE",
+  "process": "System Operation",
+  "data_type": "15min Average FRCE",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "AdhocISPResults",
+  "process": "ISP",
+  "data_type": "ISP Results",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "AwardBalancingCapacity",
+  "process": "Balancing Market Settlement",
+  "data_type": "Activated Energy &amp; Prices",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "AwardBalancingCapacityProduct",
+  "process": "Balancing Market Settlement",
+  "data_type": "Activated Energy &amp; Prices",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "BalancingCapacityProduct",
+  "process": "Balancing Market Settlement",
+  "data_type": "Balancing Capacity per Product",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "BalancingEnergyProduct",
+  "process": "Balancing Market Settlement",
+  "data_type": "Balancing Energy per Product",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "CurrentLineOutages",
+  "process": "Maintenance",
+  "data_type": "Current Transmission Lines Outage Planning",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "CurrentProtectionOutages",
+  "process": "Maintenance",
+  "data_type": "Current Protection Outage Planning",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "CurrentSubstationOutages",
+  "process": "Maintenance",
+  "data_type": "Current Substations  Outage Planning",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "DailyAuctionsSpecificationsATC",
+  "process": "DAM",
+  "data_type": "ATC",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "23:00:00"
+ },
+ {
+  "filetype": "DailyDispatchOfCreteElectricalSystem",
+  "process": "Dispatching",
+  "data_type": "Dispatch Schedule",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "DailyEnergyBalanceAnalysis",
+  "process": "System Operation",
+  "data_type": "Energy Balance",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "DayAheadLoadForecast",
+  "process": "DAM",
+  "data_type": "Load Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "Twice a day and on demand",
+  "code_article": "ΑΡΘΡΟ 11",
+  "description": "",
+  "time_gate": "09:00 και 11:00 "
+ },
+ {
+  "filetype": "DayAheadRESForecast",
+  "process": "DAM",
+  "data_type": "RES Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "Twice a day and on demand",
+  "code_article": "ΑΡΘΡΟ 11",
+  "description": "",
+  "time_gate": "09:00 και 11:00 "
+ },
+ {
+  "filetype": "DayAheadSchedulingRealTimeDeviations",
+  "process": "Dispatching",
+  "data_type": "Dispatching Justification",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "DayAheadSchedulingRequirements",
+  "process": "DAM",
+  "data_type": "DAS Requirements",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ 11",
+  "description": "",
+  "time_gate": "02:00:00"
+ },
+ {
+  "filetype": "DayAheadSchedulingUnitAvailabilities",
+  "process": "DAM",
+  "data_type": "Unit Availabilities",
+  "period_covered": "DAY",
+  "publication_frequency": "Twice a day and on demand",
+  "code_article": "ΑΡΘΡΟ 27",
+  "description": "",
+  "time_gate": "09:00 και 11:00 και όποτε άλλοτε χρειαστεί"
+ },
+ {
+  "filetype": "Devit",
+  "process": "DAM",
+  "data_type": "Italian Interconnection Deviation Schedules",
+  "period_covered": "WEEK",
+  "publication_frequency": "Weekly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "Devnor",
+  "process": "DAM",
+  "data_type": "North Interconnections Deviation Schedules",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "05:00:00"
+ },
+ {
+  "filetype": "DispatchSchedulingResults",
+  "process": "Dispatching",
+  "data_type": "Dispatch Schedule",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ 44",
+  "description": "",
+  "time_gate": "18:00 της προηγούμενης ημέρας"
+ },
+ {
+  "filetype": "DryRunISPAOE",
+  "process": "Dry Run Results",
+  "data_type": "Activated Energy other than Balancing",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ExPostImbalancePricingResults",
+  "process": "Ex-post Market, Imbalance settlement",
+  "data_type": "Dispatch Schedule",
+  "period_covered": "DAY",
+  "publication_frequency": "Three Times Per Month",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "21:00:00"
+ },
+ {
+  "filetype": "HVCUSTCONS",
+  "process": "Metering, Imbalance settlement",
+  "data_type": "HV Customer Consumption",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "IMBABE",
+  "process": "Balancing Market Settlement",
+  "data_type": "Activated Energy &amp; Prices",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "InterconnectionsMaintenanceSchedule",
+  "process": "FORWARD MARKET",
+  "data_type": "Interconnection Maintenace",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly (on demand)",
+  "code_article": "ΑΡΘΡΟ 251",
+  "description": "",
+  "time_gate": "1η Δεκεμβρίου για το επόμενο ημερολογιακό έτος"
+ },
+ {
+  "filetype": "IntraDayDispatchSchedulingResults",
+  "process": "Dispatching",
+  "data_type": "Intra Day Dispatch Schedule",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily (on demand)",
+  "code_article": "ΑΡΘΡΟ 44",
+  "description": "",
+  "time_gate": "Οποτεδήποτε κριθεί αναγκαία η επίλυσή του"
+ },
+ {
+  "filetype": "ISP1DayAheadLoadForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP1DayAheadRESForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP1ISPResults",
+  "process": "ISP",
+  "data_type": "ISP Results",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP1Requirements",
+  "process": "ISP",
+  "data_type": "ISP Requirements",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP1UnitAvailabilities",
+  "process": "ISP",
+  "data_type": "Unit Availabilities",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP2DayAheadLoadForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP2DayAheadRESForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP2ISPResults",
+  "process": "ISP",
+  "data_type": "ISP Results",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP2Requirements",
+  "process": "ISP",
+  "data_type": "ISP Requirements",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP2UnitAvailabilities",
+  "process": "ISP",
+  "data_type": "Unit Availabilities",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP3IntraDayLoadForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP3IntraDayRESForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP3ISPResults",
+  "process": "ISP",
+  "data_type": "ISP Results",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP3Requirements",
+  "process": "ISP",
+  "data_type": "ISP Requirements",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP3UnitAvailabilities",
+  "process": "ISP",
+  "data_type": "Unit Availabilities",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISP4Requirements",
+  "process": "ISP",
+  "data_type": "ISP Requirements",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISPCapacityOffers",
+  "process": "ISP",
+  "data_type": "ISP Offers",
+  "period_covered": "WEEK",
+  "publication_frequency": "Weekly",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISPEnergyOffers",
+  "process": "ISP",
+  "data_type": "ISP Offers",
+  "period_covered": "WEEK",
+  "publication_frequency": "Weekly",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ISPWeekAheadLoadForecast",
+  "process": "ISP",
+  "data_type": "ISP Forecast",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "LTPTRsNominationsSummary",
+  "process": "DAM",
+  "data_type": "LT PTR Nominations",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "03:00:00"
+ },
+ {
+  "filetype": "MonthlyLoadForecast",
+  "process": "FORWARD MARKET",
+  "data_type": "Load Forecast",
+  "period_covered": "2 MONTHS",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "Τέλος του μήνα"
+ },
+ {
+  "filetype": "MonthlyNTC",
+  "process": "FORWARD MARKET",
+  "data_type": "ΝTC",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "MonthlySIPResults",
+  "process": "Ex-post Market",
+  "data_type": "Monthly SIP Results",
+  "period_covered": "MONTH",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "NetFinPosImbalAggregated",
+  "process": "Balancing Market Settlement",
+  "data_type": "Activated Energy &amp; Prices",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ProvisionalLineOutages",
+  "process": "Maintenance",
+  "data_type": "Provisional Transmission Lines Outage Planning",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ProvisionalProtectionOutages",
+  "process": "Maintenance",
+  "data_type": "Provisional Protection Outage Planning",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "ProvisionalSubstationOutages",
+  "process": "Maintenance",
+  "data_type": "Provisional Current Substations Outage Planning",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "RealTimeSCADAImportsExports",
+  "process": "System Operation",
+  "data_type": "Net Interconnection Flows",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ 63",
+  "description": "",
+  "time_gate": "23:00:00"
+ },
+ {
+  "filetype": "RealTimeSCADARES",
+  "process": "System Operation",
+  "data_type": "RES Injections",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "RealTimeSCADASystemLoad",
+  "process": "System Operation",
+  "data_type": "System Load",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ 63",
+  "description": "",
+  "time_gate": "00:00:00"
+ },
+ {
+  "filetype": "recovery_cost",
+  "process": "Cost Recovery",
+  "data_type": "Cost Recovery Transactions",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "19:00:00"
+ },
+ {
+  "filetype": "ReservoirFillingRate",
+  "process": "DAM",
+  "data_type": "Reservoir Filling Rate",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "01:00:00"
+ },
+ {
+  "filetype": "RESMV",
+  "process": "Metering, Imbalance settlement",
+  "data_type": "Non certified MV RES Injections",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "08:00:00"
+ },
+ {
+  "filetype": "RESMVLVPROD",
+  "process": "Metering, Imbalance settlement",
+  "data_type": "certified MV, LV RES Injections",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "SignificantEvents",
+  "process": "Dispatching",
+  "data_type": "Significant Events",
+  "period_covered": "Every 3 months",
+  "publication_frequency": "Every 3 months",
+  "code_article": "ΑΡΘΡΟ 63",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "SYSBOUNDS",
+  "process": "Metering, Imbalance settlement",
+  "data_type": "System Bounds Energy",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "09:00:00"
+ },
+ {
+  "filetype": "SystemEstimationsCorrections",
+  "process": "Metering, Imbalance settlement",
+  "data_type": "Meter Data Corrections",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "07:00:00"
+ },
+ {
+  "filetype": "SystemRealizationSCADA",
+  "process": "Ex-post Market, Imbalance settlement",
+  "data_type": "Unit Production and System Facts",
+  "period_covered": "DAY",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "22:00:00"
+ },
+ {
+  "filetype": "UA_ANALYSIS",
+  "process": "Uplift Accounting",
+  "data_type": "Detailed UΑ Results",
+  "period_covered": "MONTH",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "18:00:00"
+ },
+ {
+  "filetype": "UnitAvailabilities",
+  "process": "ISP",
+  "data_type": "Unit Availabilities",
+  "period_covered": "DAY",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "UnitProduction",
+  "process": "Metering, Imbalance settlement",
+  "data_type": "Unit Production and System Facts",
+  "period_covered": "DAY",
+  "publication_frequency": "Three Times Per Month",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "20:00:00"
+ },
+ {
+  "filetype": "UnitsMaintenanceSchedule",
+  "process": "FORWARD MARKET",
+  "data_type": "Unit Maintenace",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly (on demand)",
+  "code_article": "ΑΡΘΡΟ 251",
+  "description": "",
+  "time_gate": "Κάθε Μαϊο για επόμενο Οκτώβριο"
+ },
+ {
+  "filetype": "UpliftAccountsWeekly",
+  "process": "Balancing Market Settlement",
+  "data_type": "Activated Energy &amp; Prices",
+  "period_covered": "WEEK",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "UpliftAccountsYearly",
+  "process": "Balancing Market Settlement",
+  "data_type": "Activated Energy &amp; Prices",
+  "period_covered": "YEAR",
+  "publication_frequency": "",
+  "code_article": "",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "WeekAheadLoadForecast",
+  "process": "DAM",
+  "data_type": "Load Forecast",
+  "period_covered": "WEEK",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": "11:00:00"
+ },
+ {
+  "filetype": "WeekAheadWaterUsageDeclaration",
+  "process": "DAM",
+  "data_type": "Water Usage Declaration",
+  "period_covered": "WEEK",
+  "publication_frequency": "Daily",
+  "code_article": "ΑΡΘΡΟ 13",
+  "description": "",
+  "time_gate": "02:00:00"
+ },
+ {
+  "filetype": "YearlyLoadForecast",
+  "process": "FORWARD MARKET",
+  "data_type": "Load Forecast",
+  "period_covered": "YEAR",
+  "publication_frequency": "Yearly",
+  "code_article": "ΑΡΘΡΟ 27",
+  "description": "",
+  "time_gate": ""
+ },
+ {
+  "filetype": "YearlyWaterUsageDeclaration",
+  "process": "FORWARD MARKET",
+  "data_type": "Water Usage Declaration",
+  "period_covered": "YEAR",
+  "publication_frequency": "Monthly",
+  "code_article": "ΑΡΘΡΟ ΚΩΔΙΚΑ",
+  "description": "",
+  "time_gate": ""
+ }
+]

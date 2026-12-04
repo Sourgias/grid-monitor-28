@@ -1,0 +1,25 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+ours vs ADMIE minus its usual offset,whole Apr 2024 - Oct 2026,-70.29895475633046,-82.5549791543358,-58.270968731155456,clearly BETTER
+ours vs ADMIE minus its usual offset,Apr-Dec 2024,-13.075879295799423,-20.115866876871195,-6.110727265938216,clearly BETTER
+ours vs ADMIE minus its usual offset,2025,-51.70910405320472,-65.5662942676923,-37.984323512262925,clearly BETTER
+ours vs ADMIE minus its usual offset,Jan-Oct 2026,-142.7096443901874,-172.8591361422577,-114.01915350588732,clearly BETTER
+ADMIE published vs minus its offset,whole Apr 2024 - Oct 2026,56.29668087555466,51.129236295079366,61.534585894063625,clearly WORSE
+ADMIE published vs minus its offset,Apr-Dec 2024,24.976091978489997,16.357311545572404,32.92021470233784,clearly WORSE
+ADMIE published vs minus its offset,2025,42.76189594769102,35.184474082799575,50.477285382410436,clearly WORSE
+ADMIE published vs minus its offset,Jan-Oct 2026,99.80959258871378,90.4146107951309,108.84818175388064,clearly WORSE
+real weather forecast added to ours,whole Apr 2024 - Oct 2026,-1.9017844507712742,-3.9080955579857473,0.11402201749567221,no clear difference
+real weather forecast added to ours,Apr-Dec 2024,1.4309317614009245,-3.0064349620416992,5.811026853186434,no clear difference
+real weather forecast added to ours,2025,-3.741294237476776,-6.9074337601543645,-0.5663454365187776,clearly BETTER
+real weather forecast added to ours,Jan-Oct 2026,-2.744807111956353,-5.662192408137376,0.0941422937964878,no clear difference
+optimistic weather forecast added to ours,whole Apr 2024 - Oct 2026,-2.0294901699811665,-4.131952154761013,-0.017091384576841877,clearly BETTER
+optimistic weather forecast added to ours,Apr-Dec 2024,1.0375651159435362,-3.6484066478193338,5.29814870063033,no clear difference
+optimistic weather forecast added to ours,2025,-3.6589235937645914,-6.8098458065255665,-0.5149785013477949,clearly BETTER
+optimistic weather forecast added to ours,Jan-Oct 2026,-2.878570461803327,-5.7927368874631755,0.15607565683698935,no clear difference
+perfect weather added to ours (upper bound),whole Apr 2024 - Oct 2026,-4.7524128316773195,-6.559019066559366,-2.9320919888847707,clearly BETTER
+perfect weather added to ours (upper bound),Apr-Dec 2024,-5.387725958867147,-8.835755156107043,-2.1400022931974396,clearly BETTER
+perfect weather added to ours (upper bound),2025,-4.444969651638641,-7.514342746467636,-1.3217472164232142,clearly BETTER
+perfect weather added to ours (upper bound),Jan-Oct 2026,-4.541801031651328,-7.482419139313441,-1.7070765798826304,clearly BETTER
+no ADMIE (real weather) vs ADMIE,whole Apr 2024 - Oct 2026,135.02598745465806,110.70693474089055,159.27637399898228,clearly WORSE
+no ADMIE (real weather) vs ADMIE,Apr-Dec 2024,217.31161696461484,185.15638760522145,252.20986701165432,clearly WORSE
+no ADMIE (real weather) vs ADMIE,2025,154.62782248526716,117.65140916909417,191.13569385214052,clearly WORSE
+no ADMIE (real weather) vs ADMIE,Jan-Oct 2026,39.13381003606689,-12.23505421472806,90.77834214218794,no clear difference

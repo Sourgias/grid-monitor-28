@@ -1,0 +1,7 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+N+ one step + part misses vs N one step (= 53 C2),CHOOSE,-0.19915872986025981,-1.0720927759106906,0.659560900506711,no clear difference
+N+ one step + part misses vs N one step (= 53 C2),CONFIRM,-0.10195650538863606,-1.302109773432223,1.0422442214283958,no clear difference
+S split (demand - RES) vs N one step (= 53 C2),CHOOSE,0.3478984291243188,-2.001626455722449,2.773263215417508,no clear difference
+S split (demand - RES) vs N one step (= 53 C2),CONFIRM,-4.288414610913869,-7.767899172352059,-1.0893469570801704,clearly BETTER
+NS average of N+ and S vs N one step (= 53 C2),CHOOSE,-1.1353141365669865,-2.610091414491751,0.29038214120457795,no clear difference
+NS average of N+ and S vs N one step (= 53 C2),CONFIRM,-3.4373380096109574,-5.494024583550806,-1.4362388075271895,clearly BETTER

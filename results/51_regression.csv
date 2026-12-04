@@ -1,0 +1,9 @@
+gap,term,estimate,ci_lo,ci_hi
+res_gap,constant (MW),324.57,246.9,402.37
+res_gap,x MV wind,-3.21,-5.06,-1.43
+res_gap,x MV small hydro,1.17,0.79,1.57
+res_gap,x MV CHP,-1.22,-2.92,0.42
+load_gap,constant (MW),60.35,3.64,123.09
+load_gap,x MV wind,-0.56,-2.07,0.79
+load_gap,x MV small hydro,1.11,0.81,1.43
+load_gap,x MV CHP,1.01,-0.2,2.25

@@ -1,0 +1,4 @@
+,hours,ADMIE minus its usual offset,C2 (final model of 53),P1 C2 + yesterday's prices,P2 CHEAT: + tomorrow's own prices
+no price,24,343.5,286.4,287.3,286.1
+price <= 0,1238,1982.5,748.4,746.6,729.7
+price > 0,20942,315.8,295.8,294.7,292.1

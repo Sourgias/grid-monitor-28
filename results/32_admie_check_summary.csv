@@ -1,0 +1,32 @@
+check,result,ok
+missing hours in load_scada,2 (0.008%),True
+missing hours in res_scada,1 (0.004%),True
+missing hours in load_fc,342 (1.421%),False
+missing hours in res_fc,798 (3.315%),False
+missing hours in residual_actual,2 (0.008%),True
+missing hours in residual_fc,846 (3.515%),False
+missing hours in crete_cable,7512 (31.209%),False
+steps that are not 1 hour,"3 ['2021-03-28 04:00:00 (+0 days 02:00:00)', '2022-03-27 04:00:00 (+0 days 02:00:00)', '2023-03-26 04:00:00 (+0 days 02:00:00)']",True
+clock-change day 2021-03-28: biggest hourly jump in load,965 MW,True
+clock-change day 2021-10-31: biggest hourly jump in load,686 MW,True
+clock-change day 2022-03-27: biggest hourly jump in load,837 MW,True
+clock-change day 2022-10-30: biggest hourly jump in load,988 MW,True
+clock-change day 2023-03-26: biggest hourly jump in load,1146 MW,True
+"load_scada within 1,000-12,000 MW","min 500, max 9395",False
+"load_fc within 1,000-12,000 MW","min 2875, max 10595",True
+res_scada not negative,min 0,True
+res_fc not negative,min 230,True
+load_scada longest run of an identical value,2 h,True
+res_scada longest run of an identical value,2 h,True
+load_fc longest run of an identical value,3 h,True
+res_fc longest run of an identical value,5 h,True
+load_scada: hour-to-hour jumps > 1500 MW,0,True
+load_scada: hours far from the same hour of nearby weeks (|z|>6),"1051, e.g. 2021-01-08 18:00:00",False
+res_scada: hour-to-hour jumps > 1500 MW,0,True
+res_scada: hours far from the same hour of nearby weeks (|z|>6),"1935, e.g. 2023-09-28 18:00:00",False
+residual_actual: hour-to-hour jumps > 1500 MW,0,True
+residual_actual: hours far from the same hour of nearby weeks (|z|>6),"1558, e.g. 2023-04-27 05:00:00",False
+missing PV at night (should be ~0),mean 96 MW,True
+"missing PV at noon (should be large, rooftop PV)",mean 2216 MW,True
+Crete cable is small,"146 MW (99th pct, abs)",True
+overall MAE,"273 MW, bias -128 MW",True

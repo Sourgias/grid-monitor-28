@@ -1,0 +1,17 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+Blend (hour by hour) vs ADMIE corrected,Jul 2024 - Oct 2026,-7.862893645230356,-11.983870330466116,-3.815805873823888,clearly BETTER
+Blend (hour by hour) vs ADMIE corrected,Jul-Dec 2024,4.593446135114142,-7.549004912811546,15.968499642458186,no clear difference
+Blend (hour by hour) vs ADMIE corrected,2025,-11.428563666967188,-16.96164182625927,-5.993675816945773,clearly BETTER
+Blend (hour by hour) vs ADMIE corrected,Jan-Oct 2026,-11.123451781308637,-17.34021179229577,-4.889605727752347,clearly BETTER
+Blend (hour by hour) vs ADMIE minus its usual offset,Jul 2024 - Oct 2026,-83.4627539976344,-98.74166640947368,-69.2963624228533,clearly BETTER
+Blend (hour by hour) vs ADMIE minus its usual offset,Jul-Dec 2024,-4.27699139620656,-18.299260018799238,9.613033855476237,no clear difference
+Blend (hour by hour) vs ADMIE minus its usual offset,2025,-63.137667720171905,-81.59600517225856,-45.42070440258518,clearly BETTER
+Blend (hour by hour) vs ADMIE minus its usual offset,Jan-Oct 2026,-153.83309617149607,-185.82324761797602,-122.36293515818507,clearly BETTER
+Own (no ADMIE) vs ADMIE minus its usual offset,Jul 2024 - Oct 2026,74.44933328090012,52.905452574724926,97.02907278732097,clearly WORSE
+Own (no ADMIE) vs ADMIE minus its usual offset,Jul-Dec 2024,195.90847371098758,162.15163628367583,227.99820922564766,clearly WORSE
+Own (no ADMIE) vs ADMIE minus its usual offset,2025,83.37522064806029,52.91094696736071,112.1259763282696,clearly WORSE
+Own (no ADMIE) vs ADMIE minus its usual offset,Jan-Oct 2026,-7.796689641348266,-50.875132198781685,30.976235863127158,no clear difference
+ADMIE corrected vs ADMIE minus its usual offset,Jul 2024 - Oct 2026,-75.59986035240404,-89.0714552712014,-63.03869989638848,clearly BETTER
+ADMIE corrected vs ADMIE minus its usual offset,Jul-Dec 2024,-8.870437531320702,-16.387504332417205,-1.3249381170656784,clearly BETTER
+ADMIE corrected vs ADMIE minus its usual offset,2025,-51.70910405320472,-66.25339571961582,-37.32726682237098,clearly BETTER
+ADMIE corrected vs ADMIE minus its usual offset,Jan-Oct 2026,-142.7096443901874,-173.58664116304683,-116.26399348196446,clearly BETTER

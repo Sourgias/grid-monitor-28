@@ -1,0 +1,20 @@
+model,weather,uses ADMIE forecast,algorithm,MAE (MW),RMSE (MW),MAE % of mean,skill vs seasonal naive (%)
+Ridge | fair weather (observed by issue time) + ADMIE,fair weather (observed by issue time),True,Ridge,239.25,316.34,7.28,77.47
+Ridge | no weather (= 33) + ADMIE,no weather (= 33),True,Ridge,245.73,320.2,7.48,76.86
+ADMIE day-ahead (bias-corrected on train),-,True,baseline,246.73,326.25,7.51,76.77
+HGB | forecast~ weather (simulated errors) + ADMIE,forecast~ weather (simulated errors),True,HGB,249.96,334.51,7.61,76.46
+Ridge | forecast~ weather (simulated errors) + ADMIE,forecast~ weather (simulated errors),True,Ridge,251.88,320.55,7.66,76.28
+Ridge | perfect weather (upper bound) + ADMIE,perfect weather (upper bound),True,Ridge,256.97,325.88,7.82,75.8
+HGB | perfect weather (upper bound) + ADMIE,perfect weather (upper bound),True,HGB,259.62,346.02,7.9,75.55
+HGB | no weather (= 33) + ADMIE,no weather (= 33),True,HGB,271.25,360.29,8.25,74.46
+HGB | fair weather (observed by issue time) + ADMIE,fair weather (observed by issue time),True,HGB,272.43,356.51,8.29,74.34
+ADMIE day-ahead (as published),-,True,baseline,280.76,362.28,8.54,73.56
+HGB | perfect weather (upper bound),perfect weather (upper bound),False,HGB,492.35,626.36,14.98,53.63
+HGB | forecast~ weather (simulated errors),forecast~ weather (simulated errors),False,HGB,536.67,678.17,16.33,49.46
+Ridge | perfect weather (upper bound),perfect weather (upper bound),False,Ridge,544.17,675.62,16.56,48.76
+Ridge | forecast~ weather (simulated errors),forecast~ weather (simulated errors),False,Ridge,563.56,706.61,17.15,46.93
+Ridge | fair weather (observed by issue time),fair weather (observed by issue time),False,Ridge,709.72,876.92,21.6,33.16
+Ridge | no weather (= 33),no weather (= 33),False,Ridge,718.38,897.83,21.86,32.35
+HGB | fair weather (observed by issue time),fair weather (observed by issue time),False,HGB,722.33,913.35,21.98,31.98
+HGB | no weather (= 33),no weather (= 33),False,HGB,799.44,997.74,24.33,24.72
+"seasonal naive (same hour, 7 days ago)",-,False,baseline,1061.89,1351.98,32.31,0.0

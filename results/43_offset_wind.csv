@@ -1,0 +1,6 @@
+wind_level,days,scada_res_MW,forecast_res_MW,gap_MW,gap_pct_of_scada
+Very calm,92,225.7,484.1,258.5,114.5
+Calm,91,525.8,762.1,236.3,44.9
+Medium,91,883.5,1084.2,200.7,22.7
+Windy,91,1438.2,1663.3,225.1,15.7
+Very windy,92,2279.4,2551.5,272.1,11.9

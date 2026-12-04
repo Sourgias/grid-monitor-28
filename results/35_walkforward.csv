@@ -1,0 +1,32 @@
+,MAE (MW) all months,RMSE (MW) all months,MAE % of mean all months,MAE (MW) Apr-Sep 2023,RMSE (MW) Apr-Sep 2023,MAE % of mean Apr-Sep 2023
+Ridge | perfect weather + ADMIE + trend,236.72,309.57,7.02,239.29,310.16,7.28
+Ridge | perfect weather + ADMIE,238.02,311.21,7.05,242.21,314.41,7.37
+Ridge | forecast~ weather + ADMIE,238.77,314.41,7.08,243.1,316.61,7.4
+ADMIE (bias-corrected),240.23,320.48,7.12,247.13,327.09,7.52
+HGB | perfect weather + ADMIE,243.93,324.38,7.23,257.29,342.64,7.83
+Ridge | no weather + ADMIE,245.84,323.93,7.29,247.32,323.51,7.53
+Ridge | fair weather + ADMIE,246.09,324.28,7.29,249.9,326.51,7.6
+HGB | forecast~ weather + ADMIE,246.1,325.54,7.29,256.82,337.57,7.81
+Ridge | fair weather + ADMIE + trend,246.14,324.89,7.3,250.29,326.77,7.62
+Ridge | no weather + ADMIE + trend,246.25,324.71,7.3,248.19,324.52,7.55
+HGB | perfect weather + ADMIE + trend,248.82,328.97,7.37,271.75,354.53,8.27
+HGB | fair weather + ADMIE,257.3,342.19,7.63,261.91,343.89,7.97
+HGB | no weather + ADMIE,259.96,345.06,7.71,266.51,352.14,8.11
+HGB | fair weather + ADMIE + trend,266.56,354.86,7.9,277.0,364.42,8.43
+ADMIE (as published),267.85,349.88,7.94,280.76,362.28,8.54
+HGB | no weather + ADMIE + trend,277.53,368.7,8.23,292.61,387.88,8.9
+HGB | perfect weather + trend,402.24,508.69,11.92,394.9,496.58,12.02
+HGB | perfect weather,461.73,592.2,13.69,461.02,600.33,14.03
+Ridge | perfect weather + trend,471.6,596.15,13.98,475.61,606.52,14.47
+Ridge | perfect weather,507.92,644.05,15.05,526.75,671.42,16.03
+HGB | forecast~ weather,586.71,746.59,17.39,573.86,733.0,17.46
+Ridge | forecast~ weather,611.05,763.71,18.11,614.14,774.03,18.69
+Ridge | fair weather,746.26,938.52,22.12,718.85,903.05,21.87
+Ridge | fair weather + trend,750.19,934.9,22.23,721.04,898.44,21.94
+HGB | fair weather,754.56,964.07,22.36,716.95,917.19,21.82
+HGB | fair weather + trend,759.48,954.71,22.51,725.87,900.67,22.09
+Ridge | no weather + trend,771.85,956.79,22.88,735.84,915.66,22.39
+Ridge | no weather,772.08,970.28,22.88,740.51,937.29,22.53
+HGB | no weather,791.97,998.96,23.47,754.84,951.12,22.97
+HGB | no weather + trend,803.13,999.66,23.8,774.09,947.21,23.55
+"seasonal naive (same hour, 7 days ago)",1092.88,1375.24,32.39,1061.89,1351.98,32.31

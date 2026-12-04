@@ -1,0 +1,9 @@
+pandas>=2.0
+numpy
+scikit-learn
+matplotlib
+openpyxl          # ADMIE .xlsx files
+xlrd              # ADMIE .xls files (SCADA)
+python-dateutil   # Orthodox Easter dates
+xgboost           # 53_tune_2024_26.py (optional comparison; skipped if missing)
+# optional: lazypredict   (33_admie_features.py screens many models if it is installed)
