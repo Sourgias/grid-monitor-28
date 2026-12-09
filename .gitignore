@@ -15,3 +15,6 @@ data/entsoe/
 
 # figures are re-created by the scripts
 plots/
+
+# own notes, not shared
+changes.md

@@ -33,10 +33,14 @@ NUM_LAYERS = 2
 DROPOUT = 0.2
 
 BATCH_SIZE = 32
-EPOCHS = 50
+EPOCHS = 100            # most epochs, early stopping usually ends sooner
 LEARNING_RATE = 0.001
 
+VAL_DAYS = 60           # last days of each training window, for early stopping
+PATIENCE = 10           # epochs without a better validation loss before stopping
+
 SEED = 42
+N_SEEDS = 5             # models with different seeds, their errors are averaged
 
 DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
@@ -406,7 +410,7 @@ def prepare_fold(X_train, y_train, X_test):
     return X_train, y_train, X_test, scaler_y
 
 # train the model
-def train_model(X_train, y_train):
+def train_model(X_train, y_train, X_val, y_val):
 
     model = ADMIE_LSTM(
         input_size=X_train.shape[-1],
@@ -426,12 +430,20 @@ def train_model(X_train, y_train):
         shuffle=True
     )
 
-    criterion = nn.MSELoss()
+    # absolute error, the same measure the scores and the trees use
+    criterion = nn.L1Loss()
 
     optimizer = torch.optim.Adam(
         model.parameters(),
         lr=LEARNING_RATE
     )
+
+    X_val = torch.tensor(X_val, dtype=torch.float32).to(DEVICE)
+    y_val = torch.tensor(y_val, dtype=torch.float32).to(DEVICE)
+
+    best_loss = np.inf
+    best_state = copy.deepcopy(model.state_dict())
+    best_epoch = 0
 
     for epoch in range(EPOCHS):
 
@@ -462,11 +474,30 @@ def train_model(X_train, y_train):
 
             losses.append(loss.item())
 
+        # validation loss on the held-out last days
+        model.eval()
+
+        with torch.no_grad():
+            val_loss = criterion(model(X_val), y_val).item()
+
+        if val_loss < best_loss:
+            best_loss = val_loss
+            best_state = copy.deepcopy(model.state_dict())
+            best_epoch = epoch + 1
+
         if (epoch + 1) % 10 == 0:
             print(
                 f"    Epoch {epoch+1}/{EPOCHS}: "
-                f"{np.mean(losses):.5f}"
+                f"{np.mean(losses):.5f} | val {val_loss:.5f}"
             )
+
+        if epoch + 1 - best_epoch >= PATIENCE:
+            break
+
+    # keep the weights of the best validation epoch
+    model.load_state_dict(best_state)
+
+    print(f"    best epoch {best_epoch}, val {best_loss:.5f}")
 
     return model
 
@@ -524,24 +555,44 @@ def walk_forward(samples):
             f"Test days: {len(Xte)}"
         )
 
-        set_seed(SEED)
+        # last VAL_DAYS of the training window are held out for early stopping
+        Xfit, yfit = Xtr[:-VAL_DAYS], ytr[:-VAL_DAYS]
+        Xval, yval = Xtr[-VAL_DAYS:], ytr[-VAL_DAYS:]
 
-        Xtr, ytr, Xte, scaler_y = prepare_fold(
-            Xtr, ytr, Xte
+        # scalers are fit on Xfit only, validation and test are transformed with them
+        Xfit, yfit, Xrest, scaler_y = prepare_fold(
+            Xfit, yfit, np.concatenate([Xval, Xte])
         )
 
-        model = train_model(Xtr, ytr)
+        Xval, Xte = Xrest[:VAL_DAYS], Xrest[VAL_DAYS:]
 
-        model.eval()
+        yval = scaler_y.transform(
+            yval.reshape(-1, 1)
+        ).reshape(-1, SEQ_LEN)
 
-        with torch.no_grad():
+        Xte_tensor = torch.tensor(
+            Xte,
+            dtype=torch.float32
+        ).to(DEVICE)
 
-            predicted_error_scaled = model(
-                torch.tensor(
-                    Xte,
-                    dtype=torch.float32
-                ).to(DEVICE)
-            ).cpu().numpy()
+        # one model per seed, average of their predicted errors
+        seed_predictions = []
+
+        for k in range(N_SEEDS):
+
+            set_seed(SEED + k)
+
+            model = train_model(Xfit, yfit, Xval, yval)
+
+            model.eval()
+
+            with torch.no_grad():
+
+                seed_predictions.append(
+                    model(Xte_tensor).cpu().numpy()
+                )
+
+        predicted_error_scaled = np.mean(seed_predictions, axis=0)
 
         # Return error predictions to MW.
         predicted_error = scaler_y.inverse_transform(
