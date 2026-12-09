@@ -41,6 +41,7 @@ PATIENCE = 10           # epochs without a better validation loss before stoppin
 
 SEED = 42
 N_SEEDS = 5             # models with different seeds, their errors are averaged
+REFIT = True            # train again on the whole window for the epochs early stopping picked
 
 DEVICE = torch.device(
     "cuda" if torch.cuda.is_available() else "cpu"
@@ -410,7 +411,7 @@ def prepare_fold(X_train, y_train, X_test):
     return X_train, y_train, X_test, scaler_y
 
 # train the model
-def train_model(X_train, y_train, X_val, y_val):
+def train_model(X_train, y_train, X_val=None, y_val=None, epochs=EPOCHS):
 
     model = ADMIE_LSTM(
         input_size=X_train.shape[-1],
@@ -438,14 +439,18 @@ def train_model(X_train, y_train, X_val, y_val):
         lr=LEARNING_RATE
     )
 
-    X_val = torch.tensor(X_val, dtype=torch.float32).to(DEVICE)
-    y_val = torch.tensor(y_val, dtype=torch.float32).to(DEVICE)
+    # without validation days it simply trains for `epochs` epochs
+    use_val = X_val is not None
+
+    if use_val:
+        X_val = torch.tensor(X_val, dtype=torch.float32).to(DEVICE)
+        y_val = torch.tensor(y_val, dtype=torch.float32).to(DEVICE)
 
     best_loss = np.inf
     best_state = copy.deepcopy(model.state_dict())
     best_epoch = 0
 
-    for epoch in range(EPOCHS):
+    for epoch in range(epochs):
 
         model.train()
 
@@ -474,6 +479,9 @@ def train_model(X_train, y_train, X_val, y_val):
 
             losses.append(loss.item())
 
+        if not use_val:
+            continue
+
         # validation loss on the held-out last days
         model.eval()
 
@@ -494,12 +502,15 @@ def train_model(X_train, y_train, X_val, y_val):
         if epoch + 1 - best_epoch >= PATIENCE:
             break
 
+    if not use_val:
+        return model, epochs
+
     # keep the weights of the best validation epoch
     model.load_state_dict(best_state)
 
     print(f"    best epoch {best_epoch}, val {best_loss:.5f}")
 
-    return model
+    return model, best_epoch
 
 # monthly walk forward
 def walk_forward(samples):
@@ -570,6 +581,12 @@ def walk_forward(samples):
             yval.reshape(-1, 1)
         ).reshape(-1, SEQ_LEN)
 
+        # for the refit, scalers are fit again on the whole window
+        if REFIT:
+            Xall, yall, Xte, scaler_y = prepare_fold(
+                Xtr, ytr, X[test_mask]
+            )
+
         Xte_tensor = torch.tensor(
             Xte,
             dtype=torch.float32
@@ -582,7 +599,12 @@ def walk_forward(samples):
 
             set_seed(SEED + k)
 
-            model = train_model(Xfit, yfit, Xval, yval)
+            model, best_epoch = train_model(Xfit, yfit, Xval, yval)
+
+            # the held-out days are the newest ones, so train again with them included
+            if REFIT:
+                set_seed(SEED + k)
+                model, _ = train_model(Xall, yall, epochs=best_epoch)
 
             model.eval()
 
