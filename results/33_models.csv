@@ -1,8 +1,8 @@
 ,MAE (MW),RMSE (MW),MAE % of mean,group
-ADMIE day-ahead (bias-corrected on train),380.34,662.36,13.01,baseline / ADMIE
-ADMIE day-ahead (as published),414.71,701.17,14.18,baseline / ADMIE
-Ridge (linear),898.66,1136.79,30.68,our model
-"mean of same hour, days 2-8",916.77,1155.27,31.3,baseline / ADMIE
-HistGradientBoosting,1030.37,1339.97,35.18,our model
-"naive (same hour, 2 days ago)",1031.72,1317.35,35.22,baseline / ADMIE
-"seasonal naive (same hour, 7 days ago)",1126.43,1443.22,38.46,baseline / ADMIE
+ADMIE day-ahead (bias-corrected on train),381.71,659.91,13.12,baseline / ADMIE
+ADMIE day-ahead (as published),416.09,699.27,14.3,baseline / ADMIE
+Ridge (linear),908.83,1148.93,31.18,our model
+"mean of same hour, days 2-8",922.66,1164.07,31.65,baseline / ADMIE
+HistGradientBoosting,1008.92,1291.97,34.61,our model
+"naive (same hour, 2 days ago)",1040.49,1328.03,35.69,baseline / ADMIE
+"seasonal naive (same hour, 7 days ago)",1133.41,1452.49,38.88,baseline / ADMIE

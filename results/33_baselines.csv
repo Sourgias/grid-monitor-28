@@ -1,6 +1,6 @@
 ,MAE (MW),RMSE (MW),MAE % of mean,hours scored
-"seasonal naive (same hour, 7 days ago)",1126.43,1443.22,38.46,31421.0
-"naive (same hour, 2 days ago)",1031.72,1317.35,35.22,31421.0
-"mean of same hour, days 2-8",916.77,1155.27,31.3,31421.0
-ADMIE day-ahead (as published),414.71,701.17,14.18,30984.0
-ADMIE day-ahead (bias-corrected on train),380.34,662.36,13.01,30984.0
+"seasonal naive (same hour, 7 days ago)",1133.41,1452.49,38.88,31397.0
+"naive (same hour, 2 days ago)",1040.49,1328.03,35.69,31397.0
+"mean of same hour, days 2-8",922.66,1164.07,31.65,31397.0
+ADMIE day-ahead (as published),416.09,699.27,14.3,30960.0
+ADMIE day-ahead (bias-corrected on train),381.71,659.91,13.12,30960.0
