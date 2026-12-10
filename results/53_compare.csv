@@ -1,7 +1,10 @@
 comparison,period,diff,ci_lo,ci_hi,verdict
-C2 + curtailment + weather vs C0 baseline (= 36),CHOOSE,-16.648732618089888,-23.231797514529337,-10.565602774897117,clearly BETTER
-C2 + curtailment + weather vs C0 baseline (= 36),CONFIRM,-18.93224585405417,-31.528513854055387,-6.424881576459968,clearly BETTER
-C2 + curtailment + weather vs ADMIE minus its usual offset,CHOOSE,-51.538704755718214,-64.26418011977769,-40.43464614139648,clearly BETTER
-C2 + curtailment + weather vs ADMIE minus its usual offset,CONFIRM,-161.64189024424158,-197.7905669209842,-128.31694513072256,clearly BETTER
-C2 + curtailment + weather vs ADMIE published,CHOOSE,-86.55747842819106,-99.67161475147368,-73.39582107874749,clearly BETTER
-C2 + curtailment + weather vs ADMIE published,CONFIRM,-261.4514828329554,-300.8451792936993,-222.76615431638578,clearly BETTER
+C2 + curtailment + weather vs C0 baseline (= 36),CHOOSE,-16.20134795095624,-22.486550329365063,-9.688269289499814,clearly BETTER
+C2 + curtailment + weather vs C0 baseline (= 36),CONFIRM,-18.675252018777364,-31.604967370951922,-6.298214137637118,clearly BETTER
+C2 + curtailment + weather vs C0 baseline (= 36),FRESH,-17.881196020181385,-44.446431144084166,6.033235668934202,no clear difference
+C2 + curtailment + weather vs ADMIE minus its usual offset,CHOOSE,-50.23086764004537,-62.32148435293062,-38.433281570846006,clearly BETTER
+C2 + curtailment + weather vs ADMIE minus its usual offset,CONFIRM,-163.6540595836254,-201.10924572400356,-130.0066070166851,clearly BETTER
+C2 + curtailment + weather vs ADMIE minus its usual offset,FRESH,-83.06009297850298,-129.88778831576906,-41.50831820469724,clearly BETTER
+C2 + curtailment + weather vs ADMIE published,CHOOSE,-85.12680907729421,-99.75410904868849,-70.57113209843017,clearly BETTER
+C2 + curtailment + weather vs ADMIE published,CONFIRM,-261.85671360814604,-301.6887525585339,-221.66218097891405,clearly BETTER
+C2 + curtailment + weather vs ADMIE published,FRESH,-155.37621036412938,-216.75382992758287,-94.51278890442184,clearly BETTER
