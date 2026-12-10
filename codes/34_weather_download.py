@@ -27,6 +27,7 @@ Clock: the API is asked in GMT/UTC; we convert to Europe/Athens exactly like 31_
 (local hour start, naive clock; the repeated October hour is averaged into one row).
 """
 
+import argparse
 import json
 import time
 import urllib.parse
@@ -113,6 +114,9 @@ def to_local_clock(df):
 
 # ---------------------------------------------------------------- 2. main
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Download the actual weather (ERA5) for the demand and wind sites.")
+    ap.add_argument("--end", default=END, help=f"last day (default {END}); the archive is a few days behind today")
+    END = ap.parse_args().end
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     PLOTS_DIR.mkdir(parents=True, exist_ok=True)

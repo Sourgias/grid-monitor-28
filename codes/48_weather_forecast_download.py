@@ -26,6 +26,7 @@ Same sites and weights as script 34, same clock handling (UTC -> Europe/Athens l
 the repeated October hour averaged into one row, radiation moved one hour back).
 """
 
+import argparse
 import json
 import time
 import urllib.error
@@ -154,6 +155,9 @@ def site_frame(name, lat, lon):
 
 # ---------------------------------------------------------------- 2. main
 if __name__ == "__main__":
+    ap = argparse.ArgumentParser(description="Download the weather forecasts as issued (Open-Meteo Previous Runs).")
+    ap.add_argument("--end", default=END, help=f"last day (default {END})")
+    END = ap.parse_args().end
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     if MODEL == "auto":
