@@ -1,0 +1,4 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+C2 + partner | x surplus vs C2,VALIDATION,-3.0944759199729437,-6.2982765683558535,-0.07973852444568197,clearly BETTER
+C2 + partner | x surplus vs C2,TEST,-3.8098224220767785,-8.561846130835308,1.1811281832949132,no clear difference
+C2 + partner | x surplus vs C2,FRESH,13.21079953333461,-0.11819035458004189,28.281269393026083,no clear difference

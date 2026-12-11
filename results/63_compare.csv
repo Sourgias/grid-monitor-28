@@ -1,0 +1,9 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+K1 + similar-days net gap & spread vs C2 (script 53),VALIDATION,-0.39682775282622634,-1.2659425559916484,0.5208795616712008,no clear difference
+K1 + similar-days net gap & spread vs C2 (script 53),TEST,0.09734606949422299,-1.7434533165969166,2.0913623097375886,no clear difference
+"K1 + similar-days net gap & spread vs R  C2's inputs, refitted",VALIDATION,-0.39682775282622634,-1.321507120154009,0.4515409262653766,no clear difference
+"K1 + similar-days net gap & spread vs R  C2's inputs, refitted",TEST,0.09734606949428858,-1.7856702446176058,1.826207041200113,no clear difference
+"K2 + net gap, spread & demand gap vs C2 (script 53)",VALIDATION,-1.021530538904243,-2.1390733431857507,0.014896405676100993,no clear difference
+"K2 + net gap, spread & demand gap vs C2 (script 53)",TEST,1.0628235172614797,-0.8598384669585035,2.8962601725899066,no clear difference
+"K2 + net gap, spread & demand gap vs R  C2's inputs, refitted",VALIDATION,-1.021530538904243,-2.1068752317732042,0.08307631399104942,no clear difference
+"K2 + net gap, spread & demand gap vs R  C2's inputs, refitted",TEST,1.0628235172615452,-0.7417964625645664,2.857557744231066,no clear difference
