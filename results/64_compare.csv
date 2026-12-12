@@ -1,0 +1,7 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+"Similar days, tuned weights vs Similar days, equal weights",VALIDATION,-4.965091807909552,-7.346674081920877,-2.535859992937891,clearly BETTER
+"Similar days, tuned weights vs Similar days, equal weights",TEST,-15.870876141552525,-22.992277397260235,-8.903438570205473,clearly BETTER
+"Similar days, tuned weights vs Similar days, equal weights",FRESH,11.782346491228006,-5.870175438596579,31.235868969298355,no clear difference
+"Similar days, tuned weights vs C2 (script 53)",VALIDATION,11.400319269652108,4.674792097918807,17.885766324198826,clearly WORSE
+"Similar days, tuned weights vs C2 (script 53)",TEST,27.16624400867949,12.263544282418149,43.21843686160282,clearly WORSE
+"Similar days, tuned weights vs C2 (script 53)",FRESH,39.59002615360294,11.849461381503367,68.23762430406545,clearly WORSE

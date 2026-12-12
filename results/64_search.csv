@@ -1,0 +1,6 @@
+step,change,MAE_validation
+0,all weights 1 (as the paper),316.69117937853105
+1,ADMIE net load forecast: 1 -> 4,313.61192796610175
+2,expected surplus: 1 -> 2,313.09848870056493
+3,wind forecast: 1 -> 0,312.5458968926554
+4,ADMIE wind & solar forecast: 1 -> 0,311.7260875706215

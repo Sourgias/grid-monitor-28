@@ -1,0 +1,5 @@
+variant,tuned_on,scored_on,MAE_equal,MAE_tuned,diff,ci_lo,ci_hi,verdict,weights
+tuned weights (64),Apr-Dec 2024,2025,337.5906691919192,334.72367424242424,-2.8669949494949614,-8.26558333333331,2.4917982954545153,no clear difference,"ADMIE net load forecast=4; expected surplus=2; ADMIE's recent errors, midday=0; wind forecast=0"
+tuned weights (64),2025,Apr-Dec 2024,290.16490384615383,289.76858974358976,-0.39631410256410254,-4.293173076923077,3.5104487179487176,no clear difference,ADMIE net load forecast=4; ADMIE demand forecast=0; season=0
+weights by part of day,Apr-Dec 2024,2025,337.5906691919192,334.57838383838384,-3.012285353535389,-6.6995748106060615,0.9072989267677437,no clear difference,ADMIE net load forecast | solar hours=4; ADMIE net load forecast | other hours=4; ADMIE wind & solar forecast | solar hours=4
+weights by part of day,2025,Apr-Dec 2024,290.16490384615383,289.0150641025641,-1.1498397435897436,-4.374190705128205,2.0523677884615337,no clear difference,ADMIE net load forecast | solar hours=4; ADMIE demand forecast | solar hours=0; expected surplus | solar hours=4; season | solar hours=0

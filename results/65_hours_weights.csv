@@ -1,0 +1,21 @@
+weight,value
+ADMIE net load forecast | solar hours,4.0
+ADMIE net load forecast | other hours,1.0
+ADMIE demand forecast | solar hours,1.0
+ADMIE demand forecast | other hours,1.0
+ADMIE wind & solar forecast | solar hours,1.0
+ADMIE wind & solar forecast | other hours,1.0
+expected surplus | solar hours,4.0
+expected surplus | other hours,1.0
+season | solar hours,0.0
+season | other hours,1.0
+"ADMIE's recent errors, all day | solar hours",1.0
+"ADMIE's recent errors, all day | other hours",1.0
+"ADMIE's recent errors, midday | solar hours",1.0
+"ADMIE's recent errors, midday | other hours",1.0
+wind forecast | solar hours,1.0
+wind forecast | other hours,1.0
+sunshine forecast | solar hours,1.0
+sunshine forecast | other hours,1.0
+temperature forecast | solar hours,1.0
+temperature forecast | other hours,1.0

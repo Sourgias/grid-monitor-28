@@ -1,0 +1,15 @@
+run,pass,change,MAE_tuning
+"tuned weights (64), tuned on Apr-Dec 2024",1,ADMIE net load forecast: 1 -> 4,288.3161858974359
+"tuned weights (64), tuned on Apr-Dec 2024",1,expected surplus: 1 -> 2,287.75192307692305
+"tuned weights (64), tuned on Apr-Dec 2024",1,wind forecast: 1 -> 0,286.06233974358975
+"tuned weights (64), tuned on Apr-Dec 2024",2,"ADMIE's recent errors, midday: 1 -> 0",284.5120192307692
+"tuned weights (64), tuned on 2025",1,ADMIE net load forecast: 1 -> 4,333.5419065656566
+"tuned weights (64), tuned on 2025",1,ADMIE demand forecast: 1 -> 0,332.363952020202
+"tuned weights (64), tuned on 2025",1,season: 1 -> 0,331.75087121212124
+"weights by part of day, tuned on Apr-Dec 2024",1,ADMIE net load forecast | solar hours: 1 -> 4,289.3389423076923
+"weights by part of day, tuned on Apr-Dec 2024",1,ADMIE net load forecast | other hours: 1 -> 4,288.3161858974359
+"weights by part of day, tuned on Apr-Dec 2024",1,ADMIE wind & solar forecast | solar hours: 1 -> 4,287.5706730769231
+"weights by part of day, tuned on 2025",1,ADMIE net load forecast | solar hours: 1 -> 4,333.53222222222223
+"weights by part of day, tuned on 2025",1,ADMIE demand forecast | solar hours: 1 -> 0,332.73359848484847
+"weights by part of day, tuned on 2025",1,expected surplus | solar hours: 1 -> 4,331.6214267676768
+"weights by part of day, tuned on 2025",1,season | solar hours: 1 -> 0,330.9194823232323
