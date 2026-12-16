@@ -212,8 +212,14 @@ if __name__ == "__main__":
     ap.add_argument("--start", default=START, help=f"first day, YYYY-MM-DD (default {START})")
     ap.add_argument("--end", default=END, help=f"day after the last one, YYYY-MM-DD (default {END})")
     ap.add_argument("--out", default=None, help="output folder, relative to the project (default data/admie)")
+    ap.add_argument("--types", default=None,
+                    help="comma-separated ADMIE file types to download instead of CATEGORIES "
+                         "(names as in filetypes.json), e.g. DailyAuctionsSpecificationsATC,ISP1Requirements")
     args = ap.parse_args()
     START, END = args.start, args.end
+    if args.types:
+        CATEGORIES = {t.strip(): "requested on the command line" for t in args.types.split(",") if t.strip()}
+        CATEGORY_START = {}
     if args.out:
         OUT_DIR = PROJECT_DIR / args.out
     names = list_filetypes()

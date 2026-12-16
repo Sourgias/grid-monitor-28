@@ -1,0 +1,16 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+"Similar days, tuned weights (64) vs equal weights",VALIDATION,-4.965091807909552,-7.277328389830508,-2.665126942090293,clearly BETTER
+"Similar days, tuned weights (64) vs equal weights",TEST,-15.870876141552525,-22.90480700627849,-8.895791238584504,clearly BETTER
+"Similar days, tuned weights (64) vs equal weights",FRESH,11.782346491228006,-5.28103618421055,31.152595942982572,no clear difference
+"Similar days, weights by part of day vs equal weights",VALIDATION,-3.9181850282485877,-7.118515889830535,-0.894231108757044,clearly BETTER
+"Similar days, weights by part of day vs equal weights",TEST,-20.544734589041095,-29.59518585901829,-12.144184860159795,clearly BETTER
+"Similar days, weights by part of day vs equal weights",FRESH,1.4849780701754258,-11.07232456140342,14.686058114034898,no clear difference
+"Similar days, 1/distance, N=25 vs equal weights",VALIDATION,-2.0912429378531074,-3.190547492937892,-0.9330125353107465,clearly BETTER
+"Similar days, 1/distance, N=25 vs equal weights",TEST,-6.489954337899556,-9.062603453196282,-4.088352597032004,clearly BETTER
+"Similar days, 1/distance, N=25 vs equal weights",FRESH,-5.5373903508772315,-10.01321271929817,-1.4601096491227483,clearly BETTER
+"Similar days, only net load x4 (post-hoc) vs equal weights",VALIDATION,-3.079251412429326,-4.842926553672393,-1.258220162429419,clearly BETTER
+"Similar days, only net load x4 (post-hoc) vs equal weights",TEST,-13.838013698630176,-18.889996432648356,-8.730437357305899,clearly BETTER
+"Similar days, only net load x4 (post-hoc) vs equal weights",FRESH,-3.053289473684185,-11.589912280701808,5.056118421052528,no clear difference
+"Similar days, net load x4 + 1/distance (post-hoc) vs equal weights",VALIDATION,-5.242422316384128,-7.5591068149717255,-3.097514300847421,clearly BETTER
+"Similar days, net load x4 + 1/distance (post-hoc) vs equal weights",TEST,-20.972688356164397,-27.58900756278539,-14.662606663812877,clearly BETTER
+"Similar days, net load x4 + 1/distance (post-hoc) vs equal weights",FRESH,-7.831030701754475,-16.705120614035064,1.3183059210525314,no clear difference

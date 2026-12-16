@@ -1,0 +1,386 @@
+month,regime,C2,C0,C1,C3,ADMIE minus offset,Similar days,C4
+2024-07,working day / night / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-07,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2024-07,working day / midday / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2024-07,working day / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2024-07,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2024-07,day off / morning / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-07,day off / midday / no surplus,0.3,0.0,0.0,0.0,0.0,0.0,0.7
+2024-07,day off / midday / surplus,0.3,0.0,0.0,0.0,0.0,0.0,0.7
+2024-07,day off / evening / no surplus,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+2024-07,day off / morning / surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-08,working day / night / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-08,working day / morning / no surplus,0.4,0.0,0.6,0.0,0.0,0.0,0.0
+2024-08,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2024-08,working day / evening / no surplus,0.2,0.8,0.0,0.0,0.0,0.0,0.0
+2024-08,day off / night / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2024-08,day off / morning / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-08,day off / midday / no surplus,0.3,0.0,0.0,0.0,0.0,0.0,0.7
+2024-08,day off / evening / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-08,day off / morning / surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-08,day off / midday / surplus,0.3,0.0,0.0,0.0,0.0,0.0,0.7
+2024-08,day off / evening / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-09,day off / night / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2024-09,day off / morning / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2024-09,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-09,day off / evening / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-09,working day / night / no surplus,0.0,0.0,0.0,0.0,0.0,1.0,0.0
+2024-09,working day / morning / no surplus,0.5,0.0,0.5,0.0,0.0,0.0,0.0
+2024-09,working day / midday / no surplus,0.8,0.0,0.0,0.0,0.0,0.0,0.2
+2024-09,working day / evening / no surplus,0.2,0.8,0.0,0.0,0.0,0.0,0.0
+2024-09,day off / midday / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-09,working day / midday / surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2024-09,day off / morning / surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-09,day off / evening / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-10,working day / night / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2024-10,working day / morning / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2024-10,working day / midday / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2024-10,working day / midday / surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2024-10,working day / evening / no surplus,0.2,0.8,0.0,0.0,0.0,0.0,0.0
+2024-10,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2024-10,day off / morning / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-10,day off / midday / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-10,day off / evening / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-10,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-10,day off / evening / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-10,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2024-10,working day / evening / surplus,0.2,0.8,0.0,0.0,0.0,0.0,0.0
+2024-10,day off / morning / surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-11,working day / night / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2024-11,working day / morning / no surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2024-11,working day / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2024-11,working day / midday / surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2024-11,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2024-11,working day / evening / no surplus,0.2,0.8,0.0,0.0,0.0,0.0,0.0
+2024-11,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2024-11,day off / morning / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-11,day off / midday / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-11,day off / evening / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-11,day off / morning / surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-11,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-12,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2024-12,day off / morning / no surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-12,day off / midday / no surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2024-12,day off / evening / no surplus,0.0,0.0,0.0,1.0,0.0,0.0,0.0
+2024-12,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2024-12,working day / morning / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2024-12,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2024-12,working day / evening / no surplus,0.4,0.6,0.0,0.0,0.0,0.0,0.0
+2024-12,working day / midday / surplus,0.3,0.7,0.0,0.0,0.0,0.0,0.0
+2024-12,day off / morning / surplus,0.0,1.0,0.0,0.0,0.0,0.0,0.0
+2024-12,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-01,day off / night / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2025-01,day off / morning / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-01,day off / midday / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-01,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-01,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-01,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-01,working day / morning / no surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-01,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-01,working day / evening / no surplus,0.3,0.7,0.0,0.0,0.0,0.0,0.0
+2025-01,working day / midday / surplus,0.7,0.0,0.0,0.0,0.3,0.0,0.0
+2025-02,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-02,day off / morning / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-02,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-02,day off / evening / no surplus,0.3,0.0,0.0,0.7,0.0,0.0,0.0
+2025-02,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-02,working day / morning / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-02,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-02,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-02,working day / midday / surplus,0.7,0.0,0.0,0.0,0.3,0.0,0.0
+2025-02,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-03,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-03,day off / morning / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-03,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-03,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-03,day off / midday / surplus,0.2,0.0,0.0,0.0,0.0,0.0,0.8
+2025-03,working day / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-03,working day / morning / no surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-03,working day / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-03,working day / midday / surplus,0.7,0.0,0.0,0.0,0.3,0.0,0.0
+2025-03,working day / evening / no surplus,0.3,0.7,0.0,0.0,0.0,0.0,0.0
+2025-03,working day / evening / surplus,0.3,0.7,0.0,0.0,0.0,0.0,0.0
+2025-03,day off / morning / surplus,0.2,0.0,0.0,0.0,0.8,0.0,0.0
+2025-03,day off / evening / surplus,0.2,0.0,0.0,0.0,0.0,0.0,0.8
+2025-03,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-04,working day / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-04,working day / morning / no surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-04,working day / midday / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-04,working day / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-04,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-04,day off / morning / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-04,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-04,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-04,working day / midday / surplus,0.5,0.5,0.0,0.0,0.0,0.0,0.0
+2025-04,working day / evening / surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-04,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-04,day off / evening / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-04,day off / morning / surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-04,working day / night / surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-04,working day / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-05,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-05,day off / night / surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-05,day off / morning / surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-05,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-05,day off / evening / surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-05,day off / evening / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-05,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-05,working day / morning / no surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-05,working day / morning / surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-05,working day / midday / surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-05,working day / evening / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-05,working day / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-05,day off / morning / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-05,working day / midday / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-05,day off / midday / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-06,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-06,working day / morning / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2025-06,working day / midday / surplus,0.9,0.0,0.0,0.0,0.0,0.0,0.1
+2025-06,working day / evening / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-06,working day / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-06,working day / midday / no surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-06,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-06,day off / morning / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-06,day off / morning / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-06,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-06,day off / evening / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-06,day off / evening / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-06,working day / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-06,day off / midday / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2025-07,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-07,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-07,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-07,working day / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-07,working day / midday / surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-07,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-07,day off / morning / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-07,day off / morning / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-07,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-07,day off / evening / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-07,day off / midday / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2025-07,day off / evening / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-08,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-08,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-08,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-08,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-08,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-08,day off / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-08,day off / morning / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-08,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-08,day off / evening / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-08,working day / midday / surplus,0.9,0.0,0.0,0.0,0.0,0.1,0.0
+2025-08,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2025-08,working day / evening / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-08,day off / evening / surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-09,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-09,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-09,working day / midday / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-09,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-09,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-09,working day / morning / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-09,working day / evening / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-09,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-09,day off / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-09,day off / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2025-09,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-09,day off / evening / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2025-09,day off / evening / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-09,day off / midday / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-10,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-10,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-10,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-10,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-10,working day / midday / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2025-10,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-10,day off / morning / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2025-10,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-10,day off / evening / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-10,day off / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-10,day off / evening / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-10,day off / midday / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2025-11,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-11,day off / morning / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2025-11,day off / midday / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2025-11,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-11,day off / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-11,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-11,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-11,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2025-11,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-11,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-11,working day / morning / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-11,working day / midday / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2025-12,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2025-12,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-12,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2025-12,working day / midday / surplus,0.6,0.0,0.0,0.4,0.0,0.0,0.0
+2025-12,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2025-12,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2025-12,day off / morning / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2025-12,day off / midday / no surplus,0.1,0.0,0.0,0.0,0.0,0.9,0.0
+2025-12,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2025-12,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2025-12,day off / morning / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2025-12,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-01,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-01,day off / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.0,0.4
+2026-01,day off / morning / surplus,0.9,0.0,0.0,0.0,0.1,0.0,0.0
+2026-01,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-01,day off / midday / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-01,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-01,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-01,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-01,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-01,working day / midday / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2026-01,working day / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-01,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-02,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-02,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-02,day off / midday / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-02,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-02,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-02,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-02,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-02,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-02,day off / morning / surplus,0.8,0.2,0.0,0.0,0.0,0.0,0.0
+2026-02,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-02,working day / midday / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2026-02,day off / evening / surplus,0.4,0.0,0.0,0.6,0.0,0.0,0.0
+2026-02,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-03,day off / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-03,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-03,day off / morning / surplus,0.8,0.2,0.0,0.0,0.0,0.0,0.0
+2026-03,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-03,day off / evening / surplus,0.4,0.0,0.0,0.6,0.0,0.0,0.0
+2026-03,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-03,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-03,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-03,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-03,working day / midday / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2026-03,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-03,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-03,working day / evening / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-03,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-04,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-04,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-04,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-04,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-04,working day / midday / surplus,0.6,0.0,0.0,0.4,0.0,0.0,0.0
+2026-04,day off / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-04,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-04,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-04,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-04,day off / evening / surplus,0.4,0.0,0.0,0.6,0.0,0.0,0.0
+2026-04,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-04,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-04,working day / evening / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-04,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-05,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-05,day off / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.0,0.4
+2026-05,day off / morning / surplus,0.9,0.0,0.0,0.0,0.1,0.0,0.0
+2026-05,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-05,day off / evening / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2026-05,day off / evening / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-05,day off / night / surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-05,working day / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-05,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-05,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-05,working day / midday / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2026-05,working day / evening / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-05,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-05,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-06,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-06,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-06,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-06,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-06,day off / evening / surplus,0.5,0.0,0.0,0.5,0.0,0.0,0.0
+2026-06,day off / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-06,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-06,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-06,working day / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-06,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-06,working day / evening / surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-06,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-06,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-07,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-07,working day / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-07,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-07,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-07,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-07,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-07,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-07,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-07,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-07,day off / evening / surplus,0.8,0.0,0.0,0.0,0.0,0.2,0.0
+2026-07,day off / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-07,working day / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-07,working day / evening / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-08,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-08,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-08,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-08,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-08,day off / evening / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-08,day off / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-08,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-08,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-08,working day / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-08,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-08,working day / evening / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-08,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-08,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-09,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-09,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-09,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-09,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-09,working day / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-09,working day / evening / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-09,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-09,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-09,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-09,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-09,day off / evening / surplus,0.1,0.0,0.0,0.0,0.0,0.0,0.9
+2026-09,day off / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-09,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-09,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-09,day off / night / surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-10,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-10,working day / night / surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-10,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-10,working day / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-10,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-10,working day / evening / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-10,working day / evening / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-10,day off / night / no surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-10,day off / night / surplus,0.2,0.0,0.0,0.0,0.0,0.8,0.0
+2026-10,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-10,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-10,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-10,day off / evening / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-10,day off / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-10,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-10,day off / midday / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-11,day off / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-11,day off / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.0,0.5
+2026-11,day off / midday / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-11,day off / evening / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-11,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-11,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-11,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-11,working day / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0
+2026-11,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-11,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-11,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-11,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-11,working day / night / surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-12,working day / night / no surplus,0.4,0.0,0.0,0.0,0.0,0.6,0.0
+2026-12,working day / morning / no surplus,0.5,0.0,0.0,0.0,0.0,0.5,0.0
+2026-12,working day / morning / surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-12,working day / midday / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-12,working day / midday / no surplus,1.0,0.0,0.0,0.0,0.0,0.0,0.0
+2026-12,working day / evening / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-12,day off / night / no surplus,0.3,0.0,0.0,0.0,0.0,0.7,0.0
+2026-12,day off / morning / no surplus,0.6,0.0,0.0,0.0,0.0,0.0,0.4
+2026-12,day off / morning / surplus,0.8,0.0,0.0,0.0,0.2,0.0,0.0
+2026-12,day off / midday / surplus,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+2026-12,day off / midday / no surplus,0.7,0.0,0.0,0.0,0.0,0.3,0.0
+2026-12,day off / evening / no surplus,0.6,0.0,0.0,0.0,0.0,0.4,0.0

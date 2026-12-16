@@ -1,0 +1,9 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+H1 similar-days demand - corrected RES vs C2 (script 53),VALIDATION,32.7692879798216,25.712672406136527,40.13762194275184,clearly WORSE
+H1 similar-days demand - corrected RES vs C2 (script 53),TEST,23.885537235300056,14.685434533998345,33.14604359508663,clearly WORSE
+H2 average demand - corrected RES vs C2 (script 53),VALIDATION,8.142470945079419,3.9518308608028105,12.37983901264438,clearly WORSE
+H2 average demand - corrected RES vs C2 (script 53),TEST,2.9016664360231132,-3.170120784265853,8.332111385740783,no clear difference
+H3 monthly mix demand - corrected RES vs C2 (script 53),VALIDATION,5.696928884455626,1.9353708526632518,9.284949802579986,clearly WORSE
+H3 monthly mix demand - corrected RES vs C2 (script 53),TEST,1.0006126338667443,-3.926340391830363,6.084396324567059,no clear difference
+S split: both parts by the correction model vs C2 (script 53),VALIDATION,4.013510476266329,1.3999138948866512,6.466191364816285,clearly WORSE
+S split: both parts by the correction model vs C2 (script 53),TEST,-0.5103482141183528,-4.215759056778459,3.232888288875668,no clear difference

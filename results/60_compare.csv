@@ -1,0 +1,10 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+Analog ensemble (picked on validation) vs C2 (script 53),VALIDATION,15.661110230104072,8.195044770651931,23.52748309056498,clearly WORSE
+Analog ensemble (picked on validation) vs C2 (script 53),TEST,43.27259389452421,24.97753066318282,62.214470177636834,clearly WORSE
+Analog ensemble (picked on validation) vs C2 (script 53),FRESH,50.042109486936326,19.789114014121274,82.67664732037328,clearly WORSE
+Blend 50/50: analog + C2 vs C2 (script 53),VALIDATION,0.13835999172340058,-3.5210628725205777,4.027234724825362,no clear difference
+Blend 50/50: analog + C2 vs C2 (script 53),TEST,0.5727332621680192,-8.632087358283874,10.249021222554479,no clear difference
+Blend 50/50: analog + C2 vs C2 (script 53),FRESH,14.67532421623464,-3.657338084328099,32.62594431400835,no clear difference
+"Blend, monthly weight: analog + C2 vs C2 (script 53)",VALIDATION,-1.5757040892828962,-4.134491502633884,1.0762254373563989,no clear difference
+"Blend, monthly weight: analog + C2 vs C2 (script 53)",TEST,-5.089381474899178,-9.669303103255862,-0.4580956912876437,clearly BETTER
+"Blend, monthly weight: analog + C2 vs C2 (script 53)",FRESH,5.0907855451880195,-4.458179803820894,14.444802222085949,no clear difference

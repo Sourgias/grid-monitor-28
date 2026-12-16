@@ -1,0 +1,11 @@
+condition,weight_equal,weight_tuned
+ADMIE net load forecast,1.0,4.0
+ADMIE demand forecast,1.0,1.0
+ADMIE wind & solar forecast,1.0,0.0
+expected surplus,1.0,2.0
+season,1.0,1.0
+"ADMIE's recent errors, all day",1.0,1.0
+"ADMIE's recent errors, midday",1.0,1.0
+wind forecast,1.0,0.0
+sunshine forecast,1.0,1.0
+temperature forecast,1.0,1.0

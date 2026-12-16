@@ -25,6 +25,7 @@ THE CANDIDATES (all start from ADMIE's forecast and learn its gap to the grid me
   Each candidate = average of a Ridge regression and gradient-boosted trees (absolute error), as 36.
 """
 
+import argparse
 import time
 import warnings
 
@@ -108,6 +109,14 @@ def metrics(f, y):
 
 
 def main():
+    global WF_END
+    ap = argparse.ArgumentParser(description="Candidates for 2024-26, chosen on CHOOSE, looked at on CONFIRM.")
+    ap.add_argument("--fresh-end", default=None, help="last day of the fresh test from November 2026, e.g. 2026-12-09 "
+                                                      "(needs the new months in 31, 33, 34 and 48 first)")
+    args = ap.parse_args()
+    fresh = ("2026-11-01", args.fresh_end) if args.fresh_end else None
+    if fresh:
+        WF_END = pd.Timestamp(args.fresh_end).to_period("M").to_timestamp().strftime("%Y-%m-%d")
     RESULTS.mkdir(exist_ok=True)
     rng = np.random.default_rng(42)
     y, adm, F, A, W, P = m36.build_features()
@@ -158,11 +167,18 @@ def main():
     co.to_csv(RESULTS / "53_confirm.csv")
     print(f"\n2. CONFIRM {CONFIRM[0]} -> {CONFIRM[1]} (all shown; only the PICKED one counts):")
     print(co.round(2).to_string())
+    periods = [("CHOOSE", CHOOSE), ("CONFIRM", CONFIRM)]
+    if fresh:
+        fr = pd.DataFrame({k: metrics(m36.in_period(Pdf[k], fresh), m36.in_period(yy, fresh)) for k in Pdf}).T
+        fr.to_csv(RESULTS / "53_fresh.csv")
+        print(f"\n3. FRESH {fresh[0]} -> {fresh[1]} (never looked at before: the honest test):")
+        print(fr.round(2).to_string())
+        periods.append(("FRESH", fresh))
     rows = []
     for other in [base, "ADMIE minus its usual offset", "ADMIE published"]:
         if other == best:
             continue
-        for pname, p in [("CHOOSE", CHOOSE), ("CONFIRM", CONFIRM)]:
+        for pname, p in periods:
             d, lo, hi, v = m36.boot_diff(m36.in_period(Pdf[best], p), m36.in_period(Pdf[other], p),
                                          m36.in_period(yy, p), rng)
             rows.append({"comparison": f"{best} vs {other}", "period": pname, "diff": d, "ci_lo": lo, "ci_hi": hi, "verdict": v})
