@@ -68,6 +68,8 @@ CANDIDATES = {
                                         epochs=80, hidden=48, layers=2, dropout=0.2, lr=1e-3, batch=32),
     "L2 = L1 + C2 inputs": dict(inputs="c2", bidir=True, loss="mae", seeds=3, early=True,
                                 epochs=80, hidden=48, layers=2, dropout=0.2, lr=1e-3, batch=32),
+    "L3 = L2 + refit": dict(inputs="c2", bidir=True, loss="mae", seeds=3, early=True, refit=True,
+                            epochs=80, hidden=48, layers=2, dropout=0.2, lr=1e-3, batch=32),
 }
 SHORT = {k.split()[0]: k for k in CANDIDATES}
 
@@ -150,16 +152,16 @@ def scale_fold(Xtr, ytr, Xte):
     return Xtr.astype("float32"), ((ytr - ym) / ys).astype("float32"), Xte.astype("float32"), ym, ys
 
 
-def train_one(Xtr, ytr, Xva, yva, cfg, seed):
+def train_one(Xtr, ytr, Xva, yva, cfg, seed, epochs=None):
     torch.manual_seed(seed)
     np.random.seed(seed)
     model = DayLSTM(Xtr.shape[-1], cfg["hidden"], cfg["layers"], cfg["dropout"], cfg["bidir"])
     loss_fn = nn.L1Loss() if cfg["loss"] == "mae" else nn.MSELoss()
     opt = torch.optim.Adam(model.parameters(), lr=cfg["lr"])
     Xt, yt = torch.from_numpy(Xtr), torch.from_numpy(ytr)
-    best, best_state, bad = np.inf, None, 0
+    best, best_state, bad, best_ep = np.inf, None, 0, 0
     g = torch.Generator().manual_seed(seed)
-    for _ in range(cfg["epochs"]):
+    for ep in range(epochs or cfg["epochs"]):
         model.train()
         for b in torch.randperm(len(Xt), generator=g).split(cfg["batch"]):
             opt.zero_grad()
@@ -172,7 +174,7 @@ def train_one(Xtr, ytr, Xva, yva, cfg, seed):
             with torch.no_grad():
                 v = (model(torch.from_numpy(Xva)) - torch.from_numpy(yva)).abs().mean().item()
             if v < best - 1e-4:
-                best, best_state, bad = v, copy.deepcopy(model.state_dict()), 0
+                best, best_state, bad, best_ep = v, copy.deepcopy(model.state_dict()), 0, ep + 1
             else:
                 bad += 1
                 if bad >= PATIENCE:
@@ -180,7 +182,7 @@ def train_one(Xtr, ytr, Xva, yva, cfg, seed):
     if best_state is not None:
         model.load_state_dict(best_state)
     model.eval()
-    return model
+    return model, best_ep
 
 
 def fit_predict(Xtr, ytr, Xte, cfg, dry_run):
@@ -194,7 +196,9 @@ def fit_predict(Xtr, ytr, Xte, cfg, dry_run):
         Xfit, yfit, Xva, yva = Xtr, ytr_s, None, None
     outs = []
     for s in range(cfg["seeds"]):
-        model = train_one(Xfit, yfit, Xva, yva, cfg, seed=42 + s)
+        model, best_ep = train_one(Xfit, yfit, Xva, yva, cfg, seed=42 + s)
+        if cfg.get("refit") and Xva is not None:
+            model, _ = train_one(Xtr, ytr_s, None, None, cfg, seed=42 + s, epochs=max(best_ep, 1))
         with torch.no_grad():
             outs.append(model(torch.from_numpy(Xte)).numpy())
     return np.mean(outs, axis=0) * ys + ym
@@ -247,7 +251,7 @@ def blend_monthly(a, b, y):
 
 def main():
     ap = argparse.ArgumentParser(description="LSTM candidates against C2 of script 53.")
-    ap.add_argument("--cands", default="L0,L1,L2", help="which candidates, e.g. L1,L2")
+    ap.add_argument("--cands", default="L0,L1,L2,L3", help="which candidates, e.g. L1,L2")
     ap.add_argument("--seeds", type=int, default=None, help="override the number of seeds of L1/L2")
     ap.add_argument("--fresh-end", default=None, help="last day of the fresh test, e.g. 2026-12-09 "
                                                       "(needs the November files in 31/33 and 53 re-run)")
