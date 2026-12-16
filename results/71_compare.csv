@@ -1,0 +1,16 @@
+comparison,period,diff,ci_lo,ci_hi,verdict
+L5 average of the top settings vs C2 tuned (70),CHOOSE,10.325311504457426,5.5241374399219785,15.445828683259132,clearly WORSE
+L5 average of the top settings vs C2 tuned (70),CONFIRM,-11.766502889889063,-20.789924108122353,-2.7867568813716375,clearly BETTER
+L5 average of the top settings vs C2 tuned (70),FRESH,2.0720992192889978,-17.32008960681714,23.39988657128868,no clear difference
+Blend 50/50: L5 + C2 tuned vs C2 tuned (70),CHOOSE,0.6193477045475324,-1.896540099892511,2.961603781830195,no clear difference
+Blend 50/50: L5 + C2 tuned vs C2 tuned (70),CONFIRM,-13.31373124294703,-17.90147632617617,-8.764399830039348,clearly BETTER
+Blend 50/50: L5 + C2 tuned vs C2 tuned (70),FRESH,-2.8591331726804543,-13.348490854240385,7.547696650962487,no clear difference
+"Blend, monthly weight: L5 + C2 tuned vs C2 tuned (70)",CHOOSE,0.2353396282198847,-1.2115477965850838,1.6422676190446683,no clear difference
+"Blend, monthly weight: L5 + C2 tuned vs C2 tuned (70)",CONFIRM,-9.488059703642996,-12.562326860276592,-6.162076351588879,clearly BETTER
+"Blend, monthly weight: L5 + C2 tuned vs C2 tuned (70)",FRESH,-2.8285173311303784,-12.262749819660838,6.030935939565852,no clear difference
+"Blend, weight per month and time of day: L5 + C2 tuned vs C2 tuned (70)",CHOOSE,-0.354032299752409,-1.8330397893145542,1.131567649520898,no clear difference
+"Blend, weight per month and time of day: L5 + C2 tuned vs C2 tuned (70)",CONFIRM,-7.32987728744884,-10.29252666886533,-4.4213941323411055,clearly BETTER
+"Blend, weight per month and time of day: L5 + C2 tuned vs C2 tuned (70)",FRESH,-3.30344406866661,-12.138757459743506,5.517990012159221,no clear difference
+L5 average of the top settings vs L4 tuned (67),CHOOSE,-1.7878531109546258,-4.86703112269791,1.2227380062913382,no clear difference
+L5 average of the top settings vs L4 tuned (67),CONFIRM,-2.675708949075973,-7.824554434279927,2.794980909002474,no clear difference
+L5 average of the top settings vs L4 tuned (67),FRESH,-3.3433901435451654,-10.728848998212065,4.467300137846064,no clear difference
