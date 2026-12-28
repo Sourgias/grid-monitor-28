@@ -1,0 +1,5 @@
+band,share,with_order,without,diff,verdict
+0–500 MW,33.0,-530.0,-344.0,-186.0,clearly larger with orders
+"500–1,500 MW",55.0,-742.0,-549.0,-194.0,clearly larger with orders
+"1,500–3,000 MW",74.0,-1478.0,-1389.0,-89.0,no clear difference
+"Above 3,000 MW",78.0,-3027.0,-3030.0,3.0,no clear difference
