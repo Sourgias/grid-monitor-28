@@ -1,0 +1,91 @@
+difference,period,hours,prices,EUR per hour,ci_lo,ci_hi,verdict
+Model 2 - Model 1,validation,all,all prices,3.7740451118812426,1.3460723204638352,6.200519075006534,clearly DEARER
+Model 2 - Model 1,validation,all,extremes cut,3.9782890403144293,1.6229150244627464,6.375639320518929,clearly DEARER
+Model 2 - Model 1,validation,no surplus,all prices,-0.30581447627794295,-2.0493683948002364,1.3597346708310851,not clear
+Model 2 - Model 1,validation,no surplus,extremes cut,-0.097927109769375,-1.7019970968417708,1.4786092587165476,not clear
+Model 2 - Model 1,validation,surplus,all prices,36.37918252030608,20.79790367242459,53.490193235440636,clearly DEARER
+Model 2 - Model 1,validation,surplus,extremes cut,36.55430907434931,20.861670281219155,53.65549800908327,clearly DEARER
+Model 2 - Model 1,of which 2025,all,all prices,5.367747233986752,1.4605962834230366,9.440518075603086,clearly DEARER
+Model 2 - Model 1,of which 2025,all,extremes cut,5.760332651889407,2.00467792353559,9.808701038455844,clearly DEARER
+Model 2 - Model 1,of which 2025,no surplus,all prices,-1.975935000108082,-4.386895568603705,0.38758297644823275,not clear
+Model 2 - Model 1,of which 2025,no surplus,extremes cut,-1.56130770430222,-3.769517867500722,0.6497112802955939,not clear
+Model 2 - Model 1,of which 2025,surplus,all prices,51.629561123422874,29.221633184161444,74.74295208149627,clearly DEARER
+Model 2 - Model 1,of which 2025,surplus,extremes cut,51.88329286808275,29.482335180078596,75.12006343454419,clearly DEARER
+Model 2 - Model 1,val. old price rule,all,all prices,5.607424602243581,2.4870159202503275,8.757249159415503,clearly DEARER
+Model 2 - Model 1,val. old price rule,all,extremes cut,5.808772919801893,2.8471146143034565,8.937428780604984,clearly DEARER
+Model 2 - Model 1,val. old price rule,no surplus,all prices,0.4101896532105386,-1.6577920472105065,2.399116992579088,not clear
+Model 2 - Model 1,val. old price rule,no surplus,extremes cut,0.6151390122444895,-1.2349039837132179,2.4744075188316423,not clear
+Model 2 - Model 1,val. old price rule,surplus,all prices,50.321982668854716,30.041292207603366,72.68892941481276,clearly DEARER
+Model 2 - Model 1,val. old price rule,surplus,extremes cut,50.49234932409799,30.041292207603366,72.97239859742942,clearly DEARER
+Model 2 - Model 1,val. new price rule,all,all prices,-1.2266521636508485,-4.702408469535988,2.3702887655169875,not clear
+Model 2 - Model 1,val. new price rule,all,extremes cut,-1.014510212201084,-4.434050283934745,2.500524445168702,not clear
+Model 2 - Model 1,val. new price rule,no surplus,all prices,-2.318096630915575,-5.31011444004866,0.6232336162542615,not clear
+Model 2 - Model 1,val. new price rule,no surplus,extremes cut,-2.1019521891083106,-5.018037813282726,0.7736813034584942,not clear
+Model 2 - Model 1,val. new price rule,surplus,all prices,6.043029469827539,-12.209773008487527,26.795566231704946,not clear
+Model 2 - Model 1,val. new price rule,surplus,extremes cut,6.228512409744624,-11.882567085729839,26.930928078441948,not clear
+Model 2 - Model 1,test 2026,all,all prices,0.6942793887717364,-4.556908811032338,6.427683229194069,not clear
+Model 2 - Model 1,test 2026,all,extremes cut,0.3829289727420352,-4.783503774754313,6.028815176178804,not clear
+Model 2 - Model 1,test 2026,no surplus,all prices,-1.2437245640515995,-3.6906712915260127,1.2058911557589622,not clear
+Model 2 - Model 1,test 2026,no surplus,extremes cut,-1.3951796638880396,-3.732268703208028,0.9717997905432152,not clear
+Model 2 - Model 1,test 2026,surplus,all prices,6.811750940922265,-14.691897103856466,30.752906496490358,not clear
+Model 2 - Model 1,test 2026,surplus,extremes cut,5.995677587300313,-15.101712842457154,29.7667755038796,not clear
+Model 1 - ADMIE,validation,all,all prices,-54.11387047618423,-72.8574181459329,-36.04745698005538,clearly CHEAPER
+Model 1 - ADMIE,validation,all,extremes cut,-52.18590465047245,-70.6825874302915,-34.382542597540606,clearly CHEAPER
+Model 1 - ADMIE,validation,no surplus,all prices,-14.55363692663872,-21.587271195365968,-7.5124635071249415,clearly CHEAPER
+Model 1 - ADMIE,validation,no surplus,extremes cut,-12.484852022704253,-18.79497480307365,-6.124801941113209,clearly CHEAPER
+Model 1 - ADMIE,validation,surplus,all prices,-370.26858681393253,-511.9230519518215,-235.24885701483024,clearly CHEAPER
+Model 1 - ADMIE,validation,surplus,extremes cut,-369.46600907964034,-511.15753107526274,-235.24885701483024,clearly CHEAPER
+Model 1 - ADMIE,of which 2025,all,all prices,-91.86304058643215,-124.255669206993,-62.584695055302475,clearly CHEAPER
+Model 1 - ADMIE,of which 2025,all,extremes cut,-89.70651088486721,-121.99471563664365,-60.620005764671646,clearly CHEAPER
+Model 1 - ADMIE,of which 2025,no surplus,all prices,-16.74402280243215,-27.718167463460563,-6.210535253104846,clearly CHEAPER
+Model 1 - ADMIE,of which 2025,no surplus,extremes cut,-14.42974876613557,-24.381241929842233,-4.745343183540353,clearly CHEAPER
+Model 1 - ADMIE,of which 2025,surplus,all prices,-565.0782355667457,-761.1090669097332,-370.3393879853332,clearly CHEAPER
+Model 1 - ADMIE,of which 2025,surplus,extremes cut,-563.9154224807481,-759.8544771747261,-369.7521949921849,clearly CHEAPER
+Model 1 - ADMIE,val. old price rule,all,all prices,-73.52363706789801,-96.03332327228499,-52.21967106779408,clearly CHEAPER
+Model 1 - ADMIE,val. old price rule,all,extremes cut,-70.7482342103007,-92.61218314916931,-49.74063855654676,clearly CHEAPER
+Model 1 - ADMIE,val. old price rule,no surplus,all prices,-18.930777317464347,-28.700080521822596,-10.23691382647588,clearly CHEAPER
+Model 1 - ADMIE,val. old price rule,no surplus,extremes cut,-15.92526243415663,-24.40975933855704,-8.07665545544337,clearly CHEAPER
+Model 1 - ADMIE,val. old price rule,surplus,all prices,-543.2148519681007,-716.1233442787764,-383.91400281145104,clearly CHEAPER
+Model 1 - ADMIE,val. old price rule,surplus,extremes cut,-542.4192244403387,-714.6899862317961,-383.49100878407796,clearly CHEAPER
+Model 1 - ADMIE,val. new price rule,all,all prices,-1.1720941422983056,-32.42915497824502,25.73088503254158,not clear
+Model 1 - ADMIE,val. new price rule,all,extremes cut,-1.5555843347278957,-32.92495069527947,25.585512508702156,not clear
+Model 1 - ADMIE,val. new price rule,no surplus,all prices,-2.251973941685647,-11.619833820001396,6.472692847791352,not clear
+Model 1 - ADMIE,val. new price rule,no surplus,extremes cut,-2.815806565465028,-11.987132283640547,5.442991019723278,not clear
+Model 1 - ADMIE,val. new price rule,surplus,all prices,6.020559794227118,-228.80638324290817,206.78683136032697,not clear
+Model 1 - ADMIE,val. new price rule,surplus,extremes cut,6.838259493030358,-228.14466169514708,207.63005829175256,not clear
+Model 1 - ADMIE,test 2026,all,all prices,-26.057216233879103,-79.36296843343322,25.45214262661379,not clear
+Model 1 - ADMIE,test 2026,all,extremes cut,-22.60614145133498,-75.29227874471623,28.22351698855486,not clear
+Model 1 - ADMIE,test 2026,no surplus,all prices,-13.252054787310442,-28.0468478598169,0.9675931561459679,not clear
+Model 1 - ADMIE,test 2026,no surplus,extremes cut,-11.39136387279701,-25.53199498194685,2.385879129122218,not clear
+Model 1 - ADMIE,test 2026,surplus,all prices,-66.47777923425774,-273.6974539757439,140.2074738101765,not clear
+Model 1 - ADMIE,test 2026,surplus,extremes cut,-58.00652476864165,-262.69022377385556,145.8409562243409,not clear
+Model 2 - ADMIE,validation,all,all prices,-50.339825364302996,-67.97741187977749,-33.411928910851074,clearly CHEAPER
+Model 2 - ADMIE,validation,all,extremes cut,-48.20761561015803,-65.59980206513615,-31.321011190351577,clearly CHEAPER
+Model 2 - ADMIE,validation,no surplus,all prices,-14.859451402916665,-22.380057579239292,-7.391229647195917,clearly CHEAPER
+Model 2 - ADMIE,validation,no surplus,extremes cut,-12.58277913247363,-19.272934451736145,-5.863734342249254,clearly CHEAPER
+Model 2 - ADMIE,validation,surplus,all prices,-333.8894042936264,-463.6225922217675,-207.42792223109885,clearly CHEAPER
+Model 2 - ADMIE,validation,surplus,extremes cut,-332.911700005291,-462.31816413102695,-207.1955312033044,clearly CHEAPER
+Model 2 - ADMIE,of which 2025,all,all prices,-86.49529335244539,-116.55609867680225,-59.03902043895626,clearly CHEAPER
+Model 2 - ADMIE,of which 2025,all,extremes cut,-83.9461782329778,-113.93582807996725,-56.890029822086646,clearly CHEAPER
+Model 2 - ADMIE,of which 2025,no surplus,all prices,-18.71995780254023,-30.27272694035937,-7.617573461507734,clearly CHEAPER
+Model 2 - ADMIE,of which 2025,no surplus,extremes cut,-15.991056470437789,-26.405534440256037,-5.901906105968978,clearly CHEAPER
+Model 2 - ADMIE,of which 2025,surplus,all prices,-513.4486744433228,-691.7883232703653,-336.0696145328497,clearly CHEAPER
+Model 2 - ADMIE,of which 2025,surplus,extremes cut,-512.0321296126652,-689.9294527171122,-335.63564490969696,clearly CHEAPER
+Model 2 - ADMIE,val. old price rule,all,all prices,-67.91621246565443,-88.76248769526129,-48.05525246737778,clearly CHEAPER
+Model 2 - ADMIE,val. old price rule,all,extremes cut,-64.9394612904988,-85.12944588716346,-45.322025431611344,clearly CHEAPER
+Model 2 - ADMIE,val. old price rule,no surplus,all prices,-18.52058766425381,-28.731309563783693,-9.335459787695289,clearly CHEAPER
+Model 2 - ADMIE,val. old price rule,no surplus,extremes cut,-15.310123421912145,-24.306531829354636,-7.120186948181281,clearly CHEAPER
+Model 2 - ADMIE,val. old price rule,surplus,all prices,-492.8928692992459,-648.8681104523373,-345.5653865424325,clearly CHEAPER
+Model 2 - ADMIE,val. old price rule,surplus,extremes cut,-491.9268751162405,-646.9587881937241,-345.55347040320265,clearly CHEAPER
+Model 2 - ADMIE,val. new price rule,all,all prices,-2.3987463059491456,-32.214029064705265,23.49477357374871,not clear
+Model 2 - ADMIE,val. new price rule,all,extremes cut,-2.5700945469289755,-32.4052740284243,23.357031680229827,not clear
+Model 2 - ADMIE,val. new price rule,no surplus,all prices,-4.570070572601222,-14.558369956878616,4.567269357664548,not clear
+Model 2 - ADMIE,val. new price rule,no surplus,extremes cut,-4.917758754573337,-14.548312868030445,3.778200966265058,not clear
+Model 2 - ADMIE,val. new price rule,surplus,all prices,12.063589264054631,-205.523307975008,200.8698889836775,not clear
+Model 2 - ADMIE,val. new price rule,surplus,extremes cut,13.066771902774965,-204.8525515805221,201.37374347198255,not clear
+Model 2 - ADMIE,test 2026,all,all prices,-25.362936845107367,-75.20868755131339,23.036961862231717,not clear
+Model 2 - ADMIE,test 2026,all,extremes cut,-22.22321247859294,-71.13993218884424,25.271434958224006,not clear
+Model 2 - ADMIE,test 2026,no surplus,all prices,-14.49577935136204,-28.69617789634218,-0.8774253137881979,clearly CHEAPER
+Model 2 - ADMIE,test 2026,no surplus,extremes cut,-12.786543536685048,-26.424766010352943,0.38975525909380127,not clear
+Model 2 - ADMIE,test 2026,surplus,all prices,-59.66602829333553,-252.8237714173575,131.10449731541667,not clear
+Model 2 - ADMIE,test 2026,surplus,extremes cut,-52.01084718134136,-242.77504677269434,137.11198069506284,not clear
