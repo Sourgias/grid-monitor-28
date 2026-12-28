@@ -1,0 +1,37 @@
+a minus b,period,hours,MW,ci_lo,ci_hi,verdict
+ADMIE - Model 1 (tuned C2),validation,all,92.97860067345637,77.74255402640328,107.9962355393305,clearly WORSE
+ADMIE - Model 1 (tuned C2),validation,without broken,93.10454235991233,78.09761439488925,108.1068224666477,clearly WORSE
+ADMIE - Model 1 (tuned C2),test 2026,all,262.6080081747885,224.98849386862062,304.9317016480993,clearly WORSE
+ADMIE - Model 1 (tuned C2),test 2026,without broken,262.7785258577572,225.046848743403,305.0933772746195,clearly WORSE
+ADMIE - Model 1 (tuned C2),new data,all,160.2056746353187,97.05257135599878,221.17678286461506,clearly WORSE
+ADMIE - Model 1 (tuned C2),new data,without broken,160.2056746353187,97.05257135599878,221.17678286461506,clearly WORSE
+Model 2 (L5 + C2) - Model 1 (tuned C2),validation,all,0.6193477045474995,-1.7529140963804553,3.1455084236848556,no clear difference
+Model 2 (L5 + C2) - Model 1 (tuned C2),validation,without broken,0.633439249833418,-1.7407882499935683,3.160670829809681,no clear difference
+Model 2 (L5 + C2) - Model 1 (tuned C2),test 2026,all,-13.31373124294703,-17.79566700904185,-8.409498699549895,clearly BETTER
+Model 2 (L5 + C2) - Model 1 (tuned C2),test 2026,without broken,-13.285121947072238,-17.76833716956624,-8.379764669860634,clearly BETTER
+Model 2 (L5 + C2) - Model 1 (tuned C2),new data,all,-2.8591331726804543,-13.19260329608059,7.47302585072285,no clear difference
+Model 2 (L5 + C2) - Model 1 (tuned C2),new data,without broken,-2.8591331726804543,-13.19260329608059,7.47302585072285,no clear difference
+88 - Model 1 (tuned C2),validation,all,-1.2179062490369257,-3.357777835526558,0.9395001105408112,no clear difference
+88 - Model 1 (tuned C2),validation,without broken,-1.218270892300982,-3.3603224199594988,0.9414124549910764,no clear difference
+88 - Model 1 (tuned C2),test 2026,all,-8.317653540060318,-12.300534640790978,-4.1109199543890815,clearly BETTER
+88 - Model 1 (tuned C2),test 2026,without broken,-8.316188084822075,-12.300534640790978,-4.105719458413057,clearly BETTER
+88 - Model 1 (tuned C2),new data,all,-6.6323605840007716,-15.080988359471583,1.3300318080628188,no clear difference
+88 - Model 1 (tuned C2),new data,without broken,-6.6323605840007716,-15.080988359471583,1.3300318080628188,no clear difference
+L5 + 88 - Model 1 (tuned C2),validation,all,-0.24175490435432526,-3.0472632167873233,2.486167009830016,no clear difference
+L5 + 88 - Model 1 (tuned C2),validation,without broken,-0.2279525689939749,-3.04413325476468,2.514320373100902,no clear difference
+L5 + 88 - Model 1 (tuned C2),test 2026,all,-16.511764390857493,-22.184919105075384,-10.465384559835456,clearly BETTER
+L5 + 88 - Model 1 (tuned C2),test 2026,without broken,-16.482148089995004,-22.156969295046824,-10.463816897831077,clearly BETTER
+L5 + 88 - Model 1 (tuned C2),new data,all,-5.252607646194838,-18.39241357644888,7.6962406135614945,no clear difference
+L5 + 88 - Model 1 (tuned C2),new data,without broken,-5.252607646194838,-18.39241357644888,7.6962406135614945,no clear difference
+104 - Model 1 (tuned C2),validation,all,-2.864912375649023,-5.472708114041279,-0.2701668409804967,clearly BETTER
+104 - Model 1 (tuned C2),validation,without broken,-2.8651829404031712,-5.472708114041279,-0.2699804598465704,clearly BETTER
+104 - Model 1 (tuned C2),test 2026,all,4.74876884428931,-1.1235384080676427,11.088442273859501,no clear difference
+104 - Model 1 (tuned C2),test 2026,without broken,4.753974373151806,-1.1166544432346155,11.091193358250944,no clear difference
+104 - Model 1 (tuned C2),new data,all,-5.935940726933295,-13.976358963954993,1.9043935867476518,no clear difference
+104 - Model 1 (tuned C2),new data,without broken,-5.935940726933295,-13.976358963954993,1.9043935867476518,no clear difference
+"C2 retrained here, clean table - C2 retrained here, old table",validation,all,-0.24057551383038872,-0.7082449985809193,0.20739683786306617,no clear difference
+"C2 retrained here, clean table - C2 retrained here, old table",validation,without broken,-0.24067749582017592,-0.7085452296104473,0.2077398149266842,no clear difference
+"C2 retrained here, clean table - C2 retrained here, old table",test 2026,all,-1.9524496156793671,-4.034541811887678,0.14099146553679798,no clear difference
+"C2 retrained here, clean table - C2 retrained here, old table",test 2026,without broken,-1.9555709618404948,-4.0346348154118,0.13587952261868044,no clear difference
+"C2 retrained here, clean table - C2 retrained here, old table",new data,all,9.485918954650339,3.88924959992185,14.751856317880778,clearly WORSE
+"C2 retrained here, clean table - C2 retrained here, old table",new data,without broken,9.485918954650339,3.88924959992185,14.751856317880778,clearly WORSE
