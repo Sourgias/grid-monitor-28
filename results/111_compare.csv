@@ -1,0 +1,91 @@
+low:high,first,minus,hours,period,diff,ci_lo,ci_hi,verdict
+3:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,validation,-2.3952497149588337,-8.698662084613508,4.024847695776413,not clear
+3:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,test 2026,9.49450338779306,-0.09455335840841549,19.17799086826743,not clear
+3:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,fresh,-19.256288994546352,-43.562428647380145,3.623944713482533,not clear
+3:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,validation,87.5381500461632,52.790492016284134,121.52153574580672,clearly DEARER
+3:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,test 2026,25.11247102593871,-6.870091858912346,58.77196812590089,not clear
+3:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,fresh,5.750870902266389,-62.69743784082886,81.80143455430866,not clear
+3:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,validation,-105.89714867416723,-129.74683197437514,-83.38902081765502,clearly CHEAPER
+3:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,test 2026,-109.39300733126942,-140.39693701015958,-77.79739258164507,clearly CHEAPER
+3:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,fresh,-97.88221316195471,-168.92510155493304,-33.301507042142795,clearly CHEAPER
+3:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,validation,-239.97811323070115,-378.74857381135655,-96.7316064962725,clearly CHEAPER
+3:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,test 2026,-22.25127293297615,-78.35880341934278,26.55181334099576,not clear
+3:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,fresh,-105.39727648793537,-187.00600001590513,-31.085180313312645,clearly CHEAPER
+3:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,validation,3.9090010639096993,-0.13320461787806398,8.400544820033828,not clear
+3:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,test 2026,-4.365112057485037,-10.862040648510332,2.230650822637987,not clear
+3:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,fresh,-17.450150589793353,-41.846693702605634,2.679296246679232,not clear
+3:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,validation,57.33471847564695,35.237152226799054,79.94840520882518,clearly DEARER
+3:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,test 2026,-7.479509516425217,-30.880315596018168,15.605100171224011,not clear
+3:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,fresh,-78.44697276165732,-154.8618328329454,-11.310674257853588,clearly CHEAPER
+2:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,validation,-1.1768381608203737,-5.717602997424038,3.167788630783854,not clear
+2:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,test 2026,-1.9096139275769901,-8.269042388369135,5.06820760580119,not clear
+2:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,fresh,-11.057711083613398,-28.688110022256893,4.31100403555895,not clear
+2:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,validation,52.20826263543666,28.59218753363001,78.79011356055022,clearly DEARER
+2:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,test 2026,-11.731343114851649,-35.87925856431191,13.587442267642768,not clear
+2:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,fresh,-8.279803490342026,-60.91625763729031,48.122880666748806,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,validation,-31.98612365596742,-45.52870402668502,-19.228439427919835,clearly CHEAPER
+2:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,test 2026,-35.9200843298676,-51.62133276966678,-20.217911815591247,clearly CHEAPER
+2:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,fresh,-20.268284535348997,-48.89692871609292,7.335432178436162,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,validation,-62.80729467372581,-150.57034101803495,27.286762776507306,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,test 2026,11.75003744041651,-8.74927143696481,31.174736744443088,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,fresh,13.059110643083955,-3.2700211201836358,29.246521747603904,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,validation,2.395428908947099,-0.9307852590755781,5.997275695524408,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,test 2026,-4.986714771501958,-10.325879520291446,0.4975846432130449,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,fresh,-11.494479874854527,-31.7410402818941,4.929735195453389,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,validation,46.3269905264663,28.431311740643984,64.78362903909206,clearly DEARER
+2:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,test 2026,-11.378498522885643,-31.009286082827995,7.825406832072485,not clear
+2:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,fresh,-62.41284679082391,-118.92536964732102,-9.089741239489832,clearly CHEAPER
+1:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,validation,0.04157339331808385,-2.5062503303812593,2.7596177837278204,not clear
+1:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,test 2026,-13.31373124294704,-17.85499309410219,-8.610142067783574,clearly CHEAPER
+1:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,fresh,-2.859133172680446,-12.981740477124234,7.309137239561417,not clear
+1:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,validation,16.87837522471013,1.6243556254042073,30.48390706810041,clearly DEARER
+1:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,test 2026,-48.575157255642004,-65.99802564373833,-30.60730297967028,clearly CHEAPER
+1:1,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,fresh,-22.310477882950433,-64.37265371707802,16.97629259774781,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,validation,3.357666154471771,-0.8447316936365407,7.279854752370431,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,test 2026,-6.689923174057224,-11.110223802074472,-2.1354292326155235,clearly CHEAPER
+1:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,fresh,8.565638137190154,-1.7796647939417674,19.795884012293655,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,validation,29.493595988087908,-3.046282864974949,61.5061222090006,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,test 2026,-25.146758439153853,-40.5373290480746,-9.57646101661742,clearly CHEAPER
+1:1,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,fresh,40.21154110299463,-23.669624288548675,96.99080017191207,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,validation,0.952577993993877,-1.74740694866581,3.666357292319951,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,test 2026,-5.756895437992511,-9.660132233980542,-2.1444118649285855,clearly CHEAPER
+1:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,fresh,-6.236913798791545,-17.00012753267081,3.6266400721027323,not clear
+1:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,validation,26.863414894928994,12.801967675319926,40.74476426115853,clearly DEARER
+1:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,test 2026,-13.767740170390049,-26.429654885990217,-1.394779226267937,clearly CHEAPER
+1:1,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,fresh,-45.697326514073055,-79.10325085083419,-14.257670283527988,clearly CHEAPER
+1:2,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,validation,1.3015583407746256,-3.0814475924699924,5.684598977001015,not clear
+1:2,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,test 2026,-38.03157980126412,-46.91230161509194,-30.007284746995833,clearly CHEAPER
+1:2,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,fresh,2.4803115655720624,-15.60215883112864,18.552838088429446,not clear
+1:2,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,validation,-1.5731369613062625,-22.393964444316072,19.13316256775462,not clear
+1:2,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,test 2026,-133.99412865207435,-162.30777450333042,-105.26438243700288,clearly CHEAPER
+1:2,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,fresh,-58.651630158509256,-129.7067363301914,12.400268935772383,not clear
+1:2,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,validation,-26.094383338663913,-35.92096041106732,-16.749689441078125,clearly CHEAPER
+1:2,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,test 2026,-60.5647801003658,-75.62195812723864,-44.819172905316364,clearly CHEAPER
+1:2,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,fresh,-28.745353437868765,-74.89707656798645,16.467472138197678,not clear
+1:2,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,validation,5.183403643291845,-20.848141317583966,31.46131004543699,not clear
+1:2,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,test 2026,-187.53463878729673,-240.0988589238584,-134.33995513548354,clearly CHEAPER
+1:2,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,fresh,18.998336959478774,-130.953332150814,163.05672627857967,not clear
+1:2,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,validation,0.35742021672290997,-3.3829508746945334,4.103086885564296,not clear
+1:2,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,test 2026,-8.76384764568054,-13.89396147934966,-3.5355424968028406,clearly CHEAPER
+1:2,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,fresh,-11.353757927120817,-23.404058684280677,0.04303465655491865,not clear
+1:2,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,validation,27.715818844924115,6.12240732367481,49.238350096221396,clearly DEARER
+1:2,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,test 2026,-21.529470710431042,-38.70119802832761,-4.611968476842787,clearly CHEAPER
+1:2,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,fresh,-59.66333757192312,-97.23171397779811,-23.76894623890943,clearly CHEAPER
+1:3,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,validation,2.5615432882311677,-3.3644754783996316,9.00542144640687,not clear
+1:3,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,test 2026,-62.749428359581216,-74.82003704032606,-51.56641654403677,clearly CHEAPER
+1:3,Model 2 (L5 + C2) plain,Model 1 (C2) plain,all,fresh,7.819756303824569,-17.06015270033204,33.761991026498535,not clear
+1:3,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,validation,-20.02464914732266,-49.709786749645865,10.780725458301854,not clear
+1:3,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,test 2026,-219.4131000485067,-260.02174406083054,-178.86322324640818,clearly CHEAPER
+1:3,Model 2 (L5 + C2) plain,Model 1 (C2) plain,surplus,fresh,-94.99278243406809,-195.2544730205419,-2.1416862077213246,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,validation,-91.35079230132652,-109.73100598778379,-72.59848077883503,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,test 2026,-158.7622533000462,-187.24934720087626,-129.97285610454554,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,all,fresh,-109.81853366564182,-190.4994203071781,-28.047408532757363,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,validation,-90.66060028734924,-144.7959069568662,-40.877509745835994,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,test 2026,-409.81709027889406,-506.56163583175965,-311.3321486731258,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 2 (L5 + C2) plain,surplus,fresh,-78.62451282892216,-327.2443346423415,142.2450279462264,not clear
+1:3,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,validation,1.1082434278700435,-3.364197671715719,5.855290874626405,not clear
+1:3,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,test 2026,-10.389085203710087,-16.66968326410248,-4.491908500837691,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,all,fresh,-15.183633218346278,-31.17004186359774,2.0010317973500453,not clear
+1:3,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,validation,29.9610383295622,5.269669773480565,55.57325143931632,clearly DEARER
+1:3,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,test 2026,-25.387004942517535,-45.11632151555495,-6.3167527299572015,clearly CHEAPER
+1:3,Model 2 (L5 + C2) adjusted,Model 1 (C2) adjusted,surplus,fresh,-94.2336093610425,-144.40118775688194,-37.76237650070165,clearly CHEAPER

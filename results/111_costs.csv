@@ -1,0 +1,301 @@
+hours,period,model,forecast,low:high,cost
+all,validation,Model 1 (C2),plain,3:1,605.3815079137865
+all,test 2026,Model 1 (C2),plain,3:1,668.2497752497939
+all,fresh,Model 1 (C2),plain,3:1,643.6590702627865
+surplus,validation,Model 1 (C2),plain,3:1,1248.6801599131038
+surplus,test 2026,Model 1 (C2),plain,3:1,929.0323822868562
+surplus,fresh,Model 1 (C2),plain,3:1,828.7494443261284
+all,validation,Model 1 (C2),plain,2:1,448.74946821788427
+all,test 2026,Model 1 (C2),plain,2:1,510.2989371904708
+all,fresh,Model 1 (C2),plain,2:1,482.45937325233035
+surplus,validation,Model 1 (C2),plain,2:1,909.2292088095941
+surplus,test 2026,Model 1 (C2),plain,2:1,754.318922291515
+surplus,fresh,Model 1 (C2),plain,2:1,628.42707734857
+all,validation,Model 1 (C2),plain,1:1,292.117428521982
+all,test 2026,Model 1 (C2),plain,1:1,352.34809913114765
+all,fresh,Model 1 (C2),plain,1:1,321.2596762418744
+surplus,validation,Model 1 (C2),plain,1:1,569.7782577060843
+surplus,test 2026,Model 1 (C2),plain,1:1,579.6054622961741
+surplus,fresh,Model 1 (C2),plain,1:1,428.1047103710119
+all,validation,Model 1 (C2),plain,1:2,427.6028173480617
+all,test 2026,Model 1 (C2),plain,1:2,546.7453602029722
+all,fresh,Model 1 (C2),plain,1:2,481.3196554732926
+surplus,validation,Model 1 (C2),plain,1:2,800.1055643086588
+surplus,test 2026,Model 1 (C2),plain,1:2,984.497464597007
+surplus,fresh,Model 1 (C2),plain,1:2,655.8870537644656
+all,validation,Model 1 (C2),plain,1:3,563.0882061741413
+all,test 2026,Model 1 (C2),plain,1:3,741.1426212747966
+all,fresh,Model 1 (C2),plain,1:3,641.379634704711
+surplus,validation,Model 1 (C2),plain,1:3,1030.4328709112337
+surplus,test 2026,Model 1 (C2),plain,1:3,1389.3894668978403
+surplus,fresh,Model 1 (C2),plain,1:3,883.6693971579191
+all,validation,Model 2 (L5 + C2),plain,3:1,602.9862581988277
+all,test 2026,Model 2 (L5 + C2),plain,3:1,677.744278637587
+all,fresh,Model 2 (L5 + C2),plain,3:1,624.4027812682401
+surplus,validation,Model 2 (L5 + C2),plain,3:1,1336.218309959267
+surplus,test 2026,Model 2 (L5 + C2),plain,3:1,954.144853312795
+surplus,fresh,Model 2 (L5 + C2),plain,3:1,834.5003152283947
+all,validation,Model 2 (L5 + C2),plain,2:1,447.5726300570639
+all,test 2026,Model 2 (L5 + C2),plain,2:1,508.3893232628938
+all,fresh,Model 2 (L5 + C2),plain,2:1,471.40166216871705
+surplus,validation,Model 2 (L5 + C2),plain,2:1,961.4374714450307
+surplus,test 2026,Model 2 (L5 + C2),plain,2:1,742.5875791766634
+surplus,fresh,Model 2 (L5 + C2),plain,2:1,620.1472738582281
+all,validation,Model 2 (L5 + C2),plain,1:1,292.1590019153001
+all,test 2026,Model 2 (L5 + C2),plain,1:1,339.0343678882006
+all,fresh,Model 2 (L5 + C2),plain,1:1,318.40054306919393
+surplus,validation,Model 2 (L5 + C2),plain,1:1,586.6566329307946
+surplus,test 2026,Model 2 (L5 + C2),plain,1:1,531.0303050405321
+surplus,fresh,Model 2 (L5 + C2),plain,1:1,405.79423248806137
+all,validation,Model 2 (L5 + C2),plain,1:2,428.9043756888363
+all,test 2026,Model 2 (L5 + C2),plain,1:2,508.71378040170805
+all,fresh,Model 2 (L5 + C2),plain,1:2,483.7999670388646
+surplus,validation,Model 2 (L5 + C2),plain,1:2,798.5324273473527
+surplus,test 2026,Model 2 (L5 + C2),plain,1:2,850.5033359449327
+surplus,fresh,Model 2 (L5 + C2),plain,1:2,597.2354236059563
+all,validation,Model 2 (L5 + C2),plain,1:3,565.6497494623725
+all,test 2026,Model 2 (L5 + C2),plain,1:3,678.3931929152154
+all,fresh,Model 2 (L5 + C2),plain,1:3,649.1993910085355
+surplus,validation,Model 2 (L5 + C2),plain,1:3,1010.4082217639109
+surplus,test 2026,Model 2 (L5 + C2),plain,1:3,1169.9763668493333
+surplus,fresh,Model 2 (L5 + C2),plain,1:3,788.6766147238511
+all,validation,88,plain,3:1,607.9956908376956
+all,test 2026,88,plain,3:1,672.5625180547901
+all,fresh,88,plain,3:1,639.123872041109
+surplus,validation,88,plain,3:1,1246.572335927755
+surplus,test 2026,88,plain,3:1,904.4258376936272
+surplus,fresh,88,plain,3:1,779.5478831610378
+all,validation,88,plain,2:1,449.2954593387198
+all,test 2026,88,plain,2:1,508.2964818229387
+all,fresh,88,plain,2:1,476.8755938494914
+surplus,validation,88,plain,2:1,903.4547384464395
+surplus,test 2026,88,plain,2:1,720.9927565373556
+surplus,fresh,88,plain,2:1,583.8683084306729
+all,validation,88,plain,1:1,290.59522783974404
+all,test 2026,88,plain,1:1,344.0304455910873
+all,fresh,88,plain,1:1,314.6273156578735
+surplus,validation,88,plain,1:1,560.3371409651238
+surplus,test 2026,88,plain,1:1,537.559675381084
+surplus,fresh,88,plain,1:1,388.18873370030775
+all,validation,88,plain,1:2,422.49022418051226
+all,test 2026,88,plain,1:2,523.7948549503233
+all,fresh,88,plain,1:2,467.00635312412936
+surplus,validation,88,plain,1:2,777.5566844489322
+surplus,test 2026,88,plain,1:2,891.6862696058965
+surplus,fresh,88,plain,1:2,580.6978926702504
+all,validation,88,plain,1:3,554.3852205212804
+all,test 2026,88,plain,1:3,703.5592643095594
+all,fresh,88,plain,1:3,619.3853905903851
+surplus,validation,88,plain,1:3,994.7762279327403
+surplus,test 2026,88,plain,1:3,1245.8128638307094
+surplus,fresh,88,plain,1:3,773.2070516401933
+all,validation,L5 + 88,plain,3:1,603.8212158725067
+all,test 2026,L5 + 88,plain,3:1,681.8222372843244
+all,fresh,L5 + 88,plain,3:1,623.9805937943737
+surplus,validation,L5 + 88,plain,3:1,1332.6081306147507
+surplus,test 2026,L5 + 88,plain,3:1,949.8403002066054
+surplus,fresh,L5 + 88,plain,3:1,821.3093142263436
+all,validation,L5 + 88,plain,2:1,447.491525276275
+all,test 2026,L5 + 88,plain,2:1,508.82928601230725
+all,fresh,L5 + 88,plain,2:1,469.9938311950266
+surplus,validation,L5 + 88,plain,2:1,956.6330357495721
+surplus,test 2026,L5 + 88,plain,2:1,731.9235356924025
+surplus,fresh,L5 + 88,plain,2:1,606.42522408465
+all,validation,L5 + 88,plain,1:1,291.16183468004334
+all,test 2026,L5 + 88,plain,1:1,335.8363347402901
+all,fresh,L5 + 88,plain,1:1,316.0070685956796
+surplus,validation,L5 + 88,plain,1:1,580.6579408843933
+surplus,test 2026,L5 + 88,plain,1:1,514.0067711781996
+surplus,fresh,L5 + 88,plain,1:1,391.5411339429565
+all,validation,L5 + 88,plain,1:2,425.9939787638549
+all,test 2026,L5 + 88,plain,1:2,498.6797182085631
+all,fresh,L5 + 88,plain,1:2,478.02737459201217
+surplus,validation,L5 + 88,plain,1:2,785.3407869036077
+surplus,test 2026,L5 + 88,plain,1:2,810.0967778421962
+surplus,fresh,L5 + 88,plain,1:2,568.1981777442194
+all,validation,L5 + 88,plain,1:3,560.8261228476665
+all,test 2026,L5 + 88,plain,1:3,661.5231016768362
+all,fresh,L5 + 88,plain,1:3,640.0476805883447
+surplus,validation,L5 + 88,plain,1:3,990.0236329228222
+surplus,test 2026,L5 + 88,plain,1:3,1106.186784506193
+surplus,fresh,L5 + 88,plain,1:3,744.8552215454823
+all,validation,104,plain,3:1,596.9185835553358
+all,test 2026,104,plain,3:1,691.8945079449953
+all,fresh,104,plain,3:1,625.7246903187462
+surplus,validation,104,plain,3:1,1169.6614848726927
+surplus,test 2026,104,plain,3:1,1043.6484353824185
+surplus,fresh,104,plain,3:1,756.783891713099
+all,validation,104,plain,2:1,443.669958266542
+all,test 2026,104,plain,2:1,524.4956879602162
+all,fresh,104,plain,2:1,470.5242129168436
+surplus,validation,104,plain,2:1,862.9148337697496
+surplus,test 2026,104,plain,2:1,823.9716970437233
+surplus,fresh,104,plain,2:1,581.3116013556906
+all,validation,104,plain,1:1,290.4213329777482
+all,test 2026,104,plain,1:1,357.09686797543696
+all,fresh,104,plain,1:1,315.323735514941
+surplus,validation,104,plain,1:1,556.168182666807
+surplus,test 2026,104,plain,1:1,604.2949587050281
+surplus,fresh,104,plain,1:1,405.8393109982822
+all,validation,104,plain,1:2,427.5940406667027
+all,test 2026,104,plain,1:2,546.7949159660947
+all,fresh,104,plain,1:2,475.4469936279793
+surplus,validation,104,plain,1:2,805.5897142306711
+surplus,test 2026,104,plain,1:2,988.913179071361
+surplus,fresh,104,plain,1:2,636.206331639156
+all,validation,104,plain,1:3,564.7667483556572
+all,test 2026,104,plain,1:3,736.4929639567522
+all,fresh,104,plain,1:3,635.5702517410176
+surplus,validation,104,plain,1:3,1055.0112457945354
+surplus,test 2026,104,plain,1:3,1373.531399437694
+surplus,fresh,104,plain,1:3,866.5733522800298
+all,validation,Model 1 (C2),adjusted,3:1,493.1801084607508
+all,test 2026,Model 1 (C2),adjusted,3:1,572.7163833638026
+all,fresh,Model 1 (C2),adjusted,3:1,543.9707186960787
+surplus,validation,Model 1 (C2),adjusted,3:1,1038.905478252919
+surplus,test 2026,Model 1 (C2),adjusted,3:1,939.373089896244
+surplus,fresh,Model 1 (C2),adjusted,3:1,807.5500115021166
+all,validation,Model 1 (C2),adjusted,2:1,413.1910774921494
+all,test 2026,Model 1 (C2),adjusted,2:1,477.45595370452816
+all,fresh,Model 1 (C2),adjusted,2:1,462.6278575082226
+surplus,validation,Model 1 (C2),adjusted,2:1,852.3031862448386
+surplus,test 2026,Model 1 (C2),adjusted,2:1,765.7161151399656
+surplus,fresh,Model 1 (C2),adjusted,2:1,695.619231292136
+all,validation,Model 1 (C2),adjusted,1:1,294.564090075778
+all,test 2026,Model 1 (C2),adjusted,1:1,338.1013401521359
+all,fresh,Model 1 (C2),adjusted,1:1,333.20309500517556
+surplus,validation,Model 1 (C2),adjusted,1:1,589.2868140239534
+surplus,test 2026,Model 1 (C2),adjusted,1:1,519.6512867717684
+surplus,fresh,Model 1 (C2),adjusted,1:1,491.7031001051291
+all,validation,Model 1 (C2),adjusted,1:2,402.4525721334494
+all,test 2026,Model 1 (C2),adjusted,1:2,456.91284794702284
+all,fresh,Model 1 (C2),adjusted,1:2,466.40837152811673
+surplus,validation,Model 1 (C2),adjusted,1:2,776.0000121457203
+surplus,test 2026,Model 1 (C2),adjusted,1:2,684.498167868067
+surplus,fresh,Model 1 (C2),adjusted,1:2,675.8970981373582
+all,validation,Model 1 (C2),adjusted,1:3,473.1907137331759
+all,test 2026,Model 1 (C2),adjusted,1:3,530.0200248188793
+all,fresh,Model 1 (C2),adjusted,1:3,554.5644905612398
+surplus,validation,Model 1 (C2),adjusted,1:3,889.7865831469994
+surplus,test 2026,Model 1 (C2),adjusted,1:3,785.5462815129567
+surplus,fresh,Model 1 (C2),adjusted,1:3,804.2857112559714
+all,validation,Model 2 (L5 + C2),adjusted,3:1,497.08910952466056
+all,test 2026,Model 2 (L5 + C2),adjusted,3:1,568.3512713063175
+all,fresh,Model 2 (L5 + C2),adjusted,3:1,526.5205681062854
+surplus,validation,Model 2 (L5 + C2),adjusted,3:1,1096.240196728566
+surplus,test 2026,Model 2 (L5 + C2),adjusted,3:1,931.8935803798188
+surplus,fresh,Model 2 (L5 + C2),adjusted,3:1,729.1030387404593
+all,validation,Model 2 (L5 + C2),adjusted,2:1,415.58650640109647
+all,test 2026,Model 2 (L5 + C2),adjusted,2:1,472.4692389330262
+all,fresh,Model 2 (L5 + C2),adjusted,2:1,451.13337763336796
+surplus,validation,Model 2 (L5 + C2),adjusted,2:1,898.630176771305
+surplus,test 2026,Model 2 (L5 + C2),adjusted,2:1,754.33761661708
+surplus,fresh,Model 2 (L5 + C2),adjusted,2:1,633.206384501312
+all,validation,Model 2 (L5 + C2),adjusted,1:1,295.5166680697718
+all,test 2026,Model 2 (L5 + C2),adjusted,1:1,332.3444447141433
+all,fresh,Model 2 (L5 + C2),adjusted,1:1,326.966181206384
+surplus,validation,Model 2 (L5 + C2),adjusted,1:1,616.1502289188825
+surplus,test 2026,Model 2 (L5 + C2),adjusted,1:1,505.8835466013782
+surplus,fresh,Model 2 (L5 + C2),adjusted,1:1,446.0057735910561
+all,validation,Model 2 (L5 + C2),adjusted,1:2,402.8099923501724
+all,test 2026,Model 2 (L5 + C2),adjusted,1:2,448.14900030134226
+all,fresh,Model 2 (L5 + C2),adjusted,1:2,455.0546136009959
+surplus,validation,Model 2 (L5 + C2),adjusted,1:2,803.7158309906446
+surplus,test 2026,Model 2 (L5 + C2),adjusted,1:2,662.9686971576359
+surplus,fresh,Model 2 (L5 + C2),adjusted,1:2,616.233760565435
+all,validation,Model 2 (L5 + C2),adjusted,1:3,474.29895716104596
+all,test 2026,Model 2 (L5 + C2),adjusted,1:3,519.6309396151692
+all,fresh,Model 2 (L5 + C2),adjusted,1:3,539.3808573428937
+surplus,validation,Model 2 (L5 + C2),adjusted,1:3,919.7476214765617
+surplus,test 2026,Model 2 (L5 + C2),adjusted,1:3,760.1592765704393
+surplus,fresh,Model 2 (L5 + C2),adjusted,1:3,710.0521018949288
+all,validation,88,adjusted,3:1,491.87856996605234
+all,test 2026,88,adjusted,3:1,561.2180495294185
+all,fresh,88,adjusted,3:1,523.557296240046
+surplus,validation,88,adjusted,3:1,1025.4169230093164
+surplus,test 2026,88,adjusted,3:1,895.9915415067854
+surplus,fresh,88,adjusted,3:1,710.4754899793672
+all,validation,88,adjusted,2:1,411.3007178939488
+all,test 2026,88,adjusted,2:1,469.1085926070589
+all,fresh,88,adjusted,2:1,444.202152470861
+surplus,validation,88,adjusted,2:1,837.5066814174388
+surplus,test 2026,88,adjusted,2:1,730.7965377271292
+surplus,fresh,88,adjusted,2:1,597.1218460383167
+all,validation,88,adjusted,1:1,291.8052717596484
+all,test 2026,88,adjusted,1:1,334.4960247226532
+all,fresh,88,adjusted,1:1,324.8001462133445
+surplus,validation,88,adjusted,1:1,571.3224752467572
+surplus,test 2026,88,adjusted,1:1,500.1990911589461
+surplus,fresh,88,adjusted,1:1,439.7191843987327
+all,validation,88,adjusted,1:2,400.0109169977947
+all,test 2026,88,adjusted,1:2,451.85956364321487
+all,fresh,88,adjusted,1:2,453.63236798630385
+surplus,validation,88,adjusted,1:2,760.0582953264029
+surplus,test 2026,88,adjusted,1:2,658.0034520912616
+surplus,fresh,88,adjusted,1:2,602.5403817419389
+all,validation,88,adjusted,1:3,471.35252078798516
+all,test 2026,88,adjusted,1:3,524.8776040740216
+all,fresh,88,adjusted,1:3,539.7830908466734
+surplus,validation,88,adjusted,1:3,874.9938192074553
+surplus,test 2026,88,adjusted,1:3,758.7523242109347
+surplus,fresh,88,adjusted,1:3,714.6070374033596
+all,validation,L5 + 88,adjusted,3:1,495.47093305479183
+all,test 2026,L5 + 88,adjusted,3:1,562.8333982127308
+all,fresh,L5 + 88,adjusted,3:1,517.4935806184382
+surplus,validation,L5 + 88,adjusted,3:1,1083.9034039164849
+surplus,test 2026,L5 + 88,adjusted,3:1,908.2335682839703
+surplus,fresh,L5 + 88,adjusted,3:1,685.4009438535957
+all,validation,L5 + 88,adjusted,2:1,414.00436728543923
+all,test 2026,L5 + 88,adjusted,2:1,468.9252691676417
+all,fresh,L5 + 88,adjusted,2:1,444.22349638293997
+surplus,validation,L5 + 88,adjusted,2:1,884.2983500935136
+surplus,test 2026,L5 + 88,adjusted,2:1,737.4289456330636
+surplus,fresh,L5 + 88,adjusted,2:1,592.430564971843
+all,validation,L5 + 88,adjusted,1:1,293.70447581271424
+all,test 2026,L5 + 88,adjusted,1:1,330.75303519638663
+all,fresh,L5 + 88,adjusted,1:1,324.24588934098426
+surplus,validation,L5 + 88,adjusted,1:1,603.5678048062545
+surplus,test 2026,L5 + 88,adjusted,1:1,497.23478654966664
+surplus,fresh,L5 + 88,adjusted,1:1,426.0319915484106
+all,validation,L5 + 88,adjusted,1:2,400.6990435405137
+all,test 2026,L5 + 88,adjusted,1:2,445.65588323672296
+all,fresh,L5 + 88,adjusted,1:2,450.74900811321135
+surplus,validation,L5 + 88,adjusted,1:2,791.8801576951998
+surplus,test 2026,L5 + 88,adjusted,1:2,650.0296243419757
+surplus,fresh,L5 + 88,adjusted,1:2,587.8775153972579
+all,validation,L5 + 88,adjusted,1:3,472.5903667903973
+all,test 2026,L5 + 88,adjusted,1:3,517.0764437907794
+all,fresh,L5 + 88,adjusted,1:3,535.0028196524305
+surplus,validation,L5 + 88,adjusted,1:3,907.5522217726719
+surplus,test 2026,L5 + 88,adjusted,1:3,746.9558727474207
+surplus,fresh,L5 + 88,adjusted,1:3,687.0361879457645
+all,validation,104,adjusted,3:1,488.9942707632736
+all,test 2026,104,adjusted,3:1,593.3859593657382
+all,fresh,104,adjusted,3:1,517.1252156688349
+surplus,validation,104,adjusted,3:1,991.980926515724
+surplus,test 2026,104,adjusted,3:1,1027.044989886683
+surplus,fresh,104,adjusted,3:1,680.2164016732535
+all,validation,104,adjusted,2:1,410.0307961578762
+all,test 2026,104,adjusted,2:1,494.427944303558
+all,fresh,104,adjusted,2:1,441.7201959148719
+surplus,validation,104,adjusted,2:1,821.9829453209487
+surplus,test 2026,104,adjusted,2:1,835.4865582998373
+surplus,fresh,104,adjusted,2:1,586.791804656156
+all,validation,104,adjusted,1:1,293.02296812756003
+all,test 2026,104,adjusted,1:1,350.54588188961947
+all,fresh,104,adjusted,1:1,321.42371512666574
+surplus,validation,104,adjusted,1:1,577.0952832583209
+surplus,test 2026,104,adjusted,1:1,575.2960356280676
+surplus,fresh,104,adjusted,1:1,433.1784126822787
+all,validation,104,adjusted,1:2,400.79000468788126
+all,test 2026,104,adjusted,1:2,472.32654372026593
+all,fresh,104,adjusted,1:2,451.1451486677428
+surplus,validation,104,adjusted,1:2,770.8536512839994
+surplus,test 2026,104,adjusted,1:2,755.0177904778756
+surplus,fresh,104,adjusted,1:2,594.0257470926573
+all,validation,104,adjusted,1:3,471.27243182449627
+all,test 2026,104,adjusted,1:3,547.066297715901
+all,fresh,104,adjusted,1:3,537.439866653408
+surplus,validation,104,adjusted,1:3,884.9455515651533
+surplus,test 2026,104,adjusted,1:3,862.5323149529195
+surplus,fresh,104,adjusted,1:3,706.2371167623102
