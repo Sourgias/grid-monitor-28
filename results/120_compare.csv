@@ -1,0 +1,13 @@
+comparison,period,blocks of days,diff,ci_lo,ci_hi
+Model 1 - simple rule,val,1,-14.8,-22.0,-7.1
+Model 1 - simple rule,val,7,-14.8,-25.0,-4.9
+Model 1 - simple rule,test,1,-43.9,-56.5,-31.0
+Model 1 - simple rule,test,7,-43.9,-64.6,-25.0
+Model 1 - simple rule,new,1,-78.6,-105.7,-52.6
+Model 1 - simple rule,new,7,-78.6,-115.5,-55.9
+Model 2 - simple rule,val,1,-14.2,-21.9,-6.2
+Model 2 - simple rule,val,7,-14.2,-24.6,-3.4
+Model 2 - simple rule,test,1,-57.3,-70.0,-44.4
+Model 2 - simple rule,test,7,-57.3,-78.8,-38.1
+Model 2 - simple rule,new,1,-81.5,-110.9,-53.2
+Model 2 - simple rule,new,7,-81.5,-125.0,-55.4

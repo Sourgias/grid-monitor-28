@@ -1,5 +1,7 @@
 id,forecast,val,test,new,val_less,test_less,new_less
 admie,"ADMIE, as published",387.2,615.0,481.5,0.0,0.0,0.0
+naive,Same hour last week,1131.0,1209.1,1325.3,,,
+similar,Similar days,316.0,397.0,376.1,18.4,35.4,21.9
 m1,"Model 1, the correction",294.2,352.3,321.3,24.0,42.7,33.3
 m2,"Model 2, the blend",294.8,339.0,318.4,23.9,44.9,33.9
-naive,Same hour last week,1131.0,1209.1,1325.3,,,
+rule,Simple rule,309.0,396.3,399.9,20.2,35.6,16.9
