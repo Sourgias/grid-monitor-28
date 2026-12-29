@@ -1,0 +1,7 @@
+model,period,cut_%,lo,hi
+Model 1,val,24.0,19.6,28.7
+Model 1,test,42.7,36.3,49.2
+Model 1,new,33.3,21.5,42.9
+Model 2,val,23.9,19.6,28.3
+Model 2,test,44.9,39.0,50.8
+Model 2,new,33.9,21.3,44.0
