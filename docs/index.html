@@ -1,0 +1,1619 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Greek grid simulator</title>
+<meta name="description" content="Pick a day, compare ADMIE's day-ahead forecast of net load with our corrected one, then reveal what happened.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 5c4 0 4 7 7 7s3-9 7-9' fill='none' stroke='%23d9600f' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light;--color-fg:#1d1d1b;--color-fg-muted:#64635e;--color-bg:#fff;--color-panel:#f6f5f1;--color-border-line:#dddbd3;--color-ok:#2f7d4f;--color-warn:#8a6414;--color-bad:#b3352b;--font-anthropic-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--font-anthropic-serif:Georgia,"Times New Roman",serif;--cds-font-size-caption:13px;--cds-font-size-body:15px;--cds-font-size-heading:18px;--cds-font-size-title:26px;--cds-font-weight-medium:600;--cds-gap-xs:4px;--cds-gap-sm:8px;--cds-gap-md:14px;--cds-gap-lg:22px;--cds-gap-xl:32px;--cds-pad-xs:4px;--cds-pad-sm:8px;--cds-pad-md:12px;--cds-pad-lg:18px;--cds-pad-xl:26px;--cds-radius:8px;--cds-chart-grid:#e5e3dc;--cds-chart-axis:#bbb;--cds-chart-reference:#999;--cds-text-secondary:#64635e;--cds-surface-popover:#fff;--cds-border:#ddd;--cds-shadow-popover:0 2px 8px #0003}
+body{font-family:var(--font-anthropic-sans);margin:0;padding:20px;background:#fff}
+body:has(.gm-night){background:#0b0b0b;color-scheme:dark}
+</style>
+<script src="d3.min.js"></script>
+<script src="data.js"></script>
+<script>
+// small stand-in for the page's host: gives the tables to the drawings and redraws them when needed
+window.dash = {
+  colors: ['#3b7dd8', '#d9730d', '#2f9e6e', '#888'], tables: {}, calcs: {}, draws: {},
+  data(id) {
+    const c = this.calcs[id];
+    if (c) {
+      if (!('value' in c)) { try { c.value = c.fn(...c.inputs.map((x) => this.data(x).data)); } catch (e) { console.error(id, e); c.value = null; } }
+      return {status: c.value ? 'ok' : 'error', data: c.value || []};
+    }
+    if (!window.GM_CSV || !(id in GM_CSV)) return {status: 'error', data: []};
+    if (!this.tables[id]) this.tables[id] = d3.csvParse(GM_CSV[id], (r) => { for (const k in r) if (r[k] === '') r[k] = null; return r; });
+    return {status: 'ok', data: this.tables[id]};
+  },
+  calc(id, c) { this.calcs[id] = c; },
+  onData(f) { f(); },
+  setLink(name) { try { history.replaceState(null, '', '#' + name); } catch (e) { /* opened as a file */ } requestAnimationFrame(() => this.all()); },
+  draw(n, f) { if (f) this.draws[n] = f; else this.run(n); },
+  run(n) { document.querySelectorAll('[data-draw="' + n + '"]').forEach((e) => { if (this.draws[n] && !e.closest('section[hidden]')) try { this.draws[n](e); } catch (x) { console.error(n, x); } }); },
+  all() { Object.keys(this.draws).forEach((n) => this.run(n)); },
+};
+</script>
+</head>
+<body>
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<style>
+.gm{font-family:var(--font-anthropic-sans);color:var(--color-fg);max-width:1100px;margin:0 auto}
+.gm-title{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);margin:0 0 var(--cds-gap-sm)}
+.gm-lead{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg);line-height:1.5}
+.gm-lead b{color:var(--color-fg);font-variant-numeric:tabular-nums}
+.gm-tabs{display:flex;gap:var(--cds-gap-xs);border-bottom:1px solid var(--color-border-line);margin-bottom:var(--cds-gap-lg)}
+.gm-tab{background:none;border:none;border-bottom:2px solid transparent;padding:var(--cds-pad-sm) var(--cds-pad-md);font:inherit;font-size:var(--cds-font-size-body);color:var(--color-fg-muted);cursor:pointer}
+.gm-tab.gm-on{color:var(--color-fg);border-bottom-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.gm-row{display:flex;flex-wrap:wrap;gap:var(--cds-gap-sm);align-items:center;margin-bottom:var(--cds-gap-md)}
+.gm-date{font:inherit;padding:6px 8px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg)}
+.gm-btn{font:inherit;padding:6px 12px;border:1px solid var(--color-border-line);border-radius:var(--cds-radius);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.gm-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--cds-gap-sm);margin-bottom:var(--cds-gap-md)}
+.gm-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md)}
+.gm-card-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gm-card-v{font-family:var(--font-anthropic-serif);font-weight:400;font-size:var(--cds-font-size-title);font-variant-numeric:tabular-nums;margin-top:4px}
+.gm-card-s{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:2px}
+.gm-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);line-height:1.5}
+.gm-warn{color:var(--color-warn)}
+.gm-h{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-xs)}
+.gm-legend{display:flex;flex-wrap:wrap;gap:var(--cds-gap-md);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-bottom:4px}
+.gm-sw{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:5px;background:var(--color-fg)}
+.gm-sw-dash{background:repeating-linear-gradient(90deg,var(--sw) 0 4px,transparent 4px 7px)!important}
+.gm-chart{min-height:230px;position:relative}
+.gm-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:6px 8px;font-size:var(--cds-font-size-caption);white-space:nowrap;font-variant-numeric:tabular-nums;z-index:2}
+.gm-tip-h{color:var(--cds-text-secondary);margin-bottom:2px}
+.gm-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.gm-chart .domain,.gm-chart .tick line{stroke:var(--cds-chart-axis)}
+.gm-chart .gm-grid line{stroke:var(--cds-chart-grid)}
+.gm-tblwrap{overflow-x:auto}
+.gm-tbl{border-collapse:collapse;width:100%;font-size:var(--cds-font-size-body);font-variant-numeric:tabular-nums}
+.gm-tbl th{text-align:left;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);border-bottom:1px solid var(--color-border-line);padding:6px 8px}
+.gm-tbl td{border-bottom:1px solid var(--color-border-line);padding:6px 8px}
+.gm-tbl .gm-num{text-align:right}
+.gm-click tr{cursor:pointer}
+.gm-click tr:hover td{background:var(--color-panel)}
+.gm-foot{margin-top:var(--cds-gap-xl);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.6}
+.gm-foot summary{cursor:pointer;color:var(--color-fg)}
+.gm-method{max-width:780px}
+.gm-method-intro{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);line-height:1.5}
+.gm-acc{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);margin-bottom:var(--cds-gap-sm)}
+.gm-acc>summary{cursor:pointer;list-style:none;padding:var(--cds-pad-md);display:flex;gap:var(--cds-gap-sm);align-items:baseline}
+.gm-acc>summary::-webkit-details-marker{display:none}
+.gm-acc>summary::after{content:"+";margin-left:auto;color:var(--color-fg-muted);font-size:1.2em;line-height:1}
+.gm-acc[open]>summary::after{content:"\2212"}
+.gm-acc-n{font-family:var(--font-anthropic-serif);font-size:var(--cds-font-size-heading);color:var(--color-fg-muted);min-width:1.6em}
+.gm-acc-t{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body)}
+.gm-acc-s{display:block;font-weight:400;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-top:2px}
+.gm-acc-b{padding:0 var(--cds-pad-md) var(--cds-pad-md) calc(var(--cds-pad-md) + 1.6em + var(--cds-gap-sm));font-size:var(--cds-font-size-body);line-height:1.6}
+.gm-acc-b p{margin:0 0 var(--cds-gap-sm)}
+.gm-acc-b ul{margin:0 0 var(--cds-gap-sm);padding-left:1.2em}
+.gm-acc-b li{margin-bottom:4px}
+.gm-acc-why{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption)}
+.gm-sim-intro{font-size:var(--cds-font-size-body);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-md);line-height:1.5}
+.gm-sim-when{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-xs)}
+.gm-risk{display:flex;flex-wrap:wrap;align-items:center;gap:var(--cds-gap-sm);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);margin-bottom:var(--cds-gap-md)}
+.gm-risk-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gm-badge{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body);border:1px solid var(--color-border-line)}
+.gm-badge-calm{color:var(--color-ok);border-color:var(--color-ok)}
+.gm-badge-high{color:var(--color-bad);border-color:var(--color-bad)}
+.gm-risk p{margin:0;flex-basis:100%;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.5}
+.gm-btn-primary{background:var(--color-fg);color:var(--color-bg);border-color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.gm-reveal-row{margin:var(--cds-gap-md) 0}
+.gm-band-sw{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:5px;opacity:.3}
+.gm-dot-sw{display:inline-block;width:8px;height:8px;border-radius:50%;vertical-align:middle;margin-right:5px;background:var(--color-bad)}
+.gm-guide{max-width:820px}
+.gm-guide-p{font-size:var(--cds-font-size-body);line-height:1.6;margin:0 0 var(--cds-gap-sm)}
+.gm-guide-p b{font-variant-numeric:tabular-nums}
+.gm-guide-list{list-style:none;padding:0;margin:var(--cds-gap-md) 0}
+.gm-guide-list>li{display:flex;gap:var(--cds-gap-sm);align-items:flex-start;margin-bottom:var(--cds-gap-sm);font-size:var(--cds-font-size-body);line-height:1.55}
+.gm-guide-list .gm-guide-ul li{display:list-item;margin:2px 0}
+.gm-an{max-width:900px}
+.gm-an-p{font-size:var(--cds-font-size-body);line-height:1.6;margin:0 0 var(--cds-gap-sm)}
+.gm-an-take{border-left:3px solid var(--color-fg);padding:2px 0 2px var(--cds-pad-md);margin:var(--cds-gap-sm) 0 var(--cds-gap-md);font-size:var(--cds-font-size-body);line-height:1.6}
+.gm-an-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--cds-gap-md)}
+.gm-an-sub{font-size:var(--cds-font-size-body);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-sm) 0 4px}
+.gm-an-ul{font-size:var(--cds-font-size-body);line-height:1.6;padding-left:1.2em;margin:0 0 var(--cds-gap-sm)}
+.gm-bar-chart{min-height:250px;position:relative}
+.gm-ds{max-width:960px}
+.gm-ds-group{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);margin:var(--cds-gap-lg) 0 var(--cds-gap-sm)}
+.gm-ds-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);margin-bottom:var(--cds-gap-sm)}
+.gm-ds-name{font-weight:var(--cds-font-weight-medium);font-size:var(--cds-font-size-body);margin:0 0 4px}
+.gm-ds-what{font-size:var(--cds-font-size-body);line-height:1.55;margin:0 0 var(--cds-gap-sm)}
+.gm-ds-meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px var(--cds-gap-md);margin:0 0 var(--cds-gap-sm);font-size:var(--cds-font-size-caption)}
+.gm-ds-meta div{line-height:1.4}
+.gm-ds-meta span{color:var(--color-fg-muted);display:block}
+.gm-ds-head{font-size:var(--cds-font-size-caption);white-space:nowrap}
+.gm-ds-head td,.gm-ds-head th{padding:4px 8px}
+.gm-ds-note{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 0;line-height:1.5}
+.gm-ds-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:var(--cds-gap-sm) 0 2px}
+.gm-bar-chart text{fill:var(--cds-text-secondary);font-size:var(--cds-font-size-caption);font-family:var(--font-anthropic-sans)}
+.gm-guide-ul{font-size:var(--cds-font-size-body);line-height:1.6;padding-left:1.2em;margin:0 0 var(--cds-gap-sm)}
+.gm-num-badge{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;background:var(--color-fg);color:var(--color-bg);font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);margin-top:1px}
+.gm-guide-mock{border:1px dashed var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-md);margin:var(--cds-gap-sm) 0 var(--cds-gap-md)}
+.gm-mock-row{display:flex;align-items:center;gap:var(--cds-gap-sm);margin-bottom:0}
+.gm-fake{cursor:default}
+.gm-guide-list .gm-guide-ul{margin:4px 0}
+.gm-chart .gm-ann circle{fill:var(--color-fg)}
+.gm-chart .gm-ann text{fill:var(--color-bg)!important;font-weight:600;text-anchor:middle;dominant-baseline:central}
+
+/* ---- polish pass (2026-11-28): one shared reading width, calmer rhythm, mobile tabs ---- */
+.gm{padding-bottom:var(--cds-gap-xl)}
+.gm-title{font-size:clamp(1.65rem,1.1rem + 2vw,2.4rem);line-height:1.15;letter-spacing:-0.01em;max-width:24ch;margin:0 0 var(--cds-gap-sm)}
+.gm-lead{max-width:66ch;font-size:calc(var(--cds-font-size-body) * 1.08);line-height:1.6;margin:0 0 var(--cds-gap-md)}
+/* hero: how far off each forecast is, per hour */
+.gm-score{max-width:660px;margin:0 0 4px}
+.gm-score-row{display:grid;grid-template-columns:minmax(130px,210px) 1fr 5.2em;align-items:center;gap:var(--cds-gap-sm);padding:6px 0}
+.gm-score-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.3}
+.gm-score-track{height:12px;border-radius:6px;background:var(--color-panel);border:1px solid var(--color-border-line);overflow:hidden}
+.gm-score-bar{height:100%;width:0;border-radius:6px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.gm-score-v{text-align:right;font-family:var(--font-anthropic-serif);font-size:calc(var(--cds-font-size-body) * 1.15);font-variant-numeric:tabular-nums;white-space:nowrap}
+.gm-score-v small{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gm-score-row.gm-ours .gm-score-l{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+.gm-score-row.gm-ours .gm-score-track{height:16px;border-radius:8px}
+.gm-score-row.gm-ours .gm-score-bar{border-radius:8px}
+.gm-score-cap{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-lg)}
+/* tabs: pinned while scrolling, swipe sideways on a phone */
+.gm-tabs{position:sticky;top:0;z-index:5;background:var(--color-bg);overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:0}
+.gm-tabs::-webkit-scrollbar{display:none}
+.gm-tab{flex:0 0 auto;white-space:nowrap;padding:var(--cds-pad-md) var(--cds-pad-md) calc(var(--cds-pad-md) - 3px);border-bottom-width:3px;margin-bottom:-1px}
+.gm-tab:hover{color:var(--color-fg)}
+.gm-tab:focus-visible,.gm-btn:focus-visible,.gm-date:focus-visible,.gm-acc>summary:focus-visible,.gm-foot summary:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+/* one reading width for every tab, prose kept to a comfortable line length */
+section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
+.gm-guide-p,.gm-an-p,.gm-sim-intro,.gm-method-intro,.gm-note,.gm-an-ul,.gm-guide-list,.gm-ds-what,.gm-acc-b p,.gm-acc-b ul{max-width:70ch}
+.gm-sim-intro,.gm-method-intro{font-size:calc(var(--cds-font-size-body) * 1.04);line-height:1.6;margin-bottom:var(--cds-gap-lg)}
+.gm-h{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-heading) * 1.3);line-height:1.25;margin:var(--cds-gap-xl) 0 var(--cds-gap-sm)}
+.gm-an-sub{margin-top:var(--cds-gap-md)}
+.gm-ds-group{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-heading) * 1.3);margin-top:var(--cds-gap-xl)}
+.gm-legend{margin:var(--cds-gap-sm) 0 6px}
+.gm-chart{margin-bottom:var(--cds-gap-sm)}
+/* takeaways read as conclusions */
+.gm-an-take{max-width:70ch;background:var(--color-panel);border-left:3px solid var(--color-fg);border-radius:0 var(--cds-radius) var(--cds-radius) 0;padding:var(--cds-pad-sm) var(--cds-pad-md)}
+/* tables: framed, quieter rules */
+.gm-tblwrap{border:1px solid var(--color-border-line);border-radius:var(--cds-radius);margin:var(--cds-gap-sm) 0 var(--cds-gap-md)}
+.gm-tbl th{background:var(--color-panel);vertical-align:bottom;line-height:1.3;padding:8px 10px}
+.gm-tbl td{padding:8px 10px}
+.gm-tbl tbody tr:last-child td{border-bottom:none}
+.gm-ds-card .gm-tblwrap{margin-bottom:0}
+/* controls: thumb-sized */
+.gm-btn{min-height:38px;padding:6px 14px}
+.gm-btn:hover{border-color:var(--color-fg-muted)}
+.gm-row .gm-btn{min-width:42px;font-size:1.15em;line-height:1}
+.gm-date{min-height:38px;padding:6px 10px}
+.gm-btn-primary{padding:8px 20px}
+.gm-btn-primary:hover{opacity:.88;border-color:var(--color-fg)}
+/* warning light: the colour carries the level, the word carries it too */
+.gm-badge{padding:4px 12px}
+.gm-badge-calm{background:color-mix(in srgb,var(--color-ok) 12%,transparent)}
+.gm-badge-high{background:color-mix(in srgb,var(--color-bad) 12%,transparent)}
+.gm-cards{margin-top:var(--cds-gap-md)}
+.gm-card-v{font-size:calc(var(--cds-font-size-title) * 1.05)}
+/* steps */
+.gm-acc{transition:border-color .15s}
+.gm-acc[open]{border-color:var(--color-fg-muted)}
+.gm-acc>summary:hover .gm-acc-t{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+/* footer */
+.gm-foot{max-width:70ch;border-top:1px solid var(--color-border-line);padding-top:var(--cds-gap-md)}
+.gm-foot p{margin:var(--cds-gap-sm) 0 0}
+@media (max-width:560px){
+  .gm-score-row{grid-template-columns:1fr auto;row-gap:4px}
+  .gm-score-track{grid-column:1/-1;order:3}
+  .gm-tab{padding-left:var(--cds-pad-sm);padding-right:var(--cds-pad-sm)}
+  .gm-acc-b{padding-left:var(--cds-pad-md)}
+}
+@media (prefers-reduced-motion:reduce){.gm-score-bar,.gm-acc{transition:none}}
+/* hero: every day of net load drawn behind the title */
+.gm-hero{position:relative;min-height:250px;margin:0 0 var(--cds-gap-md);padding-top:var(--cds-pad-md)}
+.gm-hero-art{position:absolute;inset:0;z-index:0}
+.gm-hero-art canvas{display:block;touch-action:pan-y;cursor:crosshair;-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,#000 55%);mask-image:linear-gradient(90deg,rgba(0,0,0,.3) 0%,#000 55%)}
+.gm-hero .gm-title{position:relative;z-index:1;pointer-events:none;text-shadow:0 0 12px var(--color-bg),0 0 4px var(--color-bg)}
+@media (max-width:560px){.gm-hero{min-height:230px}}
+/* facts about the chosen day: what was known the day before, then what the weather did */
+.gm-facts{margin:var(--cds-gap-sm) 0 var(--cds-gap-md)}
+.gm-facts-g{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:var(--cds-gap-sm)}
+.gm-facts-h{flex-basis:100%;margin:0;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gm-fact{display:flex;align-items:center;gap:10px;padding:7px 14px 7px 10px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;min-width:0}
+.gm-fact svg{width:22px;height:22px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.gm-fact-l{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.2}
+.gm-fact-v{display:block;font-size:var(--cds-font-size-body);line-height:1.3;font-variant-numeric:tabular-nums}
+.gm-fact-cool svg{color:#3f7bd9}
+.gm-fact-warm svg{color:#e3933b}
+.gm-fact-plain svg{color:var(--color-fg-muted)}
+.gm-fact-flag{border-color:#e3933b}
+.gm-fact-flag.gm-fact-cool{border-color:#3f7bd9}
+.gm-facts-after .gm-fact{animation:gm-fact-in .35s ease both}
+@keyframes gm-fact-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.gm-facts-after .gm-fact{animation:none}}
+/* one 4-column grid for both groups: each outcome sits under what was expected */
+.gm-facts-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.gm-facts-h{grid-column:1/-1;margin-top:2px}
+.gm-fact{padding:8px 12px 8px 10px}
+.gm-facts-g.gm-facts-5{grid-template-columns:repeat(5,minmax(0,1fr))}
+.gm-fact-gap{min-height:1px}
+@media (max-width:640px){.gm-facts-g,.gm-facts-g.gm-facts-5{grid-template-columns:repeat(2,minmax(0,1fr))}.gm-fact-gap{display:none}}
+.gm-lead{margin-bottom:var(--cds-gap-lg)}
+/* datasets: room to breathe */
+.gm-ds .gm-sim-intro{margin-bottom:var(--cds-gap-md)}
+.gm-ds-group{margin:calc(var(--cds-gap-xl) * 1.2) 0 var(--cds-gap-md)}
+.gm-ds-card{padding:calc(var(--cds-pad-md) * 1.6) calc(var(--cds-pad-md) * 1.6) calc(var(--cds-pad-md) * 1.4);margin-bottom:var(--cds-gap-lg);border-radius:14px}
+.gm-ds-name{font-family:var(--font-anthropic-serif);font-weight:400;font-size:calc(var(--cds-font-size-heading) * 1.15);line-height:1.3;margin:0 0 6px}
+.gm-ds-what{max-width:66ch;color:var(--color-fg-muted);line-height:1.6;margin:0 0 var(--cds-gap-md)}
+.gm-ds-meta{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--cds-gap-md) calc(var(--cds-gap-md) * 1.5);margin:0;padding:var(--cds-gap-md) 0;border-top:1px solid var(--color-border-line);border-bottom:1px solid var(--color-border-line)}
+.gm-ds-meta div{line-height:1.45}
+.gm-ds-meta span{margin-bottom:3px}
+.gm-ds-cap{margin:var(--cds-gap-md) 0 6px}
+.gm-ds-card .gm-tblwrap{margin-top:0}
+.gm-ds-head{width:auto;min-width:min(100%,520px)}
+.gm-ds-head th,.gm-ds-head td{padding:6px 14px}
+.gm-ds-head th.gm-num{text-align:right}
+.gm-ds-note{max-width:70ch;margin:var(--cds-gap-md) 0 0;line-height:1.6}
+@media (max-width:560px){.gm-ds-card{padding:var(--cds-pad-md)}}
+/* analysis: room between the numbered sections */
+.gm-an .gm-h{margin-top:calc(var(--cds-gap-xl) * 1.5);padding-top:var(--cds-gap-lg);border-top:1px solid var(--color-border-line)}
+.gm-an .gm-h:first-of-type{border-top:none;padding-top:0;margin-top:var(--cds-gap-lg)}
+.gm-an-p{margin-bottom:var(--cds-gap-md);line-height:1.65}
+.gm-an-sub{margin:var(--cds-gap-lg) 0 6px}
+.gm-an .gm-tblwrap{margin:var(--cds-gap-md) 0 var(--cds-gap-lg)}
+.gm-an-take{margin:var(--cds-gap-md) 0 var(--cds-gap-lg);padding:var(--cds-pad-md) calc(var(--cds-pad-md) * 1.2);line-height:1.65}
+.gm-an-ul{margin-bottom:var(--cds-gap-lg)}
+.gm-an-ul li{margin-bottom:8px}
+.gm-an-two{gap:var(--cds-gap-lg);margin-bottom:var(--cds-gap-md)}
+/* a little colour, always meaning something: the same colours as the charts */
+.gm-an-take{border-left-color:var(--gm-c-ours,var(--color-fg))}
+.gm-verdict{display:inline-block;padding:2px 9px;border-radius:999px;font-size:var(--cds-font-size-caption);font-weight:var(--cds-font-weight-medium);white-space:nowrap}
+.gm-verdict-ok{color:var(--color-ok);background:color-mix(in srgb,var(--color-ok) 13%,transparent)}
+.gm-verdict-bad{color:var(--color-bad);background:color-mix(in srgb,var(--color-bad) 13%,transparent)}
+.gm-verdict-none{color:var(--color-fg-muted);background:var(--color-panel);border:1px solid var(--color-border-line)}
+.gm-ds-card{border-left:3px solid var(--ds-accent,var(--color-border-line))}
+.gm-ds-group{display:flex;align-items:center;gap:10px}
+.gm-ds-group::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--ds-accent,var(--color-fg-muted));flex:0 0 auto}
+.gm-ds-key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin:0 0 var(--cds-gap-sm)}
+/* the story */
+.gm-intro{max-width:880px}
+.gm-intro .gm-intro-first{margin-top:var(--cds-gap-md)}
+.gm-intro-p{max-width:64ch;font-size:calc(var(--cds-font-size-body) * 1.06);line-height:1.72;margin:0 0 var(--cds-gap-md)}
+.gm-intro-p b{font-variant-numeric:tabular-nums}
+.gm-go-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:var(--cds-gap-sm) 0 var(--cds-gap-lg)}
+.gm-go{display:block;text-align:left;font:inherit;color:var(--color-fg);background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:12px;padding:var(--cds-pad-md) calc(var(--cds-pad-md) * 1.2);cursor:pointer;transition:border-color .15s}
+.gm-go:hover{border-color:var(--color-fg-muted)}
+.gm-go:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.gm-go-t{display:block;font-weight:var(--cds-font-weight-medium);margin-bottom:3px}
+.gm-go-s{display:block;font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);line-height:1.45}
+.gm-intro-fig{margin:var(--cds-gap-md) 0 var(--cds-gap-lg);padding:var(--cds-pad-md) calc(var(--cds-pad-md) * 1.2) 4px;background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:14px}
+.gm-intro-fig .gm-legend{margin-top:0}
+.gm-c-admie{color:var(--gm-c-admie)}
+.gm-c-ours{color:var(--gm-c-ours)}
+.gm-back-row{margin:0 0 var(--cds-gap-md);font-size:var(--cds-font-size-caption)}
+.gm-bars{min-height:210px}
+.gm-src-list{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted)}
+.gm-src-list a{color:var(--color-fg);text-underline-offset:3px}
+.gm-days{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:0 0 6px}
+.gm-days-l{font-size:var(--cds-font-size-caption);color:var(--color-fg-muted);margin-right:2px}
+.gm-chip{font:inherit;font-size:var(--cds-font-size-caption);padding:4px 11px;border-radius:999px;border:1px solid var(--color-border-line);background:var(--color-panel);color:var(--color-fg);cursor:pointer}
+.gm-chip:hover{border-color:var(--color-fg-muted)}
+.gm-chip:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.gm-link{font:inherit;background:none;border:none;padding:0;color:var(--color-fg);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px;cursor:pointer;white-space:nowrap}
+.gm-link:hover{text-decoration-thickness:2px}
+.gm-link:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+.gm-ds-key i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.gm-first{padding:0 var(--cds-pad-md) var(--cds-pad-md)}
+#first-test>summary{padding:var(--cds-pad-md)}
+[data-era][hidden]{display:none!important}
+.gm-hero-s{min-height:0;padding-top:0;margin-bottom:var(--cds-gap-sm)}
+.gm-hero-s .gm-hero-art{display:none}
+.gm-hero-s .gm-title{font-size:calc(var(--cds-font-size-heading) * 1.2);max-width:none}
+.gm-mrow{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--cds-gap-xl);padding:var(--cds-gap-lg) 0;border-top:1px solid var(--color-border-line);align-items:start}
+.gm-mrow .gm-h{margin:0 0 var(--cds-gap-sm)}
+.gm-mtext .gm-an-p{margin:0 0 var(--cds-gap-sm);line-height:1.6}
+.gm-split{display:grid;gap:10px;padding-top:6px}
+.gm-split div{display:flex;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.gm-split i{display:block;height:18px;border-radius:0 4px 4px 0;flex:none}
+.gm-split .gm-easy,.gm-sw-easy{background:var(--color-fg-muted)!important;opacity:.75}
+.gm-split .gm-hard,.gm-sw-hard{background:#e8702f!important;opacity:1}
+#m1-m2{margin:var(--cds-gap-md) 0}
+@media (max-width:720px){.gm-mrow{grid-template-columns:1fr;gap:var(--cds-gap-sm)}}
+.gm-steps{max-width:70ch;padding-left:1.4em;line-height:1.6;margin:0}
+.gm-steps li{margin-bottom:var(--cds-gap-md)}
+.gm a{color:inherit}
+#how-to-read{margin-bottom:var(--cds-gap-md)}
+.gm-title{font-size:calc(var(--cds-font-size-heading) * 1.5);max-width:none;margin:0 0 var(--cds-gap-xs)}
+#dash-root{--dash-gutter:0}
+.gm-page{--color-bg:#ffffff;--color-panel:#f6f5f1;--color-fg:#1d1d1b;--color-fg-muted:#66645e;--color-border-line:#dfddd5;--color-ok:#23693f;--color-warn:#855600;--color-bad:#ab3027;--gm-1:#2f6fd0;--gm-2:#d9600f;--gm-3:#1f8f68;--gm-4:#7a56c8;--gm-5:#77756e;--cds-text-secondary:#66645e;--cds-surface-popover:#ffffff;--cds-border:#dfddd5;--cds-shadow-popover:0 2px 10px #0002;--cds-chart-grid:#e8e6df;--cds-chart-axis:#b9b7ae;--cds-chart-reference:#8b8981;color-scheme:light;background:var(--color-bg);color:var(--color-fg);min-height:100vh;box-sizing:border-box;padding:var(--cds-pad-lg) clamp(14px,3vw,32px) var(--cds-pad-xl)}
+.gm-page.gm-night{--color-bg:#0b0b0b;--color-panel:#1a1a19;--color-fg:#f0efec;--color-fg-muted:#a5a39d;--color-border-line:#30302d;--color-ok:#62c485;--color-warn:#e0a53a;--color-bad:#f08a80;--gm-1:#5b9bf2;--gm-2:#f0743a;--gm-3:#2fbf9a;--gm-4:#ab92f2;--gm-5:#a09e95;--cds-text-secondary:#a5a39d;--cds-surface-popover:#242423;--cds-border:#3a3a37;--cds-shadow-popover:0 2px 10px #0008;--cds-chart-grid:#262624;--cds-chart-axis:#4a4a46;--cds-chart-reference:#77756e;color-scheme:dark}
+.gm-hero{min-height:170px;margin:0 0 var(--cds-gap-sm);padding-top:0}
+.gm-night-btn{position:absolute;top:0;right:0;z-index:2;font-size:var(--cds-font-size-caption);min-height:36px;padding:4px 14px}
+[data-gm-label][hidden]{display:none}
+.gm-hero .gm-title{padding-right:7.5em}
+.gm-ctl{flex-wrap:wrap}
+#day #jump-note{margin:12px 0 0}
+.gm-sim-h{margin-top:var(--cds-gap-md)}
+.gm-h3{font-size:var(--cds-font-size-body);margin:var(--cds-gap-md) 0 var(--cds-gap-sm)}
+.gm-outcome{font-size:calc(var(--cds-font-size-body) * 1.15);line-height:1.5;margin:0 0 var(--cds-gap-sm)}
+.gm-outcome p{margin:0}
+.gm-win{font-weight:var(--cds-font-weight-medium);color:var(--color-ok)}
+.gm-key{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:var(--cds-gap-sm);margin:var(--cds-gap-md) 0}
+#key-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--cds-gap-sm);margin:0}
+.gm-key .gm-risk{margin:0}
+#more-day,#how-to-read{margin:0 0 var(--cds-gap-sm)}
+@media (max-width:720px){.gm-key{grid-template-columns:1fr}}
+.gm-hero{min-height:clamp(340px,56vh,500px);display:flex;align-items:center;margin-bottom:var(--cds-gap-md)}
+.gm-hero-art canvas{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,.3) 40%,#000 72%);mask-image:linear-gradient(90deg,rgba(0,0,0,.14) 0%,rgba(0,0,0,.3) 40%,#000 72%)}
+.gm-cover{position:relative;z-index:1;max-width:33em;pointer-events:none}
+.gm-hero .gm-cover .gm-title{font-size:clamp(2.1rem,1.4rem + 3vw,3.4rem);line-height:1.08;padding:0;margin:0 0 var(--cds-gap-md)}
+.gm-cover-p{font-size:calc(var(--cds-font-size-body) * 1.2);line-height:1.55;margin:0;max-width:30em;text-shadow:0 0 10px var(--color-bg),0 0 4px var(--color-bg),0 0 2px var(--color-bg)}
+.gm-night-btn{width:40px;min-height:40px;padding:0;display:grid;place-items:center}
+.gm-night-btn svg{display:block}
+.gm-sub{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);margin:0 0 var(--cds-gap-md)}
+.gm-sim-h{margin-bottom:2px}
+.gm-lose{font-weight:var(--cds-font-weight-medium);color:var(--color-bad)}
+@media (max-width:720px){.gm-hero{align-items:flex-start;min-height:510px}.gm-hero .gm-hero-art{top:auto;height:210px}.gm-hero-art canvas{-webkit-mask-image:none;mask-image:none}.gm-cover{padding-right:48px}}
+.gm-page .gm-tabs{flex-wrap:wrap;overflow:visible}
+.gm-page .gm-tab{font-size:clamp(17px,2.9vw,22px);padding:14px clamp(10px,1.6vw,22px)}
+.gm-lead-big{font-size:calc(clamp(17px,2.9vw,22px) - 2px);line-height:1.45;max-width:36em;margin:var(--cds-gap-lg) 0}
+.gm-info{display:flex;flex-wrap:wrap;gap:10px clamp(16px,3vw,34px);margin:0 0 var(--cds-gap-md)}
+.gm-info dt{color:var(--color-fg-muted);font-size:var(--cds-font-size-caption);line-height:1.4}
+.gm-info dd{margin:0;line-height:1.4;font-variant-numeric:tabular-nums}
+.gm-after{color:var(--color-fg-muted);line-height:1.5;max-width:70ch;margin:var(--cds-gap-sm) 0 0}
+/* the simulator gets the same air as the cover */
+#day{max-width:none;padding-bottom:72px}
+#day .gm-lead-big{margin:44px 0 28px;max-width:none}
+#day .gm-ctl{gap:10px;margin:0}
+#day .gm-btn,#day .gm-date{min-height:42px;height:42px;box-sizing:border-box;font-size:var(--cds-font-size-body);background:transparent;padding-top:0;padding-bottom:0}
+#day .gm-btn-primary{background:var(--color-fg);font-weight:400;padding-left:22px;padding-right:22px;margin-left:8px}
+#day #gm-hide{margin-left:8px}
+#day .gm-sim-h{margin:64px 0 4px;font-size:clamp(1.5rem,1.2rem + 1.2vw,2.1rem)}
+#day .gm-sub{margin:0 0 32px}
+#day .gm-info{gap:18px clamp(24px,5vw,60px);margin:0 0 40px}
+#day .gm-info dt{margin-bottom:4px}
+#day .gm-info dd{font-size:calc(var(--cds-font-size-body) * 1.1)}
+#day .gm-outcome{margin:0 0 32px;font-size:calc(var(--cds-font-size-body) * 1.25)}
+#day .gm-legend{gap:24px;margin:0 0 14px}
+#day .gm-chart{margin:0}
+#day .gm-after{margin:28px 0 0}
+@media (max-width:560px){#day .gm-lead-big{margin:32px 0 22px}#day .gm-sim-h{margin-top:44px}#day .gm-sub,#day .gm-outcome{margin-bottom:24px}#day .gm-info{margin-bottom:28px}#day .gm-btn-primary,#day #gm-hide{margin-left:0}}
+/* the simulator uses three sizes only: title, text (2px under the tabs), small */
+#day{--t:calc(clamp(17px,2.9vw,22px) - 2px);--s:clamp(15px,2.2vw,17px)}
+#day .gm-sim-h{font-size:clamp(23px,3.2vw,28px)}
+#day .gm-lead-big,#day .gm-info dd,#day .gm-outcome{font-size:var(--t)}
+#day .gm-sub,#day .gm-info dt,#day .gm-legend,#day .gm-after,#day .gm-note,#day .gm-btn,#day .gm-date{font-size:var(--s)}
+#day .gm-btn,#day .gm-date{min-height:46px;height:46px}
+#day #gm-prev,#day #gm-next{font-size:24px;line-height:1}
+#day .gm-chart text{font-size:clamp(13px,1.9vw,15px)}
+#day .gm-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin:56px 0 8px}
+#day .gm-head .gm-sim-h{margin:0}
+#day .gm-head .gm-btn{margin:0;min-width:calc(var(--s) * 13);text-align:center;justify-content:center}
+@media (max-width:560px){#day .gm-head{margin-top:40px}}
+/* the result takes the place of the line under the title, so nothing moves on reveal */
+#day .gm-swap{min-height:calc(var(--t) * 1.5);margin:0 0 32px}
+#day .gm-swap .gm-sub,#day .gm-swap .gm-outcome{margin:0;line-height:1.5}
+#day .gm-swap:has(.gm-outcome:not([hidden])) .gm-sub{display:none}
+#day,#day *{overflow-anchor:none}
+#day .gm-after{min-height:3em}
+#day .gm-after[hidden]{display:block;visibility:hidden}
+#day .gm-keep[hidden]{display:inline;visibility:hidden}
+@media (max-width:1200px){#day .gm-swap{min-height:calc(var(--t) * 3)}}
+@media (max-width:480px){#day .gm-swap{min-height:calc(var(--t) * 4.5)}}
+#day .gm-legend{align-items:center;gap:12px 24px}
+#day .gm-picks{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px}
+.gm-pick{font:inherit;color:var(--color-fg-muted);background:none;border:1px solid var(--color-border-line);border-radius:999px;min-height:38px;padding:4px 15px;cursor:pointer}
+.gm-pick .gm-sw{opacity:.45}
+.gm-pick:hover{color:var(--color-fg)}
+.gm-pick[aria-pressed="true"]{color:var(--color-fg);border-color:var(--color-fg)}
+.gm-pick[aria-pressed="true"] .gm-sw{opacity:1}
+.gm-pick:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+#day .gm-legend{margin-bottom:12px}
+#day .gm-legend-in{justify-content:flex-end;gap:4px 18px;height:26px;margin:0 12px -26px 60px;position:relative;z-index:1;pointer-events:none;flex-wrap:nowrap;white-space:nowrap}
+@media (max-width:480px){#day .gm-legend-in{font-size:13px;gap:10px;margin-left:40px}}
+#monitor{--t:calc(clamp(17px,2.9vw,22px) - 2px);--s:clamp(15px,2.2vw,17px);max-width:none;padding-bottom:72px}
+#monitor .gm-lead-big{font-size:var(--t);margin:44px 0 14px;max-width:none}
+#monitor .gm-find{font-size:var(--t);line-height:1.5;margin:0;color:var(--color-fg-muted)}
+#monitor .gm-find b{color:var(--color-fg)}
+#monitor .gm-sim-h{font-size:clamp(23px,3.2vw,28px);margin:72px 0 4px}
+#monitor .gm-sub,#monitor .gm-legend,#monitor .gm-after2,#monitor .gm-tbl{font-size:var(--s)}
+#monitor .gm-sub{margin:0 0 24px}
+#monitor .gm-legend{gap:24px;margin:0 0 10px}
+#monitor .gm-chart{margin:0}
+#monitor .gm-chart text{font-size:clamp(13px,1.9vw,15px)}
+#monitor .gm-after2{line-height:1.5;margin:20px 0 0}
+#monitor .gm-tblwrap{max-width:760px;margin:0}
+#monitor .gm-tbl th{font-size:var(--s)}
+#monitor .gm-tbl td{padding:12px 10px}
+#monitor .gm-tbl .gm-link{font:inherit}
+.gm-heatkey{display:flex;align-items:center;gap:3px;justify-content:flex-end;color:var(--color-fg-muted);font-size:clamp(13px,1.9vw,15px);padding:8px 12px 0 0;font-variant-numeric:tabular-nums}
+.gm-heatkey i{width:24px;height:12px;border-radius:2px;background:var(--gm-1)}
+.gm-heatkey i:first-of-type{margin-left:6px}.gm-heatkey i:last-of-type{margin-right:6px}
+#day .gm-head{scroll-margin-top:84px}
+.gm-tab::after{content:attr(data-text);content:attr(data-text)/"";display:block;height:0;overflow:hidden;visibility:hidden;font-weight:var(--cds-font-weight-medium)}
+[data-section]{scroll-margin-top:72px}
+#models{--t:calc(clamp(17px,2.9vw,22px) - 2px);--s:clamp(15px,2.2vw,17px);max-width:none;padding-bottom:72px;font-size:var(--s)}
+#models .gm-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+#models #pm-top{margin-top:52px}
+#models .gm-pm-lead{font-size:var(--t);line-height:1.5;color:var(--color-fg-muted);max-width:40em;margin:0;text-wrap:pretty}
+#models .gm-h{font-size:var(--t);line-height:1.3;margin:0 0 10px}
+#models .gm-sim-h{font-size:clamp(23px,3.2vw,28px);margin:72px 0 4px}
+#models .gm-sub{font-size:var(--s);line-height:1.5;max-width:46em;margin:0 0 28px}
+#models p,#models li{line-height:1.6}
+#models .gm-steps{max-width:none;margin:0;padding:0;font-size:inherit;list-style:none;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:center}
+.gm-steplist{display:grid}
+.gm-step{font:inherit;text-align:left;color:var(--color-fg-muted);background:none;border:0;border-left:2px solid var(--color-border-line);padding:14px 0 14px 20px;cursor:pointer;display:grid;gap:4px;line-height:1.5}
+.gm-step b{font-weight:var(--cds-font-weight-medium)}
+.gm-step:hover b{color:var(--color-fg)}
+.gm-step[aria-pressed="true"]{color:var(--color-fg);border-left-color:var(--color-fg)}
+.gm-step:focus-visible{outline:2px solid var(--color-fg);outline-offset:2px}
+#models .gm-legend{font-size:var(--s);gap:6px 20px;margin:0 0 6px}
+#models .gm-chart{margin:0}#models .gm-chart text{font-size:clamp(13px,1.9vw,15px)}
+.gm-gap-sw{display:inline-block;width:16px;height:12px;border-radius:2px;background:var(--gm-2);opacity:.35;margin-right:6px;vertical-align:-1px}
+.gm-sw-fg{background:var(--color-fg)!important}
+#models .gm-prod{border-top:1px solid var(--color-border-line);margin-top:96px;padding-top:80px}
+.gm-figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(24px,4vw,56px);margin:48px 0 64px}
+.gm-figs p{margin:0;color:var(--color-fg-muted)}
+.gm-fig{display:block;font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.15;color:var(--color-fg);margin-bottom:8px;white-space:nowrap}
+.gm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px clamp(32px,6vw,80px)}
+.gm-cols-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:48px}
+.gm-cols p{margin:0 0 12px}
+.gm-plain{list-style:none;margin:0;padding:0;display:grid;gap:10px;color:var(--color-fg-muted)}
+.gm-plain b{color:var(--color-fg);font-weight:var(--cds-font-weight-medium)}
+#models .gm-duel-h{margin:64px 0 20px}
+.gm-duel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(32px,6vw,80px)}
+.gm-duel p{margin:0 0 10px;color:var(--color-fg-muted)}
+.gm-duel>div>div{display:grid;grid-template-columns:5em minmax(0,1fr);align-items:center;margin-bottom:8px}
+.gm-duel>div>div>div{display:flex;align-items:center;gap:10px}
+.gm-duel i{height:22px;border-radius:0 4px 4px 0;flex:none}
+.gm-duel b{font-weight:var(--cds-font-weight-medium);white-space:nowrap;font-variant-numeric:tabular-nums}
+#models .gm-tbl,#models .gm-tbl th,#models .gm-note,#models .gm-acc-t,#models .gm-acc-b{font-size:var(--s)}
+#models .gm-tbl td,#models .gm-tbl th{padding:12px 10px}
+#models .gm-tbl tbody th,#models .gm-tbl tbody td{vertical-align:middle}
+#models #tbl-side tbody tr:last-child>*{border-bottom:0}
+#models .gm-tbl tbody th{white-space:nowrap;text-align:left;font-weight:var(--cds-font-weight-medium);background:none;color:var(--color-fg)}
+#models .gm-acc{margin:48px 0 0}
+#pm-range p{max-width:44em;margin:0 0 14px}
+@media (max-width:860px){#models .gm-steps{grid-template-columns:1fr}.gm-stepchart{order:-1}}
+@media (max-width:720px){.gm-figs,.gm-cols,.gm-cols-3,.gm-duel{grid-template-columns:1fr}.gm-cols,.gm-cols-3{gap:36px}#models .gm-prod{margin-top:64px;padding-top:52px}}
+#analysis{--t:calc(clamp(17px,2.9vw,22px) - 2px);--s:clamp(15px,2.2vw,17px);max-width:none;padding-bottom:72px;font-size:var(--s)}
+#analysis .gm-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:0 0 14px;text-wrap:balance}
+#analysis .gm-pm-lead{font-size:var(--t);line-height:1.5;color:var(--color-fg-muted);max-width:40em;margin:0;text-wrap:pretty}
+#analysis .gm-h{font-size:var(--t);line-height:1.3;margin:0 0 10px}
+#analysis .gm-sim-h{font-size:clamp(23px,3.2vw,28px);margin:72px 0 4px}
+#analysis .gm-sub{font-size:var(--s);line-height:1.5;max-width:46em;margin:0 0 28px}
+#analysis p,#analysis li{line-height:1.6}
+#analysis .gm-legend{font-size:var(--s);gap:6px 20px;margin:0 0 6px}
+#analysis .gm-prod{border-top:1px solid var(--color-border-line);margin-top:96px;padding-top:80px}
+#analysis .gm-duel-h{margin:64px 0 20px}
+#analysis #c-top{margin-top:52px;max-width:18em}
+.gm-figs-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+#analysis .gm-sub{margin:0 0 20px}
+#analysis .gm-duel-1{grid-template-columns:1fr}
+.gm-duel-1>div>div{grid-template-columns:9em minmax(0,1fr)!important}
+#analysis .gm-duel-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(24px,4vw,56px);margin:44px 0 24px}
+.gm-duel .gm-bar-note{color:var(--color-fg);margin:14px 0 0}
+#analysis .gm-cols-top{margin-top:64px}
+#analysis .gm-text{max-width:44em;margin:20px 0 0}
+#analysis .gm-note{font-size:var(--s);margin:20px 0 0;max-width:46em}
+#c-limits .gm-big{margin-bottom:24px}
+#c-limits .gm-plain{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px clamp(32px,6vw,80px)}
+@media (max-width:720px){#c-limits .gm-plain{grid-template-columns:1fr}}
+#analysis .gm-src{margin-top:72px}
+@media (max-width:720px){#analysis .gm-duel-3,.gm-figs-2{grid-template-columns:1fr}#analysis .gm-prod{margin-top:64px;padding-top:52px}}
+.gm-hero .gm-cover-p{font-size:clamp(17px,2.9vw,20px)}
+#monitor .gm-big{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(32px,5vw,52px);line-height:1.1;margin:52px 0 14px;text-wrap:balance}
+#monitor .gm-pm-lead{font-size:var(--t);line-height:1.5;color:var(--color-fg-muted);max-width:40em;margin:0}
+#monitor .gm-find{color:var(--color-fg);margin:20px 0 0;max-width:44em}
+#day b,#monitor b{font-weight:var(--cds-font-weight-medium)}
+#models .gm-verdict{font-size:inherit}
+#day .gm-head .gm-btn{box-sizing:border-box;width:calc(var(--s) * 13.5);min-width:0;padding-left:8px;padding-right:8px;white-space:nowrap}
+#day .gm-head #gm-hide{margin:0}
+.gm-seasons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(24px,4vw,48px);margin-top:20px;min-height:540px;align-content:start}
+.gm-seasons p{margin:0 0 4px;font-size:var(--s)}
+#monitor .gm-years{align-items:center;gap:12px 24px}
+#monitor .gm-picks{display:inline-flex;flex-wrap:wrap;gap:8px}
+#monitor .gm-note{font-size:var(--s);margin:8px 0 0;max-width:46em}
+#models .gm-cols-top{margin-top:48px}
+#models .gm-duel>div>div{grid-template-columns:6.5em minmax(0,1fr)}
+@media (max-width:720px){.gm-seasons{grid-template-columns:1fr;min-height:1120px}}
+</style>
+
+<div class="gm-page" id="gm-page">
+<div class="gm">
+  <div class="gm-hero" id="hero">
+    <div class="gm-hero-art" data-draw="hero" data-source="hourly"></div>
+    <div class="gm-cover">
+      <h1 id="title" class="gm-title">Greek grid simulator</h1>
+      <p class="gm-cover-p" id="cover-text">Every morning ADMIE, the Greek grid operator, forecasts tomorrow's net load: the demand that renewables will not cover. It often misses, and that can cost money. Our models correct its forecast. Here analysts, researchers and citizens can check how reliable this public forecast is.</p>
+    </div>
+    <button class="gm-btn gm-night-btn" id="gm-night" type="button" aria-pressed="false" aria-label="Night mode">
+      <span data-gm-label="day"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"></path></svg></span>
+      <span data-gm-label="night" hidden=""><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M8 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6ZM8 1v1.6M8 13.4V15M1 8h1.6M13.4 8H15M3 3l1.2 1.2M11.8 11.8 13 13M13 3l-1.2 1.2M4.2 11.8 3 13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"></path></svg></span>
+    </button>
+  </div>
+  <nav class="gm-tabs" role="tablist">
+    <button class="gm-tab gm-on" id="tab-day" data-tab="day" data-text="Simulator" role="tab" aria-selected="true">Simulator</button>
+    <button class="gm-tab" id="tab-monitor" data-tab="monitor" data-text="ADMIE's performance" role="tab" aria-selected="false">ADMIE's performance</button>
+    <button class="gm-tab" id="tab-models" data-tab="models" data-text="Meet the models" role="tab" aria-selected="false">Meet the models</button>
+    <button class="gm-tab" id="tab-analysis" data-tab="analysis" data-text="Conclusions" role="tab" aria-selected="false">Conclusions</button>
+  </nav>
+
+        
+
+  
+  <section id="day" data-section="day">
+    <p class="gm-lead-big" id="lead">Pick a day. See the forecasts as they looked at 12:00 the day before, then reveal what happened. The page starts on a typical day of 2026, not on our best one.</p>
+    <div class="gm-row gm-ctl">
+      <button class="gm-btn" id="gm-prev" aria-label="Previous day">‹</button>
+      <input type="date" id="gm-date" class="gm-date" min="2022-07-01" max="2026-12-08" value="2026-06-06" aria-label="Day">
+      <button class="gm-btn" id="gm-next" aria-label="Next day">›</button>
+    </div>
+    <p class="gm-note" id="jump-note" role="status" data-draw="jump"></p>
+    <div class="gm-head">
+      <h2 class="gm-h gm-sim-h" id="h-net">Net load on <span data-draw="selday">—</span></h2>
+      <button class="gm-btn gm-btn-primary" id="gm-reveal">Reveal what happened</button>
+      <button class="gm-btn" id="gm-hide" hidden="">Hide the outcome</button>
+    </div>
+    <div class="gm-swap">
+      <p class="gm-sub">The demand that renewables will not cover, in MW, hour by hour</p>
+      <div class="gm-outcome" id="outcome" data-revealed="" hidden="" data-draw="outcome"></div>
+    </div>
+    <dl class="gm-info" id="day-info" data-draw="info"></dl>
+    <div class="gm-legend">
+      <span><i class="gm-sw gm-sw-dash" data-swatch="0"></i>ADMIE</span>
+      <span class="gm-picks" id="picks" data-era="new" role="group" aria-label="Compare ADMIE with">against <button class="gm-pick" type="button" data-pick="m1" aria-pressed="true"><i class="gm-sw" data-swatch="1"></i>Model 1</button><button class="gm-pick" type="button" data-pick="m2" aria-pressed="false"><i class="gm-sw" data-swatch="2"></i>Model 2</button><button class="gm-pick" type="button" data-pick="sim" aria-pressed="false"><i class="gm-sw" data-swatch="3"></i>Similar days</button><button class="gm-pick" type="button" data-pick="week" aria-pressed="false"><i class="gm-sw" data-swatch="4"></i>Same hour last week</button></span>
+      <span data-era="old" hidden=""><i class="gm-sw" data-swatch="1"></i>Our first version</span>
+    </div>
+    <div class="gm-legend gm-legend-in">
+      <span><i class="gm-band-sw" id="band-sw" data-swatch="1"></i>Likely range (90%)</span>
+      <span class="gm-keep" data-revealed="" hidden=""><i class="gm-sw" data-swatch="fg"></i>What happened</span>
+    </div>
+    <div class="gm-chart" id="chart-net" data-draw="daynet" data-source="hourly"></div>
+    <p class="gm-after" id="day-after" data-revealed="" hidden="" data-draw="after"></p>
+    <p class="gm-note" id="pick-note" data-draw="picknote"></p>
+    <p class="gm-note" id="gap-note" hidden="">Some measured hours of this day are missing or broken in ADMIE's files. They are left out of the errors.</p>
+    <p class="gm-note" id="dst-note" hidden="">Clock-change day: Greek local time has 23 hours in March, and the repeated October hour is averaged into one.</p>
+  </section>
+
+    <section id="monitor" data-section="monitor" hidden="">
+    <h2 class="gm-big" id="perf-top">ADMIE's miss has grown every year</h2>
+    <p class="gm-pm-lead" id="perf-lead">How far off its forecast has been, month by month, from April 2024 to 8 December 2026.</p>
+    <p class="gm-find" id="perf-find">In April–October 2024 ADMIE missed by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2024" data-fmt="int">—</b> MW per hour, in the same months of 2025 by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2025" data-fmt="int">—</b>, and in 2026 by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2026" data-fmt="int">—</b>. Model 1, our correction model, went from <b data-draw="cell" data-source="perf" data-field="m1" data-where="id=2024" data-fmt="int">—</b> to <b data-draw="cell" data-source="perf" data-field="m1" data-where="id=2026" data-fmt="int">—</b>.</p>
+    <p class="gm-find" id="perf-why">Most of this growth comes from surplus hours becoming more common. These are the hours when ADMIE expects renewables to produce more than the grid needs: 9% of the hours in 2024, 18% in 2025 and 28% in 2026.</p>
+
+    <h2 class="gm-h gm-sim-h" id="perf-month">Average miss per month</h2>
+    <p class="gm-sub">MW per hour. Lower is better</p>
+    <div class="gm-legend"><span><i class="gm-sw gm-sw-dash" data-swatch="0"></i>ADMIE</span><span><i class="gm-sw" data-swatch="1"></i>Model 1</span></div>
+    <div class="gm-chart" id="chart-recent" data-draw="recent" data-source="recent"></div>
+
+    <h2 class="gm-h gm-sim-h" id="perf-grid">Demand and renewables through the day</h2>
+    <p class="gm-sub">Average of each hour in MW, as measured by ADMIE. Choose a year</p>
+    <div class="gm-legend gm-years"><span class="gm-picks" role="group" aria-label="Year"><button class="gm-pick" type="button" data-year="2021" aria-pressed="false">2021</button><button class="gm-pick" type="button" data-year="2022" aria-pressed="false">2022</button><button class="gm-pick" type="button" data-year="2023" aria-pressed="false">2023</button><button class="gm-pick" type="button" data-year="2024" aria-pressed="false">2024</button><button class="gm-pick" type="button" data-year="2025" aria-pressed="false">2025</button><button class="gm-pick" type="button" data-year="2026" aria-pressed="true">2026</button></span><span><i class="gm-sw gm-sw-fg"></i>Demand</span><span><i class="gm-sw" data-swatch="2"></i>Renewables</span></div>
+    <div class="gm-seasons" data-draw="seasons" data-source="patterns"></div>
+    <p class="gm-after2" id="perf-share">On the main grid, renewables covered 20% of demand in 2021 and 49% in 2026, until 8 December. In summer 2026, at 13:00, they produced more than the demand: 4,197 MW against 3,332 on average.</p>
+    <p class="gm-note">ADMIE's meters see only the main grid. Rooftop panels and the smaller solar parks on the local networks appear here as lower demand at midday.</p>
+
+    <h2 class="gm-h gm-sim-h" id="perf-when">When ADMIE misses</h2>
+    <p class="gm-sub">Each square is one hour of the day in one month. Stronger colour means a bigger miss</p>
+    <div class="gm-chart" id="chart-heat" data-draw="heat" data-source="heat"></div>
+    <p class="gm-after2" id="perf-low">Its forecast is usually too low: in 2026, in <b data-draw="cell" data-source="perf" data-field="low" data-where="id=2026all" data-fmt="pct0">—</b> of the hours.</p>
+
+    <h2 class="gm-h gm-sim-h" id="perf-worst">Its five worst days</h2>
+    <p class="gm-sub">Average miss that day, MW per hour. Click a day to open it in the simulator</p>
+    <div class="gm-tblwrap">
+      <table class="gm-tbl gm-click" id="tbl-worst" data-source="daily" data-row-key="date">
+        <thead><tr><th data-field="date">Day</th><th class="gm-num" data-field="mae_admie">ADMIE missed by</th><th class="gm-num" data-field="mae_ours">Model 1 missed by</th></tr></thead>
+        <tbody data-draw="worstdays"></tbody>
+      </table>
+    </div>
+  </section>
+
+    <section id="models" data-section="models" hidden="">
+    <h2 class="gm-big" id="pm-top">ADMIE's forecast, corrected</h2>
+    <p class="gm-pm-lead">ADMIE's mistakes are not random. They follow patterns, and a model that has studied them can guess the next one. This is how our models do it, how well it works, and where it still fails.</p>
+
+    <h3 class="gm-h gm-sim-h" id="pm-how">How a correction is made</h3>
+    <p class="gm-sub">Example: 6 June 2026, a typical day</p>
+    <div class="gm-steps">
+      <div class="gm-steplist" role="group" aria-label="Steps of the correction">
+        <button class="gm-step" type="button" data-step="1" aria-pressed="true"><b>1. ADMIE publishes its forecast</b><span>The day before, it forecasts the net load of each hour: the demand that renewables will not cover. That is our starting point.</span></button>
+        <button class="gm-step" type="button" data-step="2" aria-pressed="false"><b>2. The model estimates the miss</b><span>It compares tomorrow with the past. For 13:00 it expects ADMIE to be 2,296 MW too low.</span></button>
+        <button class="gm-step" type="button" data-step="3" aria-pressed="false"><b>3. We add it to ADMIE's forecast</b><span>That gives Model 1's forecast. It uses only what is known at 12:00 the day before.</span></button>
+        <button class="gm-step" type="button" data-step="4" aria-pressed="false"><b>4. The day happens</b><span>ADMIE missed by 634 MW per hour, Model 1 by 339. At midday we corrected too much, and in the evening too little.</span></button>
+      </div>
+      <div class="gm-stepchart">
+        <div class="gm-legend"><span><i class="gm-sw gm-sw-dash" data-swatch="0"></i>ADMIE</span><span data-from="2" data-to="3"><i class="gm-gap-sw"></i>Expected miss</span><span data-from="3"><i class="gm-sw" data-swatch="1"></i>Model 1</span><span data-from="4"><i class="gm-sw gm-sw-fg"></i>What happened</span></div>
+        <div class="gm-chart" id="chart-steps" data-draw="steps" data-source="hourly"></div>
+      </div>
+    </div>
+
+    <div class="gm-prod" id="pm-m1">
+      <h2 class="gm-big">Model 1</h2>
+      <p class="gm-pm-lead">The correction model, and the main result of our project.</p>
+      <div class="gm-figs">
+        <p><b class="gm-fig">43%</b>smaller miss than ADMIE, January–October 2026. A simple rule without machine learning already gives 36%.</p>
+        <p><b class="gm-fig">3 in 4</b>days closer than ADMIE since April 2024. On the other days it made the forecast worse.</p>
+        <p><b class="gm-fig">580 MW</b>average miss in surplus hours, when renewables are expected to produce more than the grid needs. ADMIE misses by 1,424.</p>
+      </div>
+      <div class="gm-cols">
+        <div>
+          <h3 class="gm-h">What it looks at</h3>
+          <ul class="gm-plain">
+            <li><b>ADMIE's forecast</b> for demand, renewables and net load</li>
+            <li><b>ADMIE's recent misses:</b> the same hour 2, 3 and 7 days earlier, and the averages of the past week and month</li>
+            <li><b>The weather forecast</b> for five cities and three wind farm areas</li>
+            <li><b>The calendar:</b> hour, day of the week, season, holidays</li>
+            <li><b>The expected renewable surplus:</b> how far renewables are expected to exceed demand, and for how many hours net load stays low</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="gm-h">How it decides</h3>
+          <p>Two models each make their own estimate of ADMIE's miss, and we take the average.</p>
+          <p>The first one, a Ridge regression, adds up simple effects. For example: the more wind ADMIE expects, the bigger its miss. The second one uses decision trees, which catch combinations, such as a windy day that is also a holiday.</p>
+          <p>Every month, both learn again from everything that happened before it.</p>
+        </div>
+        <div>
+          <h3 class="gm-h">How we tested it</h3>
+          <p>We chose Model 1 and all its settings on April 2024 – December 2025, with rules set in advance. Then we ran it on 2026.</p>
+          <p>Its settings were chosen without 2026, so its score there is a fair test. One detail: a later variant also passed our rule, and we left it out with a condition we added after seeing 2026. It would have scored almost the same (357 MW against 352).</p>
+        </div>
+        <div>
+          <h3 class="gm-h">Where it falls short</h3>
+          <ul class="gm-plain">
+            <li><b>It reacts slowly.</b> It learns from the past. In 2025 ADMIE missed more than usual in surplus hours. The model learned that, and in 2026 it corrected too much.</li>
+            <li><b>Surplus hours are still difficult.</b> There its average miss is twice as large as in ordinary hours.</li>
+            <li><b>It can't work alone.</b> Without ADMIE's forecast there is nothing to correct.</li>
+            <li><b>Part of its training data is less realistic.</b> Weather forecasts from before April 2024 aren't available, so for that period it was trained on the actual weather instead.</li>
+          </ul>
+        </div>
+      </div>
+      <h3 class="gm-h gm-duel-h">Average miss, January–October 2026</h3>
+      <div class="gm-duel" data-draw="duel" data-source="split" data-ids="admie,rule,m1"></div>
+    </div>
+
+    <div class="gm-prod" id="pm-m2">
+      <h2 class="gm-big">Model 2</h2>
+      <p class="gm-pm-lead">A blend: half Model 1, half neural networks. It has the lowest error of all the forecasts here in 2026, but we chose it after seeing that year.</p>
+      <div class="gm-figs">
+        <p><b class="gm-fig">45%</b>smaller miss than ADMIE, January–October 2026</p>
+        <p><b class="gm-fig">531 MW</b>average miss in the surplus hours of 2026. Model 1 missed by 580.</p>
+        <p><b class="gm-fig">607 MW</b>average miss in the surplus hours of 2025. Here Model 1 was better, with 585.</p>
+      </div>
+      <div class="gm-cols">
+        <div>
+          <h3 class="gm-h">What the neural networks add</h3>
+          <p>Model 1 looks at one hour at a time. The neural networks (LSTMs) read the 24 hours of a day in order, so they can use how the morning leads to midday.</p>
+          <p>They get the same information as Model 1 and also estimate ADMIE's miss. We use the average of five of them.</p>
+        </div>
+        <div>
+          <h3 class="gm-h">Why we mix them</h3>
+          <p>Models that work differently also make different mistakes. When you average them, part of those mistakes cancels out. Each side counts for exactly half.</p>
+        </div>
+        <div>
+          <h3 class="gm-h">Where it falls short</h3>
+          <ul class="gm-plain">
+            <li><b>It has no independent test yet.</b> We chose it after seeing the 2026 results, so its score there may be too good.</li>
+            <li><b>Its advantage is not stable.</b> In surplus hours it was better than Model 1 in 2026, but worse in 2025.</li>
+            <li><b>In ordinary hours it adds nothing.</b> The two models score the same there.</li>
+            <li><b>It is harder to explain,</b> and slower to train.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="gm-h">Which one should you use?</h3>
+          <p>Model 1 is the safer choice, because its settings were chosen without looking at 2026. Model 2 makes sense only if the coming months look like 2026, and we can't know that.</p>
+        </div>
+      </div>
+      <h3 class="gm-h gm-duel-h">Average miss, January–October 2026</h3>
+      <div class="gm-duel" data-draw="duel" data-source="split" data-ids="admie,m1,m2"></div>
+      <details class="gm-acc" id="m1-m2"><summary><span class="gm-acc-t">Model 1 or Model 2? The numbers by period</span></summary>
+      <div class="gm-acc-b">
+      <p>Average miss in MW per hour.</p>
+      <div class="gm-tblwrap">
+      <table class="gm-tbl" id="tbl-when" data-source="when" data-row-key="key">
+        <thead><tr><th data-field="hours">Hours</th><th data-field="period">Period</th><th class="gm-num" data-field="m1" data-fmt="int">Model 1</th><th class="gm-num" data-field="m2" data-fmt="int">Model 2</th><th class="gm-num" data-field="diff" data-fmt="s0">Difference</th><th data-field="verdict">Verdict</th></tr></thead>
+        <tbody data-draw="atbl"></tbody>
+      </table>
+    </div>
+      <p>"Clearly" means the difference is very unlikely to be luck (we re-drew the days at random many times, 95% level).</p>
+      </div></details>
+    </div>
+
+    <div class="gm-prod" id="pm-rest">
+      <h2 class="gm-big">What we compare with</h2>
+      <p class="gm-pm-lead">Three forecasts that are also in the simulator, and one simple rule.</p>
+      <div class="gm-cols gm-cols-top">
+        <div><h3 class="gm-h">ADMIE</h3><p>The official forecast of the Greek grid operator. We see its numbers, not how they are made. It works well in ordinary hours. In surplus hours it counts on more renewable power than really reaches the grid.</p></div>
+        <div><h3 class="gm-h">Similar days</h3><p>For each hour of tomorrow, it finds the 25 days of the past two years when ADMIE's forecast looked most like tomorrow's, and corrects by the middle of ADMIE's misses on them. The method is known as an analog ensemble (Delle Monache et al., 2013). In ordinary hours it is almost as good as Model 1, but in surplus hours it falls behind.</p></div>
+        <div><h3 class="gm-h">Same hour last week</h3><p>Tomorrow at 15:00 will look like 15:00 a week ago. It knows nothing about the weather. We keep it as a check: a model that can't beat it isn't worth having.</p></div>
+        <div><h3 class="gm-h">Simple rule</h3><p>It takes ADMIE's forecast, removes its usual error for that hour of the day, and never goes below −350 MW. There is no machine learning in it. It shows how much of our result comes from two simple steps, and how much the model adds.</p><p>We chose the −350 on April 2024 – December 2025, but we got the idea after seeing 2026.</p></div>
+      </div>
+      <h3 class="gm-h gm-sim-h" id="pm-side">Side by side</h3>
+      <p class="gm-sub">Average miss in MW per hour. Lower is better</p>
+      <div class="gm-tblwrap">
+        <table class="gm-tbl" id="tbl-side">
+          <thead><tr><th>Forecast</th><th class="gm-num">Jan–Oct 2026, all hours</th><th class="gm-num">Ordinary hours</th><th class="gm-num">Surplus hours</th><th class="gm-num">1 Nov – 8 Dec 2026</th><th>Main weakness</th></tr></thead>
+          <tbody><tr data-key="m1"><th scope="row">Model 1</th><td class="gm-num"><span data-draw="cell" data-source="split" data-field="all" data-where="id=m1" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="ordinary" data-where="id=m1" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="surplus" data-where="id=m1" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="scores" data-field="new" data-where="id=m1" data-fmt="int">—</span></td><td>Reacts slowly to change</td></tr><tr data-key="m2"><th scope="row">Model 2</th><td class="gm-num"><span data-draw="cell" data-source="split" data-field="all" data-where="id=m2" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="ordinary" data-where="id=m2" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="surplus" data-where="id=m2" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="scores" data-field="new" data-where="id=m2" data-fmt="int">—</span></td><td>Picked after seeing 2026</td></tr><tr data-key="similar"><th scope="row">Similar days</th><td class="gm-num"><span data-draw="cell" data-source="split" data-field="all" data-where="id=similar" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="ordinary" data-where="id=similar" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="surplus" data-where="id=similar" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="scores" data-field="new" data-where="id=similar" data-fmt="int">—</span></td><td>Surplus hours</td></tr><tr data-key="rule"><th scope="row">Simple rule</th><td class="gm-num"><span data-draw="cell" data-source="split" data-field="all" data-where="id=rule" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="ordinary" data-where="id=rule" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="surplus" data-where="id=rule" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="scores" data-field="new" data-where="id=rule" data-fmt="int">—</span></td><td>Only two fixed steps</td></tr><tr data-key="admie"><th scope="row">ADMIE</th><td class="gm-num"><span data-draw="cell" data-source="split" data-field="all" data-where="id=admie" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="ordinary" data-where="id=admie" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="surplus" data-where="id=admie" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="scores" data-field="new" data-where="id=admie" data-fmt="int">—</span></td><td>Surplus hours</td></tr><tr data-key="naive"><th scope="row">Same hour last week</th><td class="gm-num"><span data-draw="cell" data-source="split" data-field="all" data-where="id=naive" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="ordinary" data-where="id=naive" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="split" data-field="surplus" data-where="id=naive" data-fmt="int">—</span></td><td class="gm-num"><span data-draw="cell" data-source="scores" data-field="new" data-where="id=naive" data-fmt="int">—</span></td><td>Ignores the weather</td></tr></tbody>
+        </table>
+      </div>
+      <p class="gm-note">Surplus hours are the hours when ADMIE expects renewables to produce more than the grid needs.</p>
+    </div>
+
+    <div class="gm-prod" id="pm-range">
+      <h2 class="gm-big" id="h-range">What is the "likely range"?</h2>
+      <p>The coloured band around Model 1 and Model 2 shows where the real value should land in 9 hours out of 10. To draw it, we take the model's errors at the same hour of the day over the past year and keep the middle 90% of them, from the 5th to the 95th percentile. The most extreme 5% on each side are left out. A wide band means that hour is hard to predict. On days when ADMIE expects strong wind and has had a bad week, we make it wider.</p>
+      <p>Since April 2024 about 88% of the hours landed inside, so it is slightly too narrow. In surplus hours it is 82% for Model 1 and 84% for Model 2.</p>
+      <p class="gm-note">Days before October 2023 in the simulator use our first version: a simpler Model 1, without the weather forecast and the expected renewable surplus.</p>
+    </div>
+  </section>
+
+  <section id="analysis" data-section="analysis" hidden="">
+    <h2 class="gm-big" id="c-top">ADMIE's forecast can be corrected with public data</h2>
+    <p class="gm-pm-lead">In January–October 2026, Model 1 missed by 352 MW per hour and ADMIE by 615. That is a 43% smaller miss, using only what is known at 12:00 the day before. A simple rule without machine learning gives about five sixths of that gain. From 1 November to 8 December 2026 it gave only about half, so Model 1 mattered more there.</p>
+
+    <div class="gm-prod" id="c-why">
+      <h2 class="gm-big">Why does ADMIE miss?</h2>
+      <p class="gm-pm-lead">More than half of its miss comes from surplus hours, when it expects renewables to produce more than the grid needs.</p>
+      <div class="gm-figs gm-figs-2">
+        <p><b class="gm-fig">24%</b>of the hours in January–October 2026 were surplus hours</p>
+        <p><b class="gm-fig">56%</b>of ADMIE's total miss came from them</p>
+      </div>
+      <h3 class="gm-h">The bigger the expected surplus, the bigger the miss</h3>
+      <p class="gm-sub">How much too low ADMIE's net load forecast was on average, in MW, January–October 2026</p>
+      <div class="gm-duel gm-duel-1" data-draw="whybars" data-source="why"></div>
+      <div class="gm-cols gm-cols-top">
+        <div>
+          <h3 class="gm-h">What we know</h3>
+          <p>When there is too much power, ADMIE can order wind and solar parks to switch off. Then less renewable power reaches the grid than its forecast says.</p>
+          <p>This probably explains a part of the miss. With a surplus of up to 500 MW, the forecast was 530 MW too low when there was an order and 344 when there was none. Above 1,500 MW, orders make no clear difference.</p>
+        </div>
+        <div>
+          <h3 class="gm-h">What we can't prove</h3>
+          <p>In the largest surpluses the forecast is just as low without an order. Some parks may switch off by themselves when prices fall to zero or below. That fits our data, but we never see how much each park cut, and we have no information on how ADMIE makes its forecast.</p>
+        </div>
+      </div>
+      <p class="gm-note">The orders are known from 18 July 2025 onwards.</p>
+    </div>
+
+    <div class="gm-prod" id="c-money">
+      <h2 class="gm-big">Does it save money?</h2>
+      <p class="gm-pm-lead">It did until July 2025. Since then we can't claim it.</p>
+      <p class="gm-text">A company buys electricity one day ahead, based on a forecast, and pays for the difference afterwards. We calculated what the misses cost a company that needs 1% of Greece's net load. On 18 July 2025 the rule that prices those differences changed.</p>
+      <div class="gm-duel gm-duel-3" data-draw="costbars" data-source="cost"></div>
+      <p class="gm-note">Cost of the misses in euros per hour. Lower is better. Fees are left out, so this compares forecasts and is not a business plan. We decided to split the periods at the rule change after our first look at the results.</p>
+    </div>
+
+    <div class="gm-prod" id="c-limits">
+      <h2 class="gm-big">What we can't claim</h2>
+          <ul class="gm-plain">
+            <li><b>That it works live.</b> This is a prototype that replays past days.</li>
+            <li><b>That ADMIE is simply wrong.</b> Its forecast and the measurements don't count exactly the same things, so part of its miss may be a difference in definition. We don't know how large that part is.</li>
+            <li><b>That the newest results are certain.</b> 1 November – 8 December 2026 is only 38 days.</li>
+            <li><b>That it works elsewhere.</b> We tested it only on ADMIE.</li>
+          </ul>
+      <p class="gm-note gm-src">Data: ADMIE, Open-Meteo, Ember. Code and all results: <a href="https://github.com/Sourgias/grid-monitor-28" target="_blank" rel="noopener">GitHub</a>.</p>
+    </div>
+  </section>
+
+    
+
+    
+</div>
+</div>
+
+<script>
+// ---------- shared helpers ----------
+window.gmNum = (v) => (v === null || v === undefined || v === '' ? NaN : +v);
+window.gmFmt = d3.format(',.0f');
+window.gmSel = '2026-06-06';   // a typical day: both misses are close to their January-October 2026 averages
+window.gmColors = () => ({fg: 'var(--color-fg)', a: 'var(--gm-1)', o: 'var(--gm-2)', b: 'var(--gm-3)'});
+
+// legend swatches (style only)
+document.querySelectorAll('[data-swatch]').forEach((s) => {
+  const k = s.getAttribute('data-swatch');
+  const c = k === 'fg' ? 'var(--color-fg)' : `var(--gm-${+k + 1})`;
+  s.style.background = c;
+  s.style.setProperty('--sw', c);
+});
+// chart colours as CSS variables (style only), so text accents use the same colours as the lines
+document.querySelectorAll('.gm').forEach((g) => {
+  g.style.setProperty('--gm-c-admie', 'var(--gm-1)');
+  g.style.setProperty('--gm-c-ours', 'var(--gm-2)');
+  g.style.setProperty('--gm-c-other', 'var(--gm-3)');
+});
+
+// generic line chart with tooltip, drawn into el
+window.gmLine = function (el, opt) {
+  const {xs, series, xlabel, xticks, tipHead, height = 230} = opt;
+  el.replaceChildren();
+  const W = Math.max(280, el.clientWidth || 600), H = height;
+  const m = {t: opt.unit ? 34 : 10, r: 12, b: 26, l: 48};
+  const band = opt.band, dots = opt.dots;
+  const allY = series.flatMap((s) => s.values).concat(band ? band.lo.concat(band.hi) : []).filter((v) => isFinite(v));
+  if (!allY.length) { el.textContent = 'No data for this period.'; return; }
+  const y = d3.scaleLinear().domain([Math.min(0, d3.min(allY)), d3.max(allY)]).nice().range([H - m.b, m.t]);
+  const x = d3.scaleLinear().domain([0, xs.length - 1]).range([m.l, W - m.r]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+    .attr('role', 'img').attr('aria-label', opt.aria || 'line chart');
+  svg.append('g').attr('class', 'gm-grid').attr('transform', `translate(${m.l},0)`)
+    .call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat(d3.format('~s')))
+    .call((g) => g.select('.domain').remove());
+  const step = Math.max(1, Math.ceil(xs.length / Math.max(2, Math.floor((W - m.l) / 52))));
+  const tv = xticks || d3.range(0, xs.length, step);
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+    .call(d3.axisBottom(x).tickValues(tv).tickFormat((i) => xlabel(i)));
+  if (opt.unit) svg.append('text').attr('x', m.l - 9).attr('y', 14).attr('text-anchor', 'end').text(opt.unit);
+  if (band) {
+    const area = d3.area().defined((v, i) => isFinite(band.lo[i]) && isFinite(band.hi[i]))
+      .x((v, i) => x(i)).y0((v, i) => y(band.lo[i])).y1((v, i) => y(band.hi[i]));
+    svg.append('path').datum(band.lo).attr('d', area).style('fill', band.color).style('opacity', band.opacity || 0.18);
+  }
+  series.forEach((s) => {
+    const line = d3.line().defined((v) => isFinite(v)).x((v, i) => x(i)).y((v) => y(v));
+    const p = svg.append('path').datum(s.values).attr('fill', 'none').attr('d', line)
+      .style('stroke', s.color).style('stroke-width', s.width || 2);
+    if (s.dash) p.style('stroke-dasharray', '4 3');
+  });
+  if (dots) {
+    dots.values.forEach((v, i) => {
+      if (dots.mask[i] && isFinite(v)) {
+        svg.append('circle').attr('cx', x(i)).attr('cy', y(v)).attr('r', 5)
+          .style('fill', 'var(--color-bad)').style('stroke', 'var(--color-bg)').style('stroke-width', 1.5);
+      }
+    });
+  }
+  const vline = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').style('opacity', 0);
+  const tip = document.createElement('div');
+  tip.className = 'gm-tip'; tip.hidden = true; el.appendChild(tip);
+  const show = (ev) => {
+    const [px] = d3.pointer(ev, svg.node());
+    const i = Math.max(0, Math.min(xs.length - 1, Math.round(x.invert(px))));
+    vline.attr('x1', x(i)).attr('x2', x(i)).style('opacity', 1);
+    tip.replaceChildren();
+    const h = document.createElement('div'); h.className = 'gm-tip-h'; h.textContent = tipHead(i); tip.appendChild(h);
+    series.forEach((s) => {
+      const r = document.createElement('div');
+      const sw = document.createElement('i'); sw.className = 'gm-sw'; sw.style.background = s.color;
+      r.appendChild(sw);
+      r.appendChild(document.createTextNode(`${s.name}: ${isFinite(s.values[i]) ? (opt.tipFmt ? opt.tipFmt(s.values[i]) : gmFmt(s.values[i]) + ' MW') : '—'}`));
+      tip.appendChild(r);
+    });
+    if (band && band.tip !== false && isFinite(band.lo[i])) {
+      const r = document.createElement('div');
+      r.textContent = `Likely range: ${gmFmt(band.lo[i])}–${gmFmt(band.hi[i])} MW`;
+      tip.appendChild(r);
+    }
+    tip.hidden = false;
+    const tw = tip.offsetWidth;
+    let left = x(i) + 10; if (left + tw > W) left = x(i) - tw - 10;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = m.t + 'px';
+  };
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b)
+    .style('fill', 'transparent').style('touch-action', 'pan-y')
+    .on('pointermove', show).on('pointerdown', show)
+    .on('pointerleave', () => { tip.hidden = true; vline.style('opacity', 0); });
+  return {svg, x, y};
+};
+
+// ---------- calcs ----------
+
+dash.calc('recent', {
+  inputs: ['hourly'], title: 'Average miss per month',
+  description: 'Mean absolute error (MW per hour) of ADMIE and Model 1 per month from April 2024, over the hours with a measurement and both forecasts. December 2026 runs to the 8th.',
+  fn: (hourly) => {
+    const n = (v) => (v === null || v === '' ? NaN : +v);
+    const q = hourly.filter((r) => r.date >= '2024-04-01' && [r.net_actual, r.net_admie, r.net_ours].every((v) => isFinite(n(v))));
+    const mae = (g, c) => Math.round(d3.mean(g, (r) => Math.abs(n(r[c]) - n(r.net_actual))));
+    return Array.from(d3.group(q, (r) => r.date.slice(0, 7)), ([month, g]) => ({month, admie: mae(g, 'net_admie'), m1: mae(g, 'net_ours')}))
+      .sort((a, b) => (a.month < b.month ? -1 : 1));
+  },
+});
+dash.calc('heat', {
+  inputs: ['hourly'], title: 'When ADMIE misses',
+  description: "ADMIE's mean absolute error (MW) per month and hour of the day, from April 2024 to 8 December 2026.",
+  fn: (hourly) => {
+    const n = (v) => (v === null || v === '' ? NaN : +v);
+    const q = hourly.filter((r) => r.date >= '2024-04-01' && isFinite(n(r.net_actual)) && isFinite(n(r.net_admie)));
+    return d3.flatRollup(q, (g) => Math.round(d3.mean(g, (r) => Math.abs(n(r.net_admie) - n(r.net_actual)))), (r) => r.date.slice(0, 7), (r) => +r.hour)
+      .map(([month, hour, miss]) => ({month, hour, miss}));
+  },
+});
+dash.calc('why', {
+  inputs: ['hourly'], title: "ADMIE's miss by expected surplus",
+  description: 'Average difference (MW) between measured net load and the forecast of ADMIE, January-October 2026, by the size of the surplus that ADMIE expected (its net load forecast below zero). Positive = the forecast was too low.',
+  fn: (hourly) => {
+    const n = (v) => (v === null || v === '' ? NaN : +v);
+    const q = hourly.filter((r) => r.date >= '2026-01-01' && r.date <= '2026-10-31' && [r.net_actual, r.net_admie, r.net_ours].every((v) => isFinite(n(v))));
+    return [['No surplus', 0, Infinity], ['Up to 500 MW', -500, 0], ['500–1,500 MW', -1500, -500], ['1,500–3,000 MW', -3000, -1500], ['Above 3,000 MW', -Infinity, -3000]].map(([surplus, lo, hi]) => {
+      const g = q.filter((r) => n(r.net_admie) >= lo && n(r.net_admie) < hi);
+      return {surplus, hours: g.length, too_low: Math.round(d3.mean(g, (r) => n(r.net_actual) - n(r.net_admie)))};
+    });
+  },
+});
+dash.calc('perf', {
+  inputs: ['hourly'], title: "ADMIE's performance in short",
+  description: 'Mean absolute error (MW per hour) of ADMIE and Model 1 in April-October of each year, and the share of hours (%) in which ADMIE forecast too low.',
+  fn: (hourly) => {
+    const n = (v) => (v === null || v === '' ? NaN : +v);
+    const q = hourly.filter((r) => [r.net_actual, r.net_admie, r.net_ours].every((v) => isFinite(n(v))));
+    const row = (id, from, to) => {
+      const g = q.filter((r) => r.date >= from && r.date <= to);
+      const mae = (c) => Math.round(d3.mean(g, (r) => Math.abs(n(r[c]) - n(r.net_actual))));
+      return {id, admie: mae('net_admie'), m1: mae('net_ours'), low: Math.round(100 * d3.mean(g, (r) => +(n(r.net_admie) < n(r.net_actual))))};
+    };
+    return [row('2024', '2024-04-01', '2024-10-31'), row('2025', '2025-04-01', '2025-10-31'), row('2026', '2026-04-01', '2026-10-31'), row('2026all', '2026-01-01', '2026-12-31')];
+  },
+});
+
+// ---------- tabs and day controls (listen + hidden/class/value only) ----------
+window.gmRevealed = false;
+// the forecast shown against ADMIE; before April 2024 there is only our first version
+window.gmPick = 'm1';
+const GM_PICKS = {
+  m1: {name: 'Model 1', net: 'net_ours', mae: 'mae_ours', color: 'var(--gm-2)', lo: 'band_lo', hi: 'band_hi', ours: true},
+  m2: {name: 'Model 2', net: 'net_m2', mae: 'mae_m2', color: 'var(--gm-3)', lo: 'lo_m2', hi: 'hi_m2', ours: true},
+  sim: {name: 'Similar days', net: 'net_sim', mae: 'mae_sim', color: 'var(--gm-4)'},
+  week: {name: 'Same hour last week', net: 'net_week', mae: 'mae_week', color: 'var(--gm-5)'},
+};
+window.gmPicked = () => (window.gmSel < '2024-04-01' ? {...GM_PICKS.m1, name: 'Our first version'} : GM_PICKS[window.gmPick]);
+const gmBandKey = () => document.querySelectorAll('#band-sw').forEach((e) => { e.style.background = gmPicked().color; e.parentElement.style.visibility = gmPicked().lo ? '' : 'hidden'; });   // the range has the colour of its line
+document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => {
+  window.gmPick = b.getAttribute('data-pick');
+  document.querySelectorAll('[data-pick]').forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+  gmBandKey(); dash.draw('picknote'); dash.draw('daynet'); dash.draw('outcome');
+}));
+window.gmShowTab = (name) => {
+  document.querySelectorAll('[data-section]').forEach((s) => { s.hidden = s.getAttribute('data-section') !== name; });
+  document.querySelectorAll('[data-tab]').forEach((b) => {
+    const on = b.getAttribute('data-tab') === name;
+    b.classList.toggle('gm-on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  // the cover is the same on every tab; when it is scrolled away, a new tab opens at its top
+  const cover = document.querySelector('#hero'), sec = document.querySelector('[data-section="' + name + '"]');
+  if (window.gmLive && cover && sec && cover.getBoundingClientRect().bottom < 0) sec.scrollIntoView({block: 'start'});
+  dash.setLink(name);
+};
+document.querySelectorAll('[data-tab]').forEach((b) => b.addEventListener('click', () => gmShowTab(b.getAttribute('data-tab'))));
+window.gmNotes = () => {
+  gmBandKey();
+  const era = window.gmSel < '2024-04-01' ? 'old' : 'new';
+  document.querySelectorAll('[data-era]').forEach((e) => { e.hidden = e.getAttribute('data-era') !== era; });
+  const d = dash.data('daily');
+  const row = d.status === 'ok' ? d.data.find((r) => r.date === window.gmSel) : null;
+  document.querySelectorAll('#bad-note').forEach((e) => { e.hidden = !(row && String(row.bad_day) === '1'); });
+  document.querySelectorAll('#unusual-note').forEach((e) => { e.hidden = !(row && String(row.unusual) === '1'); });
+  document.querySelectorAll('#gap-note').forEach((e) => { e.hidden = !(row && +row.hours_missing > 0); });
+  document.querySelectorAll('#dst-note').forEach((e) => { e.hidden = !(row && String(row.dst_day) === '1'); });
+  document.querySelectorAll('[data-risk-text]').forEach((e) => { e.hidden = !(row && row.risk === e.getAttribute('data-risk-text')); });
+};
+window.gmApplyReveal = () => {
+  const on = window.gmRevealed;
+  document.querySelectorAll('#reveal-block, [data-revealed]').forEach((e) => { e.hidden = !on; });
+  document.querySelectorAll('#gm-reveal').forEach((b) => { b.hidden = on; });
+  document.querySelectorAll('#gm-hide').forEach((b) => { b.hidden = !on; });
+  dash.draw('daynet');
+  dash.draw('outcome');
+  dash.draw('after');
+
+};
+window.gmSetDay = (d) => {
+  if (d < '2022-07-01' || d > '2026-12-08') return;
+  // some days have no data: go on to the next one that has, in the direction of travel, and say so
+  window.gmJump = null;
+  const all = dash.data('daily');
+  const days = all.status === 'ok' ? all.data.filter((r) => gmNum(r.hours) >= 12).map((r) => r.date).sort() : [];   // two days have a single hour
+  if (days.length && !days.includes(d)) {
+    const back = d < window.gmSel;
+    const lo = days.filter((x) => x < d).pop(), hi = days.find((x) => x > d);
+    window.gmJump = {lo, hi, back};
+    d = back ? lo : hi;
+  }
+  window.gmSel = d;
+  window.gmRevealed = false;
+  document.querySelectorAll('#gm-date').forEach((i) => { i.value = d; });
+  gmApplyReveal();
+  dash.draw('selday');
+  dash.draw('info');
+  dash.draw('jump');
+  dash.draw('picknote');
+  gmNotes();
+};
+document.querySelectorAll('#gm-reveal').forEach((b) => b.addEventListener('click', () => { window.gmRevealed = true; window.gmAnimReveal = true; gmApplyReveal(); }));
+document.querySelectorAll('#gm-hide').forEach((b) => b.addEventListener('click', () => { window.gmRevealed = false; gmApplyReveal(); }));
+const gmShift = (k) => {
+  const t = new Date(window.gmSel + 'T12:00:00Z'); t.setUTCDate(t.getUTCDate() + k);
+  gmSetDay(t.toISOString().slice(0, 10));
+};
+document.querySelectorAll('#gm-date').forEach((i) => i.addEventListener('change', () => i.value && gmSetDay(i.value)));
+document.querySelectorAll('#gm-prev').forEach((b) => b.addEventListener('click', () => gmShift(-1)));
+document.querySelectorAll('#gm-next').forEach((b) => b.addEventListener('click', () => gmShift(1)));
+// opens on the simulator; a link ending in #intro, #monitor, #models, #analysis, #datasets or #method opens that tab
+{
+  const want = location.hash.slice(1).replace(/^accuracy$/, 'monitor').replace(/^guide$/, 'day');
+  gmShowTab(['day', 'monitor', 'models', 'analysis'].includes(want) ? want : 'day');
+}
+document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => {
+  gmShowTab(b.getAttribute('data-go'));
+  const t = document.querySelector('.gm-tabs');
+  if (t) t.scrollIntoView({block: 'start'});
+}));
+document.querySelectorAll('[data-day]').forEach((b) => b.addEventListener('click', () => gmSetDay(b.getAttribute('data-day'))));
+// an earlier version of the night button could hide the frame around this page: show it again
+document.querySelectorAll('[data-mode][hidden]').forEach((e) => { e.hidden = false; });
+// night mode: a class on the page; the choice is kept in this browser only
+const gmNight = (on, first) => {
+  document.querySelectorAll('#gm-page').forEach((e) => e.classList.toggle('gm-night', on));
+  document.querySelectorAll('#gm-night').forEach((e) => e.setAttribute('aria-pressed', on ? 'true' : 'false'));
+  document.querySelectorAll('[data-gm-label]').forEach((e) => { e.hidden = (e.getAttribute('data-gm-label') === 'night') !== on; });
+  if (!first) dash.draw('hero');   // on opening, the lines are drawn anyway
+};
+document.querySelectorAll('#gm-night').forEach((b) => b.addEventListener('click', () => {
+  const on = b.getAttribute('aria-pressed') !== 'true';
+  gmNight(on);
+  try { localStorage.setItem('gm-night', on ? '1' : '0'); } catch (e) { /* no storage: the choice lasts until the page closes */ }
+}));
+try { if (localStorage.getItem('gm-night') === '1') gmNight(true, true); } catch (e) { /* stays light */ }
+dash.onData(() => gmNotes());
+</script>
+
+<script>
+// ---------- drawings ----------
+
+
+const gmDayRows = () => {
+  const d = dash.data('hourly');
+  if (d.status !== 'ok') return null;
+  return d.data.filter((r) => r.date === window.gmSel).sort((a, b) => a.hour - b.hour);
+};
+const gmDfmt = d3.utcFormat('%A %-d %B %Y');
+dash.draw('selday', (el) => { el.textContent = gmDfmt(new Date(window.gmSel + 'T00:00:00Z')); });
+dash.draw('jump', (el) => {
+  const j = window.gmJump;
+  el.textContent = ''; el.style.display = j ? '' : 'none';
+  if (!j) return;
+  const f = d3.utcFormat('%-d %B %Y'), at = (x, k) => { const t = new Date(x + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() + k); return f(t); };
+  const a = at(j.lo, 1), b = at(j.hi, -1);
+  el.textContent = 'This page has too little data ' + (a === b ? 'for ' + a : 'from ' + a + ' to ' + b) + ', so it moved to the ' + (j.back ? 'last day before.' : 'next day after.');
+});
+dash.draw('picknote', (el) => {
+  const {row} = gmDay(), k = gmPicked(), none = !!row && !isFinite(gmNum(row[k.mae]));
+  el.style.display = none ? '' : 'none';
+  el.textContent = none ? k.name + ' has no forecast for this day, because it needs all 24 hours and at least one is missing.' : '';
+});
+dash.draw('prevday', (el) => {
+  const t = new Date(window.gmSel + 'T00:00:00Z'); t.setUTCDate(t.getUTCDate() - 1);
+  el.textContent = gmDfmt(t);
+});
+// facts about the chosen day, as plain text: before = known the day before, after = what it turned out to be
+const gmDay = () => {
+  const d = dash.data('daily');
+  const row = d.status === 'ok' ? d.data.find((x) => x.date === window.gmSel) : null;
+  const val = (c, text) => {
+    const e = document.createElement('span');
+    e.setAttribute('data-source', 'daily'); e.setAttribute('data-field', c); e.setAttribute('data-where', 'date=' + row.date);
+    e.textContent = text === undefined ? gmFmt(gmNum(row[c])) : text; return e;
+  };
+  return {row, val, has: (c) => row[c] != null && row[c] !== ''};
+};
+const gmCap = (t) => String(t).replace(/^./, (c) => c.toUpperCase());
+dash.draw('info', (el) => {
+  const {row, val, has} = gmDay();
+  el.replaceChildren();
+  if (!row) return;
+  const add = (label, ...parts) => {
+    const g = document.createElement('div'), t = document.createElement('dt'), v = document.createElement('dd');
+    t.textContent = label; v.append(...parts); g.append(t, v); el.append(g);
+  };
+  const wk = d3.utcFormat('%A')(new Date(row.date + 'T00:00:00Z'));
+  if (has('holiday')) add('Holiday', val('holiday', row.holiday));
+  else add('Type of day', /^S/.test(wk) ? 'Weekend' : 'Working day');
+  if (has('exp_wind_level')) add('Wind expected', val('exp_wind_level', gmCap(row.exp_wind_level)));
+  if (has('exp_res_noon')) add('Renewables at midday', val('exp_res_noon'), ' MW');
+  if (has('exp_peak_load')) add('Peak demand', val('exp_peak_load'), ' MW');
+  if (has('fc_temp_max')) add('Temperature', 'Up to ', val('fc_temp_max'), ' °C');
+});
+dash.draw('after', (el) => {
+  const {row, val, has} = gmDay();
+  el.replaceChildren();
+  if (!row || !window.gmRevealed) return;
+  const bits = [];
+  if (has('sky')) bits.push([val('sky', row.sky)]);
+  if (has('temp_max')) bits.push([val('temp_min'), ' to ', val('temp_max'), ' °C']);
+  if (has('wind_obs')) bits.push(['wind ', val('wind_obs'), ' km/h']);
+  if (gmNum(row.hours_le0) > 0) bits.push(['price at zero or below for ', val('hours_le0'), gmNum(row.hours_le0) === 1 ? ' hour' : ' hours']);
+  if (gmNum(row.order_hours) > 0) bits.push(['wind and solar parks ordered to switch off in ', val('order_hours'), gmNum(row.order_hours) === 1 ? ' hour' : ' hours']);
+  if (!bits.length) return;
+  el.append('The day turned out: ');
+  bits.forEach((b, i) => { if (i) el.append(', '); el.append(...b); });
+  el.append('.');
+});
+// one sentence after the reveal: who missed by how much, and who was closest
+dash.draw('outcome', (el) => {
+  const d = dash.data('daily');
+  el.replaceChildren();
+  const row = d.status === 'ok' ? d.data.find((r) => r.date === window.gmSel) : null;
+  if (!row || !window.gmRevealed || !isFinite(gmNum(row.mae_admie))) return;
+  const val = (c) => {
+    const b = document.createElement('b');
+    b.setAttribute('data-source', 'daily'); b.setAttribute('data-field', c); b.setAttribute('data-where', 'date=' + row.date);
+    b.textContent = gmFmt(gmNum(row[c])); return b;
+  };
+  const k = gmPicked(), a = gmNum(row.mae_admie), m = gmNum(row[k.mae]);
+  const p = document.createElement('p');
+  p.append('ADMIE missed by ', val('mae_admie'), ' MW per hour. ');
+  if (!isFinite(m)) { p.append(k.name + ' has no forecast for this day.'); el.append(p); return; }
+  p.append(k.name + ' missed by ', val(k.mae), '. ');
+  const w = document.createElement('span'); w.className = m < a ? 'gm-win' : 'gm-lose';
+  w.textContent = m < a ? k.name + ' came closer.' : m > a ? 'ADMIE came closer' + (k.ours ? ': our correction made it worse.' : '.') : 'A tie.';
+  p.append(w); el.append(p);
+});
+dash.draw('daynet', (el) => {
+  const rs = gmDayRows();
+  if (!rs) { el.textContent = dash.data('hourly').status === 'error' ? 'Could not load the hourly data.' : '—'; return; }
+  const c = gmColors();
+  const shown = window.gmRevealed;
+  const k = gmPicked();
+  const series = [
+    {name: k.name, color: k.color, values: rs.map((r) => gmNum(r[k.net])), width: 2.5},
+    {name: 'ADMIE', color: c.a, values: rs.map((r) => gmNum(r.net_admie)), dash: true},
+  ];
+  if (shown) series.push({name: 'What happened', color: c.fg, values: rs.map((r) => gmNum(r.net_actual)), width: 2.5});
+  const g = gmLine(el, {
+    xs: rs.map((r) => +r.hour),
+    aria: shown ? 'Net load for the chosen day, by hour: ADMIE, ' + k.name + ' and what happened'
+                : 'Net load forecasts for the chosen day, by hour: ADMIE and ' + k.name,
+    height: el.clientWidth > 700 ? 380 : 300,
+    unit: 'MW',
+    band: k.lo ? {lo: rs.map((r) => gmNum(r[k.lo])), hi: rs.map((r) => gmNum(r[k.hi])), color: k.color} : null,   // the two simple forecasts have none
+    series,
+    xlabel: (i) => String(rs[i] ? rs[i].hour : '').padStart(2, '0') + ':00',
+    tipHead: (i) => `${d3.utcFormat('%-d %B %Y')(new Date(window.gmSel + 'T00:00:00Z'))}, ${String(rs[i].hour).padStart(2, '0')}:00`,
+  });
+  // just revealed: the actual line is drawn hour by hour, and each red dot appears when the line reaches it
+  if (g && shown && window.gmAnimReveal) {
+    window.gmAnimReveal = false;
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const lines = g.svg.selectAll('path[fill="none"]').nodes();
+    const act = lines[lines.length - 1];
+    if (act && !reduce && typeof d3.select(act).transition === 'function') {
+      const T = 1800, len = act.getTotalLength();
+      d3.select(act).style('stroke-dasharray', `${len} ${len}`).style('stroke-dashoffset', len)
+        .transition().duration(T).ease(d3.easeLinear).style('stroke-dashoffset', 0)
+        .on('end', function () { d3.select(this).style('stroke-dasharray', null).style('stroke-dashoffset', null); });
+      const [x0, x1] = g.x.range();
+      g.svg.selectAll('circle').each(function () {
+        const cx = +this.getAttribute('cx');
+        d3.select(this).attr('r', 0).transition().delay(T * (cx - x0) / (x1 - x0)).duration(260)
+          .ease(d3.easeBackOut).attr('r', 5);
+      });
+    }
+  }
+});
+
+const gmMfmt = d3.utcFormat('%b %y');
+
+// ---------- monitor ----------
+// how a correction is made: one typical day, one more line per step
+window.gmStep = 1;
+const gmSteps = () => document.querySelectorAll('[data-from]').forEach((e) => { e.style.visibility = +e.getAttribute('data-from') <= window.gmStep && window.gmStep <= +(e.getAttribute('data-to') || 4) ? '' : 'hidden'; });
+let gmPlay = null;
+const gmGoStep = (k) => {
+  window.gmStep = k;
+  document.querySelectorAll('[data-step]').forEach((o) => o.setAttribute('aria-pressed', +o.getAttribute('data-step') === k ? 'true' : 'false'));
+  dash.draw('steps');
+};
+document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => { clearInterval(gmPlay); gmPlay = 0; gmGoStep(+b.getAttribute('data-step')); }));
+if ('IntersectionObserver' in window && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+  // the first time the graph is in view, the steps run once from 1 to 4; a click stops them
+  const seen = new IntersectionObserver((es) => {
+    if (!es.some((e) => e.isIntersecting)) return;
+    seen.disconnect();
+    if (gmPlay !== null) return;
+    gmPlay = setInterval(() => { if (window.gmStep < 4) gmGoStep(window.gmStep + 1); if (window.gmStep >= 4) clearInterval(gmPlay); }, 4000);
+  }, {threshold: 0.6});
+  document.querySelectorAll('#chart-steps').forEach((e) => seen.observe(e));
+}
+dash.draw('steps', (el) => {
+  const d = dash.data('hourly');
+  if (d.status !== 'ok') { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  gmSteps();
+  const rs = d.data.filter((r) => r.date === '2026-06-06').sort((a, b) => a.hour - b.hour), c = gmColors(), k = window.gmStep;
+  const v = (f) => rs.map((r) => gmNum(r[f])), a = v('net_admie'), m = v('net_ours'), t = v('net_actual');
+  const series = [{name: 'ADMIE', color: c.a, values: a, dash: true, width: 2.5}];
+  if (k >= 3) series.push({name: 'Model 1', color: c.o, values: m, width: 2.5});
+  if (k >= 4) series.push({name: 'What happened', color: c.fg, values: t, width: 2.5});
+  const g = gmLine(el, {
+    xs: rs.map((r) => +r.hour), height: el.clientWidth > 560 ? 430 : 300, unit: 'MW', series,
+    aria: 'Net load on 6 June 2026 by hour, step ' + k + ' of 4: ' + series.map((s) => s.name).join(', '),
+    band: {lo: a, hi: m, color: c.o, opacity: k === 2 ? 0.3 : k === 3 ? 0.14 : 0.0001, tip: false},
+    xlabel: (i) => String(rs[i] ? rs[i].hour : '').padStart(2, '0') + ':00', tipHead: (i) => '6 June 2026, ' + String(rs[i].hour).padStart(2, '0') + ':00',
+  });
+  if (g && k === 2) {
+    g.svg.append('line').attr('x1', g.x(13)).attr('x2', g.x(13)).attr('y1', g.y(a[13])).attr('y2', g.y(m[13])).style('stroke', c.o).style('stroke-width', 2).style('pointer-events', 'none');
+    g.svg.append('text').attr('x', g.x(13)).attr('y', g.y(m[13]) - 12).attr('text-anchor', 'middle').style('pointer-events', 'none').text('+' + gmFmt(m[13] - a[13]) + ' MW');
+  }
+});
+// a few named bars under a title
+const gmBars = (el, title, rows, max, fmt, note) => {
+  const g = document.createElement('div');
+  if (title) { const h = document.createElement('p'); h.textContent = title; g.append(h); }
+  rows.forEach(([name, value, color]) => {
+    const row = document.createElement('div'), n = document.createElement('span'), t = document.createElement('div'), b = document.createElement('i'), v = document.createElement('b');
+    n.textContent = name; b.style.background = color; b.style.width = 'calc((100% - 5.5em) * ' + (value / max).toFixed(4) + ')'; v.textContent = fmt(value);
+    t.append(b, v); row.append(n, t); g.append(row);
+  });
+  if (note) { const p = document.createElement('p'); p.className = 'gm-bar-note'; p.textContent = note; g.append(p); }
+  el.append(g);
+};
+dash.draw('whybars', (el) => {
+  const d = dash.data('why');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  el.replaceChildren();
+  gmBars(el, '', d.data.map((r) => [r.surplus, r.too_low, gmColors().a]), d3.max(d.data, (r) => r.too_low), (v) => gmFmt(v) + ' MW');
+});
+dash.draw('costbars', (el) => {
+  const d = dash.data('cost');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  const c = gmColors(), max = d3.max(d.data, (r) => Math.max(gmNum(r.admie), gmNum(r.m1)));
+  const say = ['A clear saving', 'No real difference', 'Lower, but it could be luck'];
+  el.replaceChildren();
+  d.data.forEach((r, i) => gmBars(el, r.period, [['ADMIE', gmNum(r.admie), c.a], ['Model 1', gmNum(r.m1), c.o]], max, (v) => '€' + gmFmt(v), say[i]));
+});
+// average demand and renewables by hour, one small graph per season, the same scale for every year
+window.gmYear = 2026;
+document.querySelectorAll('[data-year]').forEach((b) => b.addEventListener('click', () => {
+  window.gmYear = +b.getAttribute('data-year');
+  document.querySelectorAll('[data-year]').forEach((o) => o.setAttribute('aria-pressed', o === b ? 'true' : 'false'));
+  dash.draw('seasons');
+}));
+dash.draw('seasons', (el) => {
+  const d = dash.data('patterns');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  const top = d3.max(d.data, (r) => Math.max(gmNum(r.demand), gmNum(r.renewables))), c = gmColors();
+  el.replaceChildren();
+  ['Winter', 'Spring', 'Summer', 'Autumn'].forEach((s) => {
+    const rs = d.data.filter((r) => +r.year === window.gmYear && r.season === s).sort((a, b) => a.hour - b.hour);
+    const box = document.createElement('div'), h = document.createElement('p'), g = document.createElement('div');
+    h.textContent = s; g.className = 'gm-chart'; box.append(h, g); el.append(box);
+    if (!rs.length) { g.textContent = '—'; return; }
+    gmLine(g, {
+      xs: rs.map((r) => +r.hour), height: 230, unit: 'MW', aria: s + ' ' + window.gmYear + ': average demand and renewables by hour of the day',
+      band: {lo: rs.map(() => 0), hi: rs.map(() => top), color: c.b, opacity: 0.0001, tip: false},   // invisible: keeps one scale
+      series: [{name: 'Demand', color: c.fg, values: rs.map((r) => gmNum(r.demand)), width: 2.5}, {name: 'Renewables', color: c.b, values: rs.map((r) => gmNum(r.renewables)), width: 2.5}],
+      xticks: [0, 6, 12, 18], xlabel: (i) => String(rs[i].hour).padStart(2, '0') + ':00', tipHead: (i) => s + ' ' + window.gmYear + ', ' + String(rs[i].hour).padStart(2, '0') + ':00',
+    });
+  });
+});
+// average miss of a few forecasts, ordinary and surplus hours
+dash.draw('duel', (el) => {
+  const d = dash.data('split');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  const c = gmColors(), ids = el.getAttribute('data-ids').split(','), rows = ids.map((i) => d.data.find((r) => r.id === i));
+  const names = {admie: ['ADMIE', c.a], rule: ['Simple rule', 'var(--gm-5)'], m1: ['Model 1', GM_PICKS.m1.color], m2: ['Model 2', GM_PICKS.m2.color]}, max = d3.max(rows, (r) => gmNum(r.surplus));
+  el.replaceChildren();
+  [['ordinary', 'Ordinary hours'], ['surplus', 'Surplus hours']].forEach(([k, title]) => gmBars(el, title, rows.map((r) => [names[r.id][0], gmNum(r[k]), names[r.id][1]]), max, (v) => gmFmt(v) + ' MW'));
+});
+dash.draw('recent', (el) => {
+  const d = dash.data('recent');
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  const rs = d.data, c = gmColors();
+  const day = (i) => new Date(rs[i].month + '-01T00:00:00Z');
+  const last = (i) => rs[i].month === '2026-12';
+  gmLine(el, {
+    xs: rs.map((r, i) => i), height: el.clientWidth > 700 ? 340 : 280, unit: 'MW',
+    aria: 'Average miss per month since April 2024: ADMIE rises from ' + rs[0].admie + ' MW to a peak of ' + d3.max(rs, (r) => r.admie) + ' MW, Model 1 stays between ' + d3.min(rs, (r) => r.m1) + ' and ' + d3.max(rs, (r) => r.m1) + ' MW',
+    series: [
+      {name: 'ADMIE', color: c.a, values: rs.map((r) => r.admie), dash: true, width: 2.5},
+      {name: 'Model 1', color: c.o, values: rs.map((r) => r.m1), width: 2.5},
+    ],
+    xlabel: (i) => gmMfmt(day(i)), tipHead: (i) => (last(i) ? '1–8 December 2026' : d3.utcFormat('%B %Y')(day(i))),
+  });
+  el.querySelectorAll('svg text').forEach((t) => {
+    const over = t.getBoundingClientRect().right - el.getBoundingClientRect().right;
+    if (over > 0) t.setAttribute('dx', -Math.ceil(over) - 1);
+  });
+});
+dash.draw('heat', (el) => {
+  const d = dash.data('heat');
+  el.replaceChildren();
+  if (d.status !== 'ok' || !d.data) { el.textContent = d.status === 'error' ? 'Could not load.' : '—'; return; }
+  const months = Array.from(new Set(d.data.map((r) => r.month))).sort();
+  const W = Math.max(280, el.clientWidth || 600), m = {t: 6, r: 12, b: 28, l: 56}, h = W > 700 ? 15 : 12, H = m.t + 24 * h + m.b;
+  const cw = (W - m.l - m.r) / months.length, max = d3.max(d.data, (r) => r.miss), top = Math.ceil(max / 500) * 500;
+  const shade = (v) => 0.05 + 0.95 * Math.pow(v / top, 0.75);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', 'Colour map of the average miss of ADMIE by month and hour of the day. The biggest misses are around midday, from spring to autumn, and they grow from 2024 to 2026.');
+  svg.append('g').selectAll('rect').data(d.data).join('rect')
+    .attr('x', (r) => m.l + months.indexOf(r.month) * cw + 0.75).attr('y', (r) => m.t + r.hour * h + 0.75)
+    .attr('width', Math.max(1, cw - 1.5)).attr('height', h - 1.5).attr('rx', 2).style('fill', 'var(--gm-1)').style('fill-opacity', (r) => shade(r.miss));
+  [0, 6, 12, 18].forEach((t) => svg.append('text').attr('x', m.l - 9).attr('y', m.t + t * h + h / 2 + 5).attr('text-anchor', 'end').text(String(t).padStart(2, '0') + ':00'));
+  const each = W > 700 ? 3 : 6;
+  months.forEach((k, i) => { if (i % each === 0) svg.append('text').attr('x', m.l + i * cw).attr('y', H - 7).text(gmMfmt(new Date(k + '-01T00:00:00Z'))); });
+  const tip = document.createElement('div'); tip.className = 'gm-tip'; tip.hidden = true; el.appendChild(tip);
+  const at = d3.index(d.data, (r) => r.month, (r) => r.hour);
+  const show = (ev) => {
+    const [px, py] = d3.pointer(ev, svg.node());
+    const i = Math.floor((px - m.l) / cw), hr = Math.floor((py - m.t) / h);
+    const g = at.get(months[i]), r = g && g.get(hr);
+    if (!r) { tip.hidden = true; return; }
+    tip.replaceChildren();
+    const a = document.createElement('div'); a.className = 'gm-tip-h';
+    a.textContent = (r.month === '2026-12' ? '1–8 December 2026' : d3.utcFormat('%B %Y')(new Date(r.month + '-01T00:00:00Z'))) + ', ' + String(hr).padStart(2, '0') + ':00';
+    const b = document.createElement('div'); b.textContent = 'ADMIE missed by ' + gmFmt(r.miss) + ' MW';
+    tip.append(a, b); tip.hidden = false;
+    const tw = tip.offsetWidth; let left = px + 14; if (left + tw > W) left = px - tw - 14;
+    tip.style.left = Math.max(0, left) + 'px'; tip.style.top = Math.max(0, py - 24) + 'px';
+  };
+  svg.on('pointermove', show).on('pointerdown', show).on('pointerleave', () => { tip.hidden = true; });
+  const key = document.createElement('div'); key.className = 'gm-heatkey'; key.setAttribute('aria-hidden', 'true');
+  key.append('0');
+  d3.range(0, 1.01, 0.2).forEach((t) => { const x = document.createElement('i'); x.style.opacity = shade(t * top); key.append(x); });
+  key.append(gmFmt(top) + ' MW'); el.append(key);
+});
+dash.draw('worstdays', (tb) => {
+  const d = dash.data('daily');
+  tb.replaceChildren();
+  if (d.status !== 'ok') return;
+  d.data.filter((r) => r.date >= '2024-04-01' && isFinite(gmNum(r.mae_admie))).sort((a, b) => gmNum(b.mae_admie) - gmNum(a.mae_admie)).slice(0, 5).forEach((r) => {
+    const tr = document.createElement('tr'); tr.setAttribute('data-key', r.date);
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'gm-link'; go.textContent = d3.utcFormat('%A %-d %B %Y')(new Date(r.date + 'T00:00:00Z'));
+    const a = document.createElement('td'), b = document.createElement('td'), c = document.createElement('td');
+    a.append(go); b.textContent = gmFmt(gmNum(r.mae_admie)); c.textContent = gmFmt(gmNum(r.mae_ours)); b.className = c.className = 'gm-num';
+    tr.append(a, b, c);
+    tr.addEventListener('click', () => {
+      gmShowTab('day'); gmSetDay(r.date);
+      const t = document.querySelector('.gm-head'); if (t) t.scrollIntoView({block: 'start'});
+    });
+    tb.append(tr);
+  });
+});
+
+// ---------- guide: fixed example day ----------
+const GM_EX = '2023-06-08';
+
+// ---------- analysis: generic tables, formatted by each header's data-fmt ----------
+const gmFmtCell = (v, f) => {
+  if (f === 'abs') return isFinite(gmNum(v)) ? gmFmt(Math.abs(gmNum(v))) : '—';
+  const x = gmNum(v);
+  if (!f || f === 'text') return v == null || v === '' ? '—' : String(v);
+  if (!isFinite(x)) return '—';
+  const sg = (s) => (x > 0 ? '+' : x < 0 ? '−' : '') + s;
+  switch (f) {
+    case 'int': return gmFmt(x);
+    case '1': return d3.format(',.1f')(x);
+    case '2': return d3.format('.2f')(x);
+    case 'pct0': return d3.format('.0f')(x) + '%';
+    case 'pct1': return d3.format('.1f')(x) + '%';
+    case 's0': return sg(d3.format(',.0f')(Math.abs(x)));
+    case 's1': return sg(d3.format(',.1f')(Math.abs(x)));
+    default: return String(v);
+  }
+};
+dash.draw('atbl', (tb) => {
+  const table = tb.closest('table');
+  tb.replaceChildren();
+  if (!table) return;
+  const ds = table.getAttribute('data-source'), key = table.getAttribute('data-row-key');
+  const d = dash.data(ds);
+  if (d.status !== 'ok' || !Array.isArray(d.data)) {
+    if (d.status === 'error') { const tr = document.createElement('tr'); const td = document.createElement('td'); td.textContent = 'Could not load.'; tr.appendChild(td); tb.appendChild(tr); }
+    return;
+  }
+  const cols = Array.from(table.querySelectorAll('thead th')).map((th) => [th.getAttribute('data-field'), th.getAttribute('data-fmt'), th.classList.contains('gm-num')]);
+  d.data.forEach((r) => {
+    const tr = document.createElement('tr');
+    if (key) tr.setAttribute('data-key', r[key]);
+    cols.forEach(([c, f, num]) => {
+      const td = document.createElement('td');
+      if (c === 'verdict' && r[c]) {
+        // colour the verdict by what it says: clearly better, clearly worse, or not certain
+        const v = String(r[c]);
+        const kind = /no clear|not clear|unclear|no difference|inconclusive|noise|uncertain/i.test(v) ? 'none'
+          : /better|lower|smaller|improv/i.test(v) ? 'ok' : /worse|higher|larger/i.test(v) ? 'bad' : 'none';
+        const s = document.createElement('span');
+        s.className = 'gm-verdict gm-verdict-' + kind;
+        s.textContent = v;
+        td.appendChild(s);
+      } else td.textContent = c === 'hours' ? String(r[c]).replace(/^No surplus$/, 'Ordinary hours').replace(/^Surplus$/, 'Surplus hours') : gmFmtCell(r[c], f);
+      if (num) td.className = 'gm-num';
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+});
+
+// ---------- datasets catalogue ----------
+
+// ---------- facts about the chosen day ----------
+const GM_ICON = {
+  calendar: 'M3 4h10v9H3z M3 7h10 M6 2.5v3 M10 2.5v3',
+  wind: 'M2 6h8a2 2 0 1 0-2-2 M2 9h11a2 2 0 1 1-2 2 M2 12h5',
+  sun: 'M11 8a3 3 0 1 1-6 0a3 3 0 1 1 6 0 M8 1v1.6 M8 13.4V15 M1 8h1.6 M13.4 8H15 M3 3l1.1 1.1 M11.9 11.9 13 13 M3 13l1.1-1.1 M11.9 4.1 13 3',
+  bolt: 'M9 1.5 4 9h4l-1 5.5L12 7H8z',
+  thermo: 'M6.5 2.5a1.5 1.5 0 0 1 3 0v6.6a3 3 0 1 1-3 0z M8 6v5',
+  cloud: 'M4.5 12.5h7a3 3 0 0 0 .3-6 4 4 0 0 0-7.6 1A2.5 2.5 0 0 0 4.5 12.5z',
+  euro: 'M12 4.2a4.2 4.2 0 1 0 0 7.6 M2.5 7h6.5 M2.5 9.2h6.5',
+};
+
+// ---------- hero: all days of net load; lines part around the pointer, the nearest day lights up ----------
+dash.draw('hero', (el) => {
+  const d = dash.data('hourly');
+  if (window.gmHeroStop) window.gmHeroStop();
+  el.replaceChildren();
+  if (d.status !== 'ok' || !Array.isArray(d.data)) return;
+  const days = [];
+  d3.group(d.data, (r) => r.date).forEach((rs, date) => {
+    const v = new Array(24).fill(NaN);
+    rs.forEach((r) => { const h = +r.hour, n = gmNum(r.net_actual); if (h >= 0 && h < 24 && isFinite(n)) v[h] = n; });
+    if (v.filter((n) => isFinite(n)).length >= 20) days.push({date, v});
+  });
+  if (!days.length) return;
+  days.sort((a, b) => (a.date < b.date ? -1 : 1));
+  const total = days.length;
+  // draw at most ~450 lines, spread evenly over all days: the cloud looks the same, the page stays light
+  const stepK = Math.ceil(days.length / 450);
+  if (stepK > 1) { const kept = days.filter((dd, i) => i % stepK === 0); days.length = 0; kept.forEach((dd) => days.push(dd)); }
+  const cv = document.createElement('canvas');
+  cv.setAttribute('aria-hidden', 'true');
+  el.appendChild(cv);
+  const W = Math.max(280, el.clientWidth || 600), H = Math.max(80, el.clientHeight || 170);
+  const dpr = window.devicePixelRatio || 1;
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  cv.style.width = W + 'px'; cv.style.height = H + 'px';
+  const ctx = cv.getContext('2d');
+  ctx.scale(dpr, dpr);
+  const all = days.flatMap((dd) => dd.v).filter((n) => isFinite(n)).sort(d3.ascending);
+  const y = d3.scaleLinear().domain([d3.quantileSorted(all, 0.005), d3.quantileSorted(all, 0.995)]).range([H - (H > 150 ? 14 : 8), H > 150 ? 24 : 8]);
+  const x = d3.scaleLinear().domain([0, 23]).range([2, W - 2]);
+  const tint = d3.interpolateRgb('#3f7bd9', '#e3933b');            // winter blue -> summer amber
+  days.forEach((dd) => {
+    const t0 = new Date(dd.date + 'T00:00:00Z');
+    const doy = d3.utcDay.count(d3.utcYear(t0), t0);
+    dd.color = tint((1 - Math.cos(2 * Math.PI * (doy - 15) / 365)) / 2);
+    dd.px = dd.v.map((n, i) => x(i));
+    dd.py = dd.v.map((n) => (isFinite(n) ? y(n) : NaN));
+    dd.off = new Float32Array(24);
+    dd.ph = (days.indexOf(dd) * 2.39996) % 6.2832;          // each line sways a little out of step
+  });
+  const fg = getComputedStyle(el).color || 'currentColor';
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let ptr = null, hi = null, raf = 0, stopped = false, touch = false;
+  // idle life: a slow sway of ~2 px, and now and then one random day glows and fades
+  let T = performance.now(), lastPaint = 0, glow = null, visible = true;
+  const wave = () => 0;                       // the constant idle sway was too heavy with 1,395 days
+  let base = null, offActive = false;         // the resting lines, drawn once and reused as a picture
+  const idleOn = () => !reduce && visible && !document.hidden;
+
+  const trace = (dd, useOff, c = ctx) => {
+    c.beginPath();
+    let pen = false;
+    for (let i = 0; i < 24; i++) {
+      const py = dd.py[i];
+      if (!isFinite(py)) { pen = false; continue; }
+      const Y = py + (useOff ? dd.off[i] + wave(dd, i) : 0);
+      if (pen) c.lineTo(dd.px[i], Y); else c.moveTo(dd.px[i], Y);
+      pen = true;
+    }
+    c.stroke();
+  };
+  const drawBase = () => {
+    base = document.createElement('canvas');
+    base.width = cv.width; base.height = cv.height;
+    const b = base.getContext('2d');
+    b.scale(dpr, dpr); b.lineWidth = 1; b.globalAlpha = 0.2;
+    days.forEach((dd) => { b.strokeStyle = dd.color; trace(dd, false, b); });
+  };
+  const paint = () => {
+    ctx.clearRect(0, 0, W, H);
+    if (!hi && !offActive) {                   // at rest: one picture instead of hundreds of lines
+      if (!base) drawBase();
+      ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(base, 0, 0); ctx.restore();
+    } else {
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = hi ? 0.13 : 0.2;
+      days.forEach((dd) => { if (dd !== hi) { ctx.strokeStyle = dd.color; trace(dd, true); } });
+    }
+    if (!hi && glow) {
+      const k = (T - glow.t0) / 2600;
+      if (k >= 0 && k <= 1) { ctx.globalAlpha = 0.65 * Math.sin(Math.PI * k); ctx.lineWidth = 1.8; ctx.strokeStyle = glow.dd.color; trace(glow.dd, true); }
+    }
+    if (hi) { ctx.globalAlpha = 1; ctx.lineWidth = 2.5; ctx.strokeStyle = fg; trace(hi, false); }
+    ctx.globalAlpha = 1;
+  };
+  const step = () => {
+    raf = 0;
+    const now = performance.now();
+    if (!ptr && now - lastPaint < 50) { if (!stopped) raf = requestAnimationFrame(step); return; }  // idle: ~20 fps is plenty
+    lastPaint = now; T = now;
+    if (idleOn() && (!glow || T - glow.t0 > 3800)) glow = {dd: days[Math.floor(Math.random() * days.length)], t0: T};
+    let moving = false, anyOff = false;
+    const R = 24, S2 = 2 * 46 * 46;
+    days.forEach((dd) => {
+      for (let i = 0; i < 24; i++) {
+        let tgt = 0;
+        if (ptr && dd !== hi && isFinite(dd.py[i])) {
+          const dx = dd.px[i] - ptr.x, dy = dd.py[i] - ptr.y;
+          tgt = (dy >= 0 ? 1 : -1) * R * Math.exp(-(dx * dx + dy * dy) / S2);
+        }
+        const diff = tgt - dd.off[i];
+        if (Math.abs(diff) > 0.05) { dd.off[i] += diff * 0.18; moving = true; } else dd.off[i] = tgt;
+        if (dd.off[i] !== 0) anyOff = true;
+      }
+    });
+    offActive = anyOff;
+    paint();
+    if ((moving || idleOn()) && !stopped) raf = requestAnimationFrame(step);
+  };
+  const kick = () => { if (reduce) { paint(); return; } if (!raf && !stopped) raf = requestAnimationFrame(step); };
+  const pick = (px, py) => {
+    const h = Math.max(0, Math.min(23, x.invert(px))), i0 = Math.min(22, Math.floor(h)), f = h - i0;
+    let best = null, bd = 26;
+    days.forEach((dd) => {
+      const a = dd.py[i0], b = dd.py[i0 + 1];
+      if (!isFinite(a) || !isFinite(b)) return;
+      const dist = Math.abs(a + f * (b - a) - py);
+      if (dist < bd) { bd = dist; best = dd; }
+    });
+    return best;
+  };
+  const open = (date) => {
+    gmShowTab('day'); gmSetDay(date);
+    const t = document.getElementById('tab-day');
+    if (t) t.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
+  };
+  const at = (e) => { const r = cv.getBoundingClientRect(); return {x: e.clientX - r.left, y: e.clientY - r.top}; };
+  const move = (e) => {
+    touch = e.pointerType !== 'mouse';
+    ptr = at(e);
+    const nh = pick(ptr.x, ptr.y);
+    if (nh !== hi) { hi = nh; cv.style.cursor = hi && !touch ? 'pointer' : 'default'; }
+    kick();
+  };
+  cv.addEventListener('pointermove', move);
+  cv.addEventListener('pointerdown', move);
+  cv.addEventListener('pointerleave', (e) => {
+    ptr = null;
+    if (e.pointerType === 'mouse') { hi = null; }
+    kick();
+  });
+  cv.addEventListener('click', () => { if (!touch && hi) open(hi.date); });
+  // pause when the lines are off screen or the tab is hidden
+  const io = 'IntersectionObserver' in window ? new IntersectionObserver((e) => { visible = e[0].isIntersecting; kick(); }) : null;
+  if (io) io.observe(el);
+  const onVis = () => kick();
+  document.addEventListener('visibilitychange', onVis);
+  window.gmHeroStop = () => {
+    stopped = true;
+    if (raf) cancelAnimationFrame(raf);
+    if (io) io.disconnect();
+    document.removeEventListener('visibilitychange', onVis);
+  };
+  paint();
+  kick();
+});
+
+// ---------- one marked value from any table: data-source, data-field, data-where="col=value", data-fmt ----------
+dash.draw('cell', (el) => {
+  const ds = el.getAttribute('data-source'), f = el.getAttribute('data-field');
+  const w = el.getAttribute('data-where') || '', i = w.indexOf('=');
+  const k = w.slice(0, i), v = w.slice(i + 1);
+  const d = dash.data(ds);
+  if (d.status !== 'ok' || !Array.isArray(d.data)) { el.textContent = '—'; return; }
+  const r = d.data.find((x) => String(x[k]) === v);
+  el.textContent = r ? gmFmtCell(r[f], el.getAttribute('data-fmt') || 'int') : '—';
+});
+
+// ---------- simple bar chart by year (an estimate drawn lighter, with its range) ----------
+
+// ---------- the story: one day split into wind & solar and net load ----------
+
+// ---------- hero: one bar per forecast, grows once on first load ----------
+
+window.gmLive = true;   // every drawing is declared from here on
+</script>
+
+<script>
+(() => {
+  dash.all();
+  let w = innerWidth, t;
+  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(t); t = setTimeout(() => dash.all(), 150); });
+})();
+</script>
+</body>
+</html>
