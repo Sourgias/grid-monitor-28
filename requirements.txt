@@ -6,4 +6,5 @@ openpyxl          # ADMIE .xlsx files
 xlrd              # ADMIE .xls files (SCADA)
 python-dateutil   # Orthodox Easter dates
 xgboost           # 53_tune_2024_26.py (optional comparison; skipped if missing)
+# optional: torch         (the LSTM scripts 58, 59, 67, 71 and 74: pip install torch)
 # optional: lazypredict   (33_admie_features.py screens many models if it is installed)
