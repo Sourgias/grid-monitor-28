@@ -574,11 +574,11 @@ section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
     <section id="monitor" data-section="monitor" hidden="">
     <h2 class="gm-big" id="perf-top">ADMIE's miss has grown every year</h2>
     <p class="gm-pm-lead" id="perf-lead">How far off its forecast has been, month by month, from April 2024 to 8 December 2026.</p>
-    <p class="gm-find" id="perf-find">In April–October 2024 ADMIE missed by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2024" data-fmt="int">—</b> MW per hour, in the same months of 2025 by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2025" data-fmt="int">—</b>, and in 2026 by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2026" data-fmt="int">—</b>. Model 1, our correction model, went from <b data-draw="cell" data-source="perf" data-field="m1" data-where="id=2024" data-fmt="int">—</b> to <b data-draw="cell" data-source="perf" data-field="m1" data-where="id=2026" data-fmt="int">—</b>.</p>
+    <p class="gm-find" id="perf-find">In April–October 2024 ADMIE missed by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2024" data-fmt="int">—</b> MW, in the same months of 2025 by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2025" data-fmt="int">—</b>, and in 2026 by <b data-draw="cell" data-source="perf" data-field="admie" data-where="id=2026" data-fmt="int">—</b>. Model 1, our correction model, went from <b data-draw="cell" data-source="perf" data-field="m1" data-where="id=2024" data-fmt="int">—</b> to <b data-draw="cell" data-source="perf" data-field="m1" data-where="id=2026" data-fmt="int">—</b>.</p>
     <p class="gm-find" id="perf-why">Most of this growth comes from surplus hours becoming more common. These are the hours when ADMIE expects renewables to produce more than the grid needs: 9% of the hours in 2024, 18% in 2025 and 28% in 2026.</p>
 
     <h2 class="gm-h gm-sim-h" id="perf-month">Average miss per month</h2>
-    <p class="gm-sub">MW per hour. Lower is better</p>
+    <p class="gm-sub">MW. Lower is better</p>
     <div class="gm-legend"><span><i class="gm-sw gm-sw-dash" data-swatch="0"></i>ADMIE</span><span><i class="gm-sw" data-swatch="1"></i>Model 1</span></div>
     <div class="gm-chart" id="chart-recent" data-draw="recent" data-source="recent"></div>
 
@@ -595,7 +595,7 @@ section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
     <p class="gm-after2" id="perf-low">Its forecast is usually too low: in 2026, in <b data-draw="cell" data-source="perf" data-field="low" data-where="id=2026all" data-fmt="pct0">—</b> of the hours.</p>
 
     <h2 class="gm-h gm-sim-h" id="perf-worst">Its five worst days</h2>
-    <p class="gm-sub">Average miss that day, MW per hour. Click a day to open it in the simulator</p>
+    <p class="gm-sub">Average miss that day, MW. Click a day to open it in the simulator</p>
     <div class="gm-tblwrap">
       <table class="gm-tbl gm-click" id="tbl-worst" data-source="daily" data-row-key="date">
         <thead><tr><th data-field="date">Day</th><th class="gm-num" data-field="mae_admie">ADMIE missed by</th><th class="gm-num" data-field="mae_ours">Model 1 missed by</th></tr></thead>
@@ -615,7 +615,7 @@ section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
         <button class="gm-step" type="button" data-step="1" aria-pressed="true"><b>1. ADMIE publishes its forecast</b><span>The day before, it forecasts the net load of each hour: the demand that renewables will not cover. That is our starting point.</span></button>
         <button class="gm-step" type="button" data-step="2" aria-pressed="false"><b>2. The model estimates the miss</b><span>It compares tomorrow with the past. For 13:00 it expects ADMIE to be 2,296 MW too low.</span></button>
         <button class="gm-step" type="button" data-step="3" aria-pressed="false"><b>3. We add it to ADMIE's forecast</b><span>That gives Model 1's forecast. It uses only what is known at 12:00 the day before.</span></button>
-        <button class="gm-step" type="button" data-step="4" aria-pressed="false"><b>4. The day happens</b><span>ADMIE missed by 634 MW per hour, Model 1 by 339. At midday we corrected too much, and in the evening too little.</span></button>
+        <button class="gm-step" type="button" data-step="4" aria-pressed="false"><b>4. The day happens</b><span>ADMIE missed by 634 MW, Model 1 by 339. At midday we corrected too much, and in the evening too little.</span></button>
       </div>
       <div class="gm-stepchart">
         <div class="gm-legend"><span><i class="gm-sw gm-sw-dash" data-swatch="0"></i>ADMIE</span><span data-from="2" data-to="3"><i class="gm-gap-sw"></i>Expected miss</span><span data-from="3"><i class="gm-sw" data-swatch="1"></i>Model 1</span><span data-from="4"><i class="gm-sw gm-sw-fg"></i>What happened</span></div>
@@ -703,7 +703,7 @@ section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
       <div class="gm-duel" data-draw="duel" data-source="split" data-ids="admie,m1,m2"></div>
       <details class="gm-acc" id="m1-m2"><summary><span class="gm-acc-t">Model 1 or Model 2? The numbers by period</span></summary>
       <div class="gm-acc-b">
-      <p>Average miss in MW per hour.</p>
+      <p>Average miss in MW.</p>
       <div class="gm-tblwrap">
       <table class="gm-tbl" id="tbl-when" data-source="when" data-row-key="key">
         <thead><tr><th data-field="hours">Hours</th><th data-field="period">Period</th><th class="gm-num" data-field="m1" data-fmt="int">Model 1</th><th class="gm-num" data-field="m2" data-fmt="int">Model 2</th><th class="gm-num" data-field="diff" data-fmt="s0">Difference</th><th data-field="verdict">Verdict</th></tr></thead>
@@ -724,7 +724,7 @@ section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
         <div><h3 class="gm-h">Simple rule</h3><p>It takes ADMIE's forecast, removes its usual error for that hour of the day, and never goes below −350 MW. There is no machine learning in it. It shows how much of our result comes from two simple steps, and how much the model adds.</p><p>We chose the −350 on April 2024 – December 2025, but we got the idea after seeing 2026.</p></div>
       </div>
       <h3 class="gm-h gm-sim-h" id="pm-side">Side by side</h3>
-      <p class="gm-sub">Average miss in MW per hour. Lower is better</p>
+      <p class="gm-sub">Average miss in MW. Lower is better</p>
       <div class="gm-tblwrap">
         <table class="gm-tbl" id="tbl-side">
           <thead><tr><th>Forecast</th><th class="gm-num">Jan–Oct 2026, all hours</th><th class="gm-num">Ordinary hours</th><th class="gm-num">Surplus hours</th><th class="gm-num">1 Nov – 8 Dec 2026</th><th>Main weakness</th></tr></thead>
@@ -744,7 +744,7 @@ section[data-section],.gm-guide,.gm-an,.gm-method,.gm-ds{max-width:880px}
 
   <section id="analysis" data-section="analysis" hidden="">
     <h2 class="gm-big" id="c-top">ADMIE's forecast can be corrected with public data</h2>
-    <p class="gm-pm-lead">In January–October 2026, Model 1 missed by 352 MW per hour and ADMIE by 615. That is a 43% smaller miss, using only what is known at 12:00 the day before. A simple rule without machine learning gives about five sixths of that gain. From 1 November to 8 December 2026 it gave only about half, so Model 1 mattered more there.</p>
+    <p class="gm-pm-lead">In January–October 2026, Model 1 missed by 352 MW and ADMIE by 615. That is a 43% smaller miss, using only what is known at 12:00 the day before. A simple rule without machine learning gives about five sixths of that gain. From 1 November to 8 December 2026 it gave only about half, so Model 1 mattered more there.</p>
 
     <div class="gm-prod" id="c-why">
       <h2 class="gm-big">Why does ADMIE miss?</h2>
@@ -895,7 +895,7 @@ window.gmLine = function (el, opt) {
 
 dash.calc('recent', {
   inputs: ['hourly'], title: 'Average miss per month',
-  description: 'Mean absolute error (MW per hour) of ADMIE and Model 1 per month from April 2024, over the hours with a measurement and both forecasts. December 2026 runs to the 8th.',
+  description: 'Mean absolute error (MW) of ADMIE and Model 1 per month from April 2024, over the hours with a measurement and both forecasts. December 2026 runs to the 8th.',
   fn: (hourly) => {
     const n = (v) => (v === null || v === '' ? NaN : +v);
     const q = hourly.filter((r) => r.date >= '2024-04-01' && [r.net_actual, r.net_admie, r.net_ours].every((v) => isFinite(n(v))));
@@ -928,7 +928,7 @@ dash.calc('why', {
 });
 dash.calc('perf', {
   inputs: ['hourly'], title: "ADMIE's performance in short",
-  description: 'Mean absolute error (MW per hour) of ADMIE and Model 1 in April-October of each year, and the share of hours (%) in which ADMIE forecast too low.',
+  description: 'Mean absolute error (MW) of ADMIE and Model 1 in April-October of each year, and the share of hours (%) in which ADMIE forecast too low.',
   fn: (hourly) => {
     const n = (v) => (v === null || v === '' ? NaN : +v);
     const q = hourly.filter((r) => [r.net_actual, r.net_admie, r.net_ours].every((v) => isFinite(n(v))));
@@ -1136,7 +1136,7 @@ dash.draw('outcome', (el) => {
   };
   const k = gmPicked(), a = gmNum(row.mae_admie), m = gmNum(row[k.mae]);
   const p = document.createElement('p');
-  p.append('ADMIE missed by ', val('mae_admie'), ' MW per hour. ');
+  p.append('ADMIE missed by ', val('mae_admie'), ' MW. ');
   if (!isFinite(m)) { p.append(k.name + ' has no forecast for this day.'); el.append(p); return; }
   p.append(k.name + ' missed by ', val(k.mae), '. ');
   const w = document.createElement('span'); w.className = m < a ? 'gm-win' : 'gm-lose';

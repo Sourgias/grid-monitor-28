@@ -1,0 +1,39 @@
+check,what,value
+time zone,"middle of the solar day, May-Aug 2023: radiation",13.44
+time zone,"middle of the solar day, May-Aug 2023: ADMIE renewables forecast",13.51
+time zone,"middle of the solar day, May-Aug 2025: radiation",13.46
+time zone,"middle of the solar day, May-Aug 2025: ADMIE renewables forecast",13.55
+time zone,"demand in dark winter hours, correlation of changes, forecast moved by -1 h",0.83
+time zone,"demand in dark winter hours, correlation of changes, forecast moved by +0 h",0.96
+time zone,"demand in dark winter hours, correlation of changes, forecast moved by +1 h",0.68
+time zone,"% of days on which the reading in use fits best, 2021",98.9
+time zone,"% of days on which the reading in use fits best, 2022",99.1
+time zone,"% of days on which the reading in use fits best, 2023",97.8
+time zone,"% of days on which the reading in use fits best, 2024",98.1
+time zone,"% of days on which the reading in use fits best, 2025",98.8
+time zone,"% of days on which the reading in use fits best, 2026",98.5
+surplus,"hours with an expected surplus, Jan-Oct 2026",1686.0
+surplus,"of these, hours without a measured surplus",428.0
+surplus,ADMIE's error when the surplus did not occur,1840.0
+surplus,ADMIE's error when the surplus occurred,1283.0
+growth,"% explained by the mix of hours, two groups (surplus or not), errors of 2026",75.0
+growth,"% explained by the mix of hours, two groups (surplus or not), errors of 2024",43.0
+growth,"% explained by the mix of hours, five sizes of surplus, errors of 2026",94.0
+cost,"EUR per hour, Apr 2024 - 17 Jul 2025: ADMIE",244.5
+cost,"EUR per hour, Apr 2024 - 17 Jul 2025: simple rule",196.7
+cost,"EUR per hour, Apr 2024 - 17 Jul 2025: Model 1",170.9
+cost,"Model 1 minus the simple rule, Apr 2024 - 17 Jul 2025: low end (95%)",-35.9
+cost,"Model 1 minus the simple rule, Apr 2024 - 17 Jul 2025: high end (95%)",-15.1
+cost,"EUR per hour, 18 Jul - Dec 2025: ADMIE",140.2
+cost,"EUR per hour, 18 Jul - Dec 2025: simple rule",144.0
+cost,"EUR per hour, 18 Jul - Dec 2025: Model 1",139.1
+cost,"Model 1 minus the simple rule, 18 Jul - Dec 2025: low end (95%)",-12.3
+cost,"Model 1 minus the simple rule, 18 Jul - Dec 2025: high end (95%)",2.3
+cost,"EUR per hour, Jan - Oct 2026: ADMIE",205.9
+cost,"EUR per hour, Jan - Oct 2026: simple rule",188.2
+cost,"EUR per hour, Jan - Oct 2026: Model 1",179.8
+cost,"Model 1 minus the simple rule, Jan - Oct 2026: low end (95%)",-24.8
+cost,"Model 1 minus the simple rule, Jan - Oct 2026: high end (95%)",9.4
+days,"ADMIE, all days of Jan-Oct 2026",619.0
+days,"Model 1, all days of Jan-Oct 2026",356.0
+sun,"% of the growth of measured renewables 2021 -> 2026, 08:00-19:00",74.0

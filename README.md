@@ -10,11 +10,11 @@ We forecast **net load**: demand minus wind and solar, hour by hour. It is the p
 
 ![Net load on 6 June 2026: ADMIE's forecast, our Model 1 with its likely range, and what happened](docs/example_day.png)
 
-*6 June 2026, a typical day of that year. ADMIE missed by 634 MW per hour on average and Model 1 by 339.*
+*6 June 2026, a typical day of that year. ADMIE missed by 634 MW on average and Model 1 by 339.*
 
 ## Results
 
-Average miss in MW per hour (mean absolute error). Lower is better.
+Average miss in MW (mean absolute error). Lower is better.
 
 | Forecast | Validation<br>Apr 2024 – Dec 2025 | Test<br>Jan – Oct 2026 | New data<br>1 Nov – 8 Dec 2026 |
 |---|---:|---:|---:|
@@ -176,6 +176,7 @@ These are the main ones:
 | 121 | `report_figures` | Numbers and figures for the report |
 | 122 | `green_hours` | Can a household use the forecast? |
 | 123 | `web_page_data` | Puts the page tables into `docs/data.js`, for the simulator |
+| 124 | `report_checks` | Checks behind the report: time zone, expected against real surplus, cost of the simple rule |
 
 `paths.py` holds the folder and file paths, and `common.py` a few helpers.
 
