@@ -2,7 +2,7 @@ r"""
 121_report_figures.py  -  numbers and figures for the project report
 ---------------------------------------------------------------------
 Needs   : hourly table (31), results\108_predictions.csv.gz, results\page_hourly_all.csv (119), page_patterns.csv (120)
-Writes  : results\121_years.csv, 121_daytype.csv, 121_months.csv, 121_reduction.csv, plots\121_seasons.png, 121_example_day.png,
+Writes  : results\121_years.csv, 121_daytype.csv, 121_months.csv, 121_reduction.csv, 121_by_renewables.csv, plots\121_seasons.png, 121_example_day.png,
           121_error_by_surplus.png
 
   Years, day types and months describe MEASURED, grid-metered demand and wind + solar (rooftop solar and parks on the local
@@ -80,6 +80,13 @@ def main():
     C = pd.DataFrame(rows).round(1)
     C.to_csv(R / "121_reduction.csv", index=False)
     print("\nSmaller error than ADMIE, %, whole weeks resampled\n" + C.to_string(index=False))
+
+    # ADMIE's error by the renewables it expects (does it grow in a straight line, as in Kazmi & Tao 2022?)
+    v = h.loc["2024-04-01":"2026-12-08 23:00", ["res_fc", "residual_fc", "residual_actual"]].dropna()
+    G = (v.residual_fc - v.residual_actual).abs().groupby(pd.cut(v.res_fc, [-1, 1000, 2000, 4000, 6000, 1e9], right=False,
+        labels=["below 1 GW", "1-2 GW", "2-4 GW", "4-6 GW", "above 6 GW"]), observed=True).agg(["size", "mean"]).round(1)
+    G.to_csv(R / "121_by_renewables.csv")
+    print("\nADMIE's MAE by the renewables it expects, Apr 2024 - 8 Dec 2026\n" + G.to_string())
 
     T = pd.read_csv(R / "page_patterns.csv")
     f, ax = plt.subplots(2, 4, figsize=(12, 6), sharex=True, sharey=True, constrained_layout=True)
