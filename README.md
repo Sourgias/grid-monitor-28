@@ -2,6 +2,8 @@
 
 Every day, the Greek grid operator ADMIE (IPTO) publishes a forecast for the next day. This project measures how far off that forecast is, and corrects it using only public data.
 
+**[Open the simulator](https://sourgias.github.io/grid-monitor-28/)**: pick a day, compare the forecasts, then reveal what happened.
+
 Student project #28, MSc in Data Science, International Hellenic University.
 
 We forecast **net load**: demand minus wind and solar, hour by hour. It is the part of the demand that other power plants and imports have to cover. When it is negative, renewables produce more than the grid needs. We call this a **surplus**.
@@ -90,7 +92,7 @@ python 33_admie_features.py                             # model inputs
 ```
 codes/      the scripts, numbered in the order they were written
 data/       prepared data, and the original files that are small enough to include
-docs/       the picture on this page
+docs/       the simulator page, and the picture on this page
 results/    tables and forecasts written by the scripts
 plots/      figures; created when you run the scripts
 ```
@@ -173,6 +175,7 @@ These are the main ones:
 | 120 | `simple_rule` | The simple rule |
 | 121 | `report_figures` | Numbers and figures for the report |
 | 122 | `green_hours` | Can a household use the forecast? |
+| 123 | `web_page_data` | Puts the page tables into `docs/data.js`, for the simulator |
 
 `paths.py` holds the folder and file paths, and `common.py` a few helpers.
 
